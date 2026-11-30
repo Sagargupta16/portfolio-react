@@ -199,7 +199,7 @@
          "description": "A self-hosted personal finance dashboard with an AI chatbot that uses 15 read-only tool calls to answer questions about your spending, trends, tax, and goals. Upload Excel/CSV bank statements, get SHA-256 deduplication, 50/30/20 budgeting, bill calendar, GST analysis, subscription tracking, year-in-review, FIRE planning (Lean/Barista/Standard/Fat), India FY tax estimation, Sankey cash flow, and a Financial Health Score across 8 metrics.",
          "date": "July 2026",
          "status": "active",
-         "version": "2.37.0",
+         "version": "2.38.2",
          "tools_tech": [
             "TypeScript",
             "React 19",
@@ -237,7 +237,7 @@
          "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 121K+ contest records, featuring a FastAPI backend with LeetCode GraphQL integration and a React glassmorphism frontend.",
          "date": "December 2023",
          "status": "active",
-         "version": "2.6.0",
+         "version": "2.6.1",
          "tools_tech": [
             "Python",
             "React 19",
@@ -341,7 +341,7 @@
          "description": "This site - a minimal dark developer portfolio with an ambient aurora background, project cards with an animated SVG cover scene for every project, and a fully data-driven JSON architecture. Built with React 19, Vite 8, Tailwind CSS v4, Motion, and Lenis smooth scroll.",
          "date": "October 2022",
          "status": "active",
-         "version": "4.25.0",
+         "version": "4.26.0",
          "tools_tech": [
             "React 19",
             "Vite 8",
@@ -562,7 +562,7 @@
          "description": "Collaborative family graph where relatives each keep their own record, invite each other, and join matching people without either side losing their copy. A family is modelled as a directed acyclic graph rather than a tree: parentage hangs off a union row, so remarriages, half-siblings, single parents, and adoption are ordinary data instead of renderer special cases. Cross-tree identity is a consent-gated link, so merging is non-destructive and an unlink restores both original views.",
          "date": "August 2026",
          "status": "active",
-         "version": "0.9.0",
+         "version": "0.9.1",
          "tools_tech": [
             "Next.js 16",
             "TypeScript",
@@ -642,7 +642,7 @@
          "description": "Fully automated Instagram publisher powered by AWS Bedrock and Composio v3, posting live up to twice a day. It publishes only animated SVG Reels (how-it-works explainers, stat stories, and timelines) drawn as SMIL SVG, rendered with headless Chrome and ffmpeg, and set to licensed music. Every number on screen must appear in the fetched source text or the slot fails, and each publish is checkpointed so a lost response never reposts - all through GitHub Actions.",
          "date": "July 2026",
          "status": "active",
-         "version": "0.20.1",
+         "version": "0.21.0",
          "tools_tech": [
             "Python",
             "AWS Bedrock",
@@ -832,7 +832,7 @@
          "description": "Animated architecture and system design diagrams from one YAML spec, with 18,300 icons, including the official AWS, Azure, Google Cloud, Kubernetes, GitHub and IBM sets. The Eclipse Layout Kernel places nested boundaries and routes edges, packets travel every edge and numbered steps play in order, and one spec renders to SVG, PNG, editable draw.io, a React component and an HTML viewer. Ships as an Agent Skill and Claude Code plugin.",
          "date": "October 2026",
          "status": "active",
-         "version": "0.13.0",
+         "version": "0.15.1",
          "tools_tech": [
             "TypeScript",
             "ELK",
@@ -1335,14 +1335,14 @@
       },
       {
          "repo": "anthropics/skills",
-         "stars": 191665,
+         "stars": 202732,
          "title": "Fix: extract procedures into references to fit truncation limit",
          "url": "https://github.com/anthropics/skills/pull/941",
          "status": "open"
       },
       {
          "repo": "anthropics/skills",
-         "stars": 191665,
+         "stars": 202732,
          "title": "Fix: merge duplicate plugins to prevent double skill loading",
          "url": "https://github.com/anthropics/skills/pull/942",
          "status": "open"
@@ -1402,7 +1402,7 @@
       },
       {
          "repo": "anthropics/skills",
-         "stars": 191665,
+         "stars": 202732,
          "title": "Correct path in package_skill.py docstring",
          "url": "https://github.com/anthropics/skills/pull/939",
          "status": "open"
@@ -1720,6 +1720,24 @@
          "repo": "supabase/supabase",
          "title": "Phone + password without SMS provider on hosted Supabase",
          "url": "https://github.com/orgs/supabase/discussions/53390",
+         "status": "accepted"
+      },
+      {
+         "repo": "aliasvault/aliasvault",
+         "title": "How do I get prompted to generate a new passkey on a site for an account where i do not have one, when I do have a different account with a passkey already gene",
+         "url": "https://github.com/orgs/aliasvault/discussions/2644",
+         "status": "accepted"
+      },
+      {
+         "repo": "sysadminsmedia/homebox",
+         "title": "Need guidance regarding Total Value",
+         "url": "https://github.com/sysadminsmedia/homebox/discussions/1849",
+         "status": "accepted"
+      },
+      {
+         "repo": "franciscoBSalgueiro/en-croissant",
+         "title": "How to use this new feature: support for importing images and convert it to FEN?",
+         "url": "https://github.com/franciscoBSalgueiro/en-croissant/discussions/1104",
          "status": "accepted"
       },
       {
