@@ -316,9 +316,9 @@
          "top_percentage": "1.1%",
          "url": "https://leetcode.com/u/Sagargupta1610/",
          "solved_by_difficulty": {
-            "easy": 485,
-            "medium": 694,
-            "hard": 170
+            "easy": 484,
+            "medium": 697,
+            "hard": 171
          },
          "rating_history": [
             ["2022-02-13", 1435],
@@ -444,7 +444,7 @@
       "github": {
          "username": "Sagargupta16",
          "url": "https://github.com/Sagargupta16",
-         "contributions": 8025,
+         "contributions": 7598,
          "pull_requests": 2105,
          "longest_streak": 84,
          "languages": [
@@ -473,7 +473,7 @@
                "percent": 1.2
             }
          ],
-         "fetched": "2026-11-20"
+         "fetched": "2026-12-21"
       }
    }
 }
