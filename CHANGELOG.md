@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.4] - 2026-12-22
+
+### Changed
+
+- **Experience wording.** The role bullets and case studies follow the current resume, say what was built first, and no longer repeat each other. The positions of responsibility name the work done in each team.
+
 ## [4.26.3] - 2026-12-22
 
 ### Changed
