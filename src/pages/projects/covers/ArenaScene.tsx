@@ -30,7 +30,8 @@ import type { Box, Keys, Loop } from "./kit/sceneTokens";
  * timer ticking, the problem on the left, the Monaco editor on the right with
  * the test results strip under it, and the Live Status Board beside it.
  * 1. You finish typing a line and hit Submit.
- * 2. match:submit rides to the hosted Judge0 CE API, which runs the Python submission.
+ * 2. match:submit rides to the judge. The live demo simulates the verdict in the
+ *    browser (demo/judge.ts), since the backend is retired.
  * 3. The result rides back: the test cases light one by one.
  * 4. The status board updates: your row goes AC and overtakes the leader,
  *    while the other players' passed bars keep moving on their own clock.
@@ -52,7 +53,7 @@ const CASE_W = 20;
 const CASE_STEP = 24;
 const CASES = [0, 1, 2, 3].map((i) => 108 + i * CASE_STEP);
 
-/* right column: the Judge0 runner and the Live Status Board */
+/* right column: the judge and the Live Status Board */
 const JUDGE: Box = [222, 18, 72, 46];
 const PY_CHIP: Box = [229, 38, 28, 16];
 const CPP_CHIP: Box = [261, 38, 26, 16];
@@ -328,7 +329,7 @@ const ArenaScene = ({ tint }: Readonly<{ tint: string }>) => (
          SUBMIT
       </Label>
       <Label at={[229, 25]} color={W55}>
-         JUDGE0
+         JUDGE
       </Label>
       <motion.div style={layer} {...loopProps(AC_ROW)}>
          <Label at={[281, SLOTS[1]]} color={GREEN}>

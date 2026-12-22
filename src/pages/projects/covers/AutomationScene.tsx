@@ -1,6 +1,6 @@
 import type { PipelineProps } from "./automation/sceneTokens";
 import { BASE_GRADIENT } from "./kit/sceneTokens";
-import CarouselPipeline from "./automation/CarouselPipeline";
+import ReelPipeline from "./automation/ReelPipeline";
 import BadgePipeline from "./automation/BadgePipeline";
 import GithubCardPipeline from "./automation/GithubCardPipeline";
 import LeetcodeCardPipeline from "./automation/LeetcodeCardPipeline";
@@ -27,7 +27,7 @@ interface VariantSpec {
 }
 
 const VARIANTS = {
-   instagram: { Pipeline: CarouselPipeline, focus: "74% 44%" },
+   instagram: { Pipeline: ReelPipeline, focus: "74% 44%" },
    badge: { Pipeline: BadgePipeline, focus: "72% 44%" },
    "card-github": { Pipeline: GithubCardPipeline, focus: "60% 45%" },
    "card-leetcode": { Pipeline: LeetcodeCardPipeline, focus: "56% 44%" },

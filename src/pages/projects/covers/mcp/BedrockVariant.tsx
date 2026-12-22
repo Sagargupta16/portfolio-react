@@ -59,7 +59,7 @@ interface Lane {
 }
 
 const LANES: Lane[] = [
-   { name: "LLAMA4", top: 17, done: 0.42 },
+   { name: "CLAUDE", top: 17, done: 0.42 },
    { name: "NOVA PRO", top: 69, done: 0.52 },
    { name: "DEEPSEEK", top: 121, done: 0.64 },
 ];
