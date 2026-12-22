@@ -11,17 +11,17 @@
          "scene": "consulting-loop",
          "projects": [
             {
-               "name": "Lead DevOps Consultant, Enterprise customer (Ongoing)",
+               "name": "Lead DevOps Consultant, Enterprise customer",
                "date": "Feb 2026 - Present",
                "scene": "landing-zone",
                "description": {
                   "1": "Own the DevOps and infrastructure as code lifecycle for a multi-account AWS landing zone: organization design, security and governance controls, Terraform and CI/CD across all environments.",
                   "2": "Automated account vending, network onboarding and deployments on Terraform Cloud with OIDC federation, so pipelines run without long-lived AWS keys.",
-                  "3": "Built the Terraform behind it: OUs, SCPs, tag policies, account baselines, Transit Gateway with tag-based firewall access, AWS Backup, Patch Manager and IAM Identity Center."
+                  "3": "Built the landing zone, network and access Terraform: OUs, SCPs, tag policies, account baselines, Transit Gateway with tag-based firewall access, AWS Backup, Patch Manager and IAM Identity Center."
                },
                "case_study": {
                   "problem": "An enterprise customer needed its AWS landing zone built and managed as code.",
-                  "built": "Terraform for the foundation: guardrails, account baselines, Identity Center access, backup and patching, and self-service network onboarding.",
+                  "built": "Terraform for the foundation: guardrails, account baselines, Identity Center access, backup and patching, automated account vending and self-service network onboarding.",
                   "decisions": [
                      "One shared library of tested Terraform modules",
                      "Tag-based firewall access defined in code",
@@ -49,19 +49,19 @@
                "date": "Aug 2025 - Dec 2025",
                "scene": "tf-modernize",
                "description": {
-                  "1": "Refactored and wrote Terraform infrastructure code for security and scalability.",
-                  "2": "Moved legacy infrastructure patterns to cloud-native, reusable Terraform modules.",
-                  "3": "Shared secure infrastructure-as-code practices with the customer's engineering teams."
+                  "1": "Refactored and extended legacy Terraform into cloud-native, reusable modules.",
+                  "2": "Built the modules for scale, with secure defaults.",
+                  "3": "Ran secure-infrastructure knowledge transfer for the customer's engineers."
                },
                "case_study": {
                   "problem": "Legacy infrastructure code needed modernizing for security and scalability.",
-                  "built": "Refactored and new Terraform infrastructure code that moves legacy patterns to cloud-native modules.",
+                  "built": "Refactored the legacy Terraform and wrote new, cloud-native modules to replace the old patterns.",
                   "decisions": [
                      "Reusable Terraform modules for each infrastructure pattern",
                      "Secure defaults built into the modules",
                      "Knowledge transfer alongside the code"
                   ],
-                  "outcome": "Modernized, reusable Terraform code with secure defaults, handed over with knowledge transfer."
+                  "outcome": "Modern, reusable Terraform with secure defaults, handed over with knowledge transfer."
                },
                "skills": [
                   "AWS",
@@ -72,18 +72,18 @@
                ]
             },
             {
-               "name": "Medical Image Classification MLOps Pipeline (SME Program)",
+               "name": "Image Classification MLOps Pipeline (SME Program)",
                "date": "Jun 2025 - Aug 2025",
                "scene": "mlops-loop",
                "description": {
-                  "1": "Architected an end-to-end MLOps pipeline on SageMaker, automating data processing, multi-model training and ensemble model creation for medical image classification.",
-                  "2": "Deployed SageMaker endpoints with blue-green rollout, auto-scaling and drift detection, so model updates ship with zero downtime and roll back automatically.",
+                  "1": "Architected an end-to-end MLOps pipeline on SageMaker that automates data processing, multi-model training and ensemble creation for image classification.",
+                  "2": "Deployed SageMaker endpoints with blue-green canary rollout, auto-scaling and drift detection, so model updates ship with zero downtime and roll back automatically.",
                   "3": "Provisioned the entire infrastructure with Terraform and built CI/CD with CodePipeline and CodeBuild, deploying a CloudFront frontend and an API Gateway and Lambda inference API.",
                   "4": "Published the solution under aws-samples (MIT-0): 4 Terraform stacks and 13 reusable modules for two-class image datasets, with quality gates, drift-driven retraining and responsible AI safeguards (Fairlearn fairness gate, Model Card, Bedrock Guardrails, optional A2I review)."
                },
                "case_study": {
-                  "problem": "Medical image classification needed an automated path from data processing and multi-model training to production endpoints that update without downtime.",
-                  "built": "Architected an end-to-end SageMaker MLOps pipeline, provisioned the entire infrastructure with Terraform, and built CI/CD with CodePipeline and CodeBuild.",
+                  "problem": "Image classification needed an automated path from data processing and multi-model training to production endpoints that update without downtime.",
+                  "built": "A SageMaker MLOps pipeline from data processing to live endpoints, with all infrastructure in Terraform and CI/CD on CodePipeline and CodeBuild.",
                   "decisions": [
                      "Multi-model training combined into an ensemble model",
                      "Blue-green endpoint deployment with auto-scaling and drift detection",
@@ -111,13 +111,13 @@
                "date": "Sep 2024 - Oct 2025",
                "scene": "security-controls",
                "description": {
-                  "1": "Wrote tested Terraform modules (terraform test, PyTest) for AWS services on a landing zone team.",
-                  "2": "Built organization-wide security service enablement in Terraform, with delegated administration and auto-enable for member accounts.",
-                  "3": "Worked with security and compliance teams on storage, compute and patching reviews."
+                  "1": "Built reusable, tested Terraform modules (terraform test, PyTest) that give application teams self-service AWS services with governance guardrails.",
+                  "2": "Built preventive and detective security controls, organization-wide security service enablement and EventBridge-based cross-account automation.",
+                  "3": "Worked with security and compliance teams on storage, compute and patching reviews, and delivered proofs of concept and knowledge transfer."
                },
                "case_study": {
-                  "problem": "A landing zone team needed AWS services enabled as tested, secure Terraform.",
-                  "built": "Terraform modules with automated tests for AWS services, plus organization-wide security service enablement.",
+                  "problem": "Application teams needed AWS services they could provision themselves, with security and governance built in.",
+                  "built": "Terraform modules with automated tests for AWS services, preventive and detective controls, and organization-wide security service enablement.",
                   "decisions": [
                      "Delegated administration for security services",
                      "Organization-wide auto-enable for member accounts in Terraform",
@@ -223,19 +223,19 @@
                "name": "ECS Application Deployment with Terraform",
                "date": "Mar 2024 - Jul 2024",
                "description": {
-                  "1": "Built Terraform for an ECS service: VPC, ALB, ECS and blue-green deploys.",
-                  "2": "Automated image builds and releases with CodeBuild, CodeDeploy and Amazon ECR.",
+                  "1": "Wrote Terraform to move an on-premises application to ECS: VPC, ALB, ECS service and blue-green deployments.",
+                  "2": "Automated image builds and releases with CodePipeline, CodeBuild, CodeDeploy and Amazon ECR.",
                   "3": "Added tracing and monitoring with X-Ray and CloudWatch."
                },
                "case_study": {
-                  "problem": "A containerized web application needed infrastructure as code, automated releases and zero-downtime updates on AWS.",
+                  "problem": "An on-premises web application needed to move to containers on AWS, with infrastructure as code, automated releases and zero-downtime updates.",
                   "built": "Terraform for the VPC, ALB and ECS service, with a CI/CD pipeline on AWS CodePipeline.",
                   "decisions": [
                      "Blue-green deployment strategy for zero-downtime updates",
                      "Docker builds and deploys automated through CodeBuild, CodeDeploy and Amazon ECR",
                      "X-Ray and CloudWatch for distributed tracing and observability"
                   ],
-                  "outcome": "The service runs on ECS with zero-downtime blue-green releases from a CodePipeline pipeline."
+                  "outcome": "The application moved to ECS, with zero-downtime blue-green releases through CodePipeline."
                },
                "skills": [
                   "AWS",
@@ -278,21 +278,21 @@
                "date": "May 2023 - Jul 2023",
                "description": {
                   "1": "Containerized the application with Docker and deployed it to AWS on ECR and ECS.",
-                  "2": "Built a CI/CD pipeline with GitHub Actions that automates linting, testing, building and deployment.",
+                  "2": "Built a CI/CD pipeline with GitHub Actions that automated linting, testing, building and deployment.",
                   "3": "Standardized the codebase with multi-language linting (pylint, flake8, Black, ESLint, Stylelint) and unit tests (Pytest, Jest).",
                   "4": "Deployed SonarQube on AWS EC2 with RDS integration for continuous code quality analysis.",
                   "5": "Provisioned the Forem platform with Ansible."
                },
                "case_study": {
                   "problem": "A web application needed containerized deployment on AWS, an automated CI/CD pipeline and consistent code quality checks.",
-                  "built": "Containerized the application with Docker, deployed it to AWS on ECR and ECS, and built a GitHub Actions CI/CD pipeline.",
+                  "built": "Docker containers deployed to AWS on ECR and ECS, with a GitHub Actions CI/CD pipeline.",
                   "decisions": [
                      "GitHub Actions automating linting, testing, building and deployment",
                      "Multi-language linting (pylint, flake8, Black, ESLint, Stylelint) plus Pytest and Jest",
                      "SonarQube on EC2 with RDS for continuous code quality analysis",
                      "Ansible to provision the Forem platform"
                   ],
-                  "outcome": "Linting, testing, building and deployment ran automatically in CI/CD, and SonarQube ran continuous code quality analysis on the codebase."
+                  "outcome": "Linting, tests, builds and deployments ran automatically, and SonarQube analyzed code quality continuously."
                },
                "skills": [
                   "AWS",
@@ -322,10 +322,10 @@
          "position": "",
          "company": "CSEA, NIT Warangal",
          "location": "Warangal, Telangana, India",
-         "summary": "Part of the largest student body on campus, creating opportunities for students to learn, grow, and have fun.",
+         "summary": "Helped run the Computer Science and Engineering Association, creating opportunities for students to learn, grow and have fun.",
          "description": {
-            "1": "Member of the Contest Team, organizing competitive programming events and coding challenges.",
-            "2": "Member of the Development Team, building and maintaining web applications for the club."
+            "1": "Contest Team: organized competitive programming events and coding challenges.",
+            "2": "Development Team: built and maintained web applications for the association."
          },
          "skills": [
             "Communication",
@@ -345,9 +345,9 @@
          "position": "",
          "company": "MCA Final Year, NIT Warangal",
          "location": "Warangal, Telangana, India",
-         "summary": "Facilitated student-faculty communication and managed class operations for MCA Final Year.",
+         "summary": "Represented the MCA final year class and managed its day-to-day operations.",
          "description": {
-            "1": "Represented the class in meetings and kept communication open between students and faculty.",
+            "1": "Kept communication open between students and faculty, and spoke for the class in meetings.",
             "2": "Worked with other class representatives to address student concerns and improve the learning environment."
          },
          "skills": ["Communication", "Leadership", "Teamwork", "Management"]
