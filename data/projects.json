@@ -4,7 +4,7 @@
       {
          "id": 49,
          "title": "SageMaker Image Classification MLOps",
-         "description": "Published as a solution under aws-samples (MIT-0) - an end-to-end MLOps pipeline for image classification on Amazon SageMaker, declared entirely in Terraform across 4 stacks and 13 reusable modules. Event-driven ingestion, multi-architecture training behind hard quality gates, human-approved deployment, and a closed drift-to-retrain loop. It works with any labeled images: put two classes in two folders and choose the positive one.",
+         "description": "Published as a solution under aws-samples (MIT-0): an end-to-end MLOps pipeline for image classification on Amazon SageMaker, declared entirely in Terraform across 4 stacks and 13 reusable modules. Event-driven ingestion, multi-architecture training behind hard quality gates, human-approved deployment, and a closed drift-to-retrain loop. It works with any labeled images: put two classes in two folders and choose the positive one.",
          "date": "July 2026",
          "status": "complete",
          "tools_tech": [
@@ -19,9 +19,9 @@
             "Amazon Bedrock"
          ],
          "features": [
-            "Terraform owns every persistent resource - endpoint, auto-scaling, monitors, alarms; Lambda functions serve predictions and roll approved models onto the endpoint",
+            "Terraform owns every persistent resource (endpoint, auto-scaling, monitors and alarms); Lambda functions serve predictions and roll approved models onto the endpoint",
             "Three architectures (VGG16, DenseNet121, EfficientNetV2M) trained in parallel, from scratch or from your own backbone weights, then ensembled",
-            "Quality gate as a hard pipeline condition - accuracy >= 0.85, recall >= 0.95, precision >= 0.80, AUC >= 0.90, or the model is never registered",
+            "Quality gate as a hard pipeline condition: accuracy >= 0.85, recall >= 0.95, precision >= 0.80 and AUC >= 0.90, or the model is never registered",
             "Closed-loop retraining: an hourly PSI drift job and a daily fairness job raise alarms that trigger EventBridge, which restarts training; human approval still gates every deployment",
             "Responsible AI built in: Fairlearn bias metrics as an in-pipeline gate, per-request Grad-CAM and region Shapley explanations, Model Cards, Bedrock Guardrails, and optional A2I human review",
             "An upload quarantine Lambda moves bad images aside before the pipeline reads them",
@@ -45,7 +45,7 @@
       {
          "id": 52,
          "title": "AWS Organizations Governance on Control Tower",
-         "description": "Published as a solution under aws-samples (MIT-0), the second after the SageMaker MLOps sample - a Terraform governance layer for AWS Organizations on top of an existing Control Tower landing zone. It declares the OU hierarchy, six Organizations policy types, Control Tower baselines and controls, and delegated administrators for 14 AWS services, all from the management account.",
+         "description": "Published as a solution under aws-samples (MIT-0), the second after the SageMaker MLOps sample: a Terraform governance layer for AWS Organizations on top of an existing Control Tower landing zone. It declares the OU hierarchy, six Organizations policy types, Control Tower baselines and controls, and delegated administrators for 14 AWS services, all from the management account.",
          "date": "September 2026",
          "status": "complete",
          "tools_tech": [
@@ -59,12 +59,12 @@
             "IAM Identity Center"
          ],
          "features": [
-            "A root deployment, not a module - it runs only in the management account and creates nothing in member accounts, with Macie enablement the one documented exception",
+            "A root deployment, not a module: it runs only in the management account and creates nothing in member accounts, with Macie enablement the one documented exception",
             "Six Organizations policy types (SCP, RCP, tag, backup, AI opt-out, chat applications) as 20 policy documents, attachable to the root or any OU",
             "OU hierarchy up to five levels deep, with Control Tower baselines registered parent before child",
             "Control Tower controls enabled per OU, and Control Tower owned OUs targeted but never recreated",
             "Delegated administrators for 14 services, including GuardDuty, Security Hub, Inspector, Macie, Detective, Firewall Manager, CloudTrail and IPAM",
-            "Five ready-made scenarios - minimal, standard, enterprise, regulated workload and data residency"
+            "Five ready-made scenarios: minimal, standard, enterprise, regulated workload and data residency"
          ],
          "case_study": {
             "problem": "Teams on an existing Control Tower landing zone still need their OUs, Organizations policies, controls and delegated administrators managed as code.",
@@ -84,7 +84,7 @@
       {
          "id": 61,
          "title": "AgentCore Harness Agent with Governed MCP Tools",
-         "description": "Published as a solution under aws-samples (MIT-0), the third sample - a skills-based AI agent hosted on the Amazon Bedrock AgentCore harness and deployed entirely with Terraform. Its tools run as an MCP server on AgentCore Runtime behind AgentCore Gateway, where a default-deny Cedar policy allows only the listed tools and callers, so Claude Code, Codex and Kiro can call them directly or hand a whole request to the hosted agent.",
+         "description": "Published as a solution under aws-samples (MIT-0), the third sample: a skills-based AI agent hosted on the Amazon Bedrock AgentCore harness and deployed entirely with Terraform. Its tools run as an MCP server on AgentCore Runtime behind AgentCore Gateway, where a default-deny Cedar policy allows only the listed tools and callers, so Claude Code, Codex and Kiro can call them directly or hand a whole request to the hosted agent.",
          "date": "October 2026",
          "status": "complete",
          "tools_tech": [
@@ -123,7 +123,7 @@
       {
          "id": 44,
          "title": "Kalchar",
-         "description": "Production folk-art portfolio and commission site for a traditional artist - Madhubani, Pichwai, Lippan, and Gond artwork gallery with a buy filter, events, workshops, custom orders, and a server-rendered admin panel. Public pages are static, catalog lives in Neon Postgres behind a single data seam, and artwork images are served from Cloudflare R2.",
+         "description": "Production portfolio and commission site for a traditional folk artist. It has a gallery of Madhubani, Pichwai, Lippan and Gond artwork with a buy filter, events, workshops, custom orders and a server-rendered admin panel. Public pages are static, the catalog lives in Neon Postgres, and artwork images are served from Cloudflare R2.",
          "date": "May 2026",
          "status": "active",
          "version": "1.42.0",
@@ -139,9 +139,9 @@
          ],
          "features": [
             "Artwork gallery with buy filter, events, workshops, and custom-order flows",
-            "Admin panel (artworks, categories, events, workshops, leads, testimonials, profile, maintainers) behind Auth.js + Google with a DB allowlist",
+            "Admin panel (artworks, categories, events, workshops, leads, testimonials, profile, maintainers) behind Google sign-in (Auth.js) and a database allowlist",
             "Neon Postgres catalog via Drizzle, R2 image variants pipeline, enquiries queue with WhatsApp handoff",
-            "Static/SSG public pages + server-rendered admin on Vercel, Motion + Lenis animations"
+            "Static public pages and a server-rendered admin on Vercel, with Motion and Lenis animations"
          ],
          "case_study": {
             "problem": "A traditional folk artist needed one site to show Madhubani, Pichwai, Lippan and Gond work, list events and workshops, and take custom orders.",
@@ -160,7 +160,7 @@
       {
          "id": 37,
          "title": "GitScope",
-         "description": "A Chrome extension plus web dashboard that adds deep GitHub profile insights - 9-stat grid, coding personality badges, language breakdown, activity heatmap, contribution donut, repo growth timeline, profile comparison, and a leaderboard across everyone you follow. Published on the Chrome Web Store with GitHub OAuth for traffic analytics.",
+         "description": "A Chrome extension and web dashboard that add insights to GitHub profiles: a 9-stat grid, coding personality badges, language breakdown, activity heatmap, contribution donut, repo growth timeline, profile comparison, and a leaderboard across everyone you follow. Published on the Chrome Web Store with GitHub sign-in for traffic analytics.",
          "date": "March 2026",
          "status": "active",
          "version": "1.3.0",
@@ -196,7 +196,7 @@
       {
          "id": 15,
          "title": "Ledger Sync",
-         "description": "A self-hosted personal finance dashboard with an AI assistant that uses 19 read-only tools to answer questions about your spending, trends, tax, and goals. Upload Excel/CSV bank statements, get SHA-256 deduplication, 50/30/20 budgeting, bill calendar, GST analysis, subscription tracking, year-in-review, FIRE planning (Lean/Barista/Standard/Fat), India FY tax estimation, Sankey cash flow, and a Financial Health Score across 8 metrics.",
+         "description": "A self-hosted personal finance dashboard with an AI assistant that uses 19 read-only tools to answer questions about your spending, trends, tax, and goals. Upload Excel or CSV bank statements and get SHA-256 deduplication, 50/30/20 budgeting, bill calendar, GST analysis, subscription tracking, year-in-review, FIRE planning (Lean/Barista/Standard/Fat), India FY tax estimation, Sankey cash flow, and a Financial Health Score across 8 metrics.",
          "date": "January 2026",
          "status": "active",
          "version": "2.38.2",
@@ -269,7 +269,7 @@
       },
       {
          "id": 13,
-         "title": "Blue Green AWS Terraform",
+         "title": "Blue-Green AWS Terraform",
          "description": "Terraform for blue-green deployment on AWS: a complete CI/CD pipeline with zero-downtime releases to ECS on EC2 behind an ALB, built on CodePipeline with KMS-encrypted artifacts.",
          "date": "July 2025",
          "status": "complete",
@@ -283,9 +283,9 @@
          ],
          "features": [
             "Zero-downtime blue-green deployments with CodeDeploy (default) or the native ECS engine",
-            "Automated CI/CD with CodePipeline + CodeBuild + ECR",
+            "Automated CI/CD with CodePipeline, CodeBuild and ECR",
             "Containerized app on ECS EC2 container instances behind an ALB with a prod listener (:80) and a test listener (:8080)",
-            "KMS encryption, IAM least-privilege, multi-environment (dev/test/prod)"
+            "KMS encryption, least-privilege IAM and separate dev, test and prod environments"
          ],
          "case_study": {
             "problem": "Shipping a container to production without downtime needs blue/green routing, a promotion path from test to prod, and rollback, wired the same way in every environment.",
@@ -304,7 +304,7 @@
       {
          "id": 20,
          "title": "Instagram Likes Leaderboard",
-         "description": "A browser-based tool with three modes - Likes Leaderboard, Stats Dashboard, and Follower Analysis - that scans your Instagram posts and surfaces your biggest fans, ghost followers, non-mutuals, and engagement metrics. No downloads or sign-ups required.",
+         "description": "A browser-based tool with three modes: Likes Leaderboard, Stats Dashboard and Follower Analysis. It scans your Instagram posts and shows your most frequent likers, ghost followers, non-mutual follows and engagement metrics, with no download or sign-up.",
          "date": "February 2026",
          "status": "active",
          "version": "2.4.0",
@@ -338,7 +338,7 @@
       {
          "id": 3,
          "title": "Personal Portfolio",
-         "description": "This site - a minimal dark developer portfolio with an ambient aurora background, project cards with an animated SVG cover scene for every project, and a fully data-driven JSON architecture. Built with React 19, Vite 8, Tailwind CSS v4, Motion, and Lenis smooth scroll.",
+         "description": "This site: a minimal dark developer portfolio with an ambient aurora background, project cards with an animated SVG cover scene for every project, and all content driven by JSON files. Built with React 19, Vite 8, Tailwind CSS v4, Motion, and Lenis smooth scroll.",
          "date": "October 2022",
          "status": "active",
          "version": "4.26.0",
@@ -351,7 +351,7 @@
             "EmailJS"
          ],
          "features": [
-            "Minimal dark design with ambient aurora + beam background",
+            "Minimal dark design with an ambient aurora and beam background",
             "Project cards with an animated SVG cover scene for every project",
             "Data-driven content via JSON files",
             "GitHub contribution heatmap, LeetCode rating curve and a weekly live-data sync"
@@ -373,16 +373,16 @@
       {
          "id": 22,
          "title": "SelfHub",
-         "description": "A Model Context Protocol (MCP) server that acts as your personal digital memory hub - store notes, preferences, code snippets, tasks, and any info from any MCP-enabled AI assistant (Claude Desktop, VS Code Copilot). Your personal knowledge base travels with you across AI conversations.",
+         "description": "A Model Context Protocol (MCP) server that gives AI assistants a shared personal memory. Store notes, preferences, code snippets and tasks from any MCP client, such as Claude Desktop or VS Code Copilot, and recall them in later conversations.",
          "date": "November 2025",
          "status": "active",
          "version": "0.3.0",
          "tools_tech": ["TypeScript", "MCP", "Node.js", "MongoDB", "pnpm"],
          "features": [
-            "MCP-compliant server with stdio transport for Claude Desktop + VS Code",
-            "store_memory, list_memories, search_memories, and more tools",
-            "Cross-AI memory persistence - access from any MCP client",
-            "Simple setup via config file path"
+            "MCP-compliant server with stdio transport for Claude Desktop and VS Code",
+            "9 tools, including store_memory, list_memories and search_memories",
+            "Memories persist across assistants and are available from any MCP client",
+            "Setup through the client's MCP config file"
          ],
          "case_study": {
             "problem": "What you tell one AI assistant does not carry over to the next conversation or to a different MCP client.",
@@ -454,7 +454,7 @@
       {
          "id": 1,
          "title": "Lingua Connect",
-         "description": "An interactive online platform built on the MERN stack, connecting language learners with personalized tutors for tailored online lessons.",
+         "description": "An online platform built on the MERN stack that connects language learners with tutors for online lessons.",
          "date": "March 2024",
          "status": "complete",
          "tools_tech": [
@@ -611,7 +611,7 @@
       {
          "id": 46,
          "title": "Sagas",
-         "description": "Books written in the open, one chapter at a time - original fantasy, fan fiction, and essays. Astro static site with content collections and a small localStorage reader; every book is a folder of Markdown, drafts are public, and git history is the writing log.",
+         "description": "Books written in the open, one chapter at a time: original fantasy, fan fiction, and essays. Astro static site with content collections and a small localStorage reader; every book is a folder of Markdown, drafts are public, and git history is the writing log.",
          "date": "July 2026",
          "status": "active",
          "version": "0.3.1",
@@ -676,7 +676,7 @@
          ],
          "features": [
             "Dockerized FARM stack with user management and blog system",
-            "GitHub Actions CI on every push, ECR -> ECS deploy workflows run manually as a reference",
+            "GitHub Actions CI on every push, with ECR and ECS deploy workflows run manually as a reference",
             "Docker Compose setup for local multi-container development",
             "Test coverage reporting with Pytest, linting with Flake8 and Prettier"
          ],
@@ -709,7 +709,7 @@
       {
          "id": 11,
          "title": "Brainstorm Verse",
-         "description": "An idea-sharing platform that started from JS Mastery's Next.js Threads tutorial, reworked around ideas and upgraded to the Next.js 16 App Router. Idea feed powered by server actions, personalized user profiles, secure Clerk authentication, and profile photo uploads via UploadThing.",
+         "description": "An idea-sharing platform that started from JS Mastery's Next.js Threads tutorial, reworked around ideas and upgraded to the Next.js 16 App Router. It has an idea feed built on server actions, user profiles, Clerk authentication and profile photo uploads through UploadThing.",
          "date": "August 2023",
          "status": "complete",
          "tools_tech": [
@@ -722,10 +722,10 @@
             "UploadThing"
          ],
          "features": [
-            "Next.js 16 App Router with TypeScript + shadcn/ui components",
-            "Secure authentication with Clerk, personalized onboarding",
+            "Next.js 16 App Router with TypeScript and shadcn/ui components",
+            "Authentication and onboarding with Clerk",
             "Server-action idea posting with path revalidation, and profile photo upload",
-            "React Hook Form + Zod validation"
+            "Forms with React Hook Form and Zod validation"
          ],
          "github": "https://github.com/Sagargupta16/brainstorm-verse",
          "live": ""
@@ -733,7 +733,7 @@
       {
          "id": 5,
          "title": "Tour Vibes",
-         "description": "A full-stack MERN travel journal with JWT auth, image uploads via Multer, community and personal feeds with pagination, likes/comments, full-text search across titles/content/tags, and Framer Motion animations. Built with Vite 8 + React 19 + shadcn/ui.",
+         "description": "A full-stack MERN travel journal with JWT auth, image uploads via Multer, community and personal feeds with pagination, likes and comments, full-text search across titles, content and tags, and Framer Motion animations. Built with Vite 8, React 19 and shadcn/ui.",
          "date": "March 2023",
          "status": "complete",
          "tools_tech": [
@@ -765,8 +765,8 @@
          "tools_tech": ["Unity", "C#", "Game Development", "Unity2D"],
          "features": [
             "Classic Pac-Man gameplay",
-            "Unity2D graphics",
-            "Interactive controls",
+            "Unity 2D graphics",
+            "Keyboard controls",
             "Game physics"
          ],
          "github": "https://github.com/Sagargupta16/PacMan-Game__UnityEngine",
@@ -782,8 +782,8 @@
          "features": [
             "Classic Minesweeper gameplay",
             "Grid-based mine detection",
-            "Interactive controls",
-            "Unity2D graphics"
+            "Mouse controls",
+            "Unity 2D graphics"
          ],
          "github": "https://github.com/Sagargupta16/Minesweeper-Game__UnityEngine",
          "live": ""
@@ -799,7 +799,7 @@
             "Classic Snake gameplay",
             "Timer-stepped grid movement with adjustable snake and food-spawn speed sliders",
             "Score tracking",
-            "Unity2D graphics"
+            "Unity 2D graphics"
          ],
          "github": "https://github.com/Sagargupta16/Snake-Game__UnityEngine",
          "live": ""
@@ -815,7 +815,7 @@
             "Flappy Bird gameplay",
             "Physics-based mechanics",
             "Oscillating pipe obstacles",
-            "Unity2D graphics"
+            "Unity 2D graphics"
          ],
          "github": "https://github.com/Sagargupta16/FlappyBird-Game__UnityEngine",
          "live": ""
@@ -905,7 +905,7 @@
             "Node CI that auto-detects pnpm, npm or yarn; Python CI on uv, Ruff and pytest",
             "Docker buildx and Terraform checks with SARIF output for code scanning",
             "GitHub Pages deploy and tag-triggered release with a changelog",
-            "One shared library to fix and update, used from ledger-sync to Blue Green AWS Terraform"
+            "One shared library to fix and update, used from Ledger Sync to Blue-Green AWS Terraform"
          ],
          "github": "https://github.com/Sagargupta16/shared-workflows",
          "live": ""
@@ -996,7 +996,7 @@
       {
          "id": 45,
          "title": "skillcheck",
-         "description": "Conformance suite for Agent Skills (SKILL.md), published on npm. Linters check syntax; skillcheck checks reality: 36 rules with exact skills-ref parity, a 19-field client-extension registry across 3 runtimes (Claude Code, Copilot, Cursor), structure and reference validation, SARIF output, and a drop-in GitHub Action listed on the GitHub Marketplace.",
+         "description": "Conformance suite for Agent Skills (SKILL.md), published on npm. It has 36 rules with exact skills-ref parity, a 19-field client-extension registry across 3 runtimes (Claude Code, Copilot, Cursor), structure and reference validation, SARIF output, and a GitHub Action listed on the GitHub Marketplace.",
          "date": "July 2026",
          "status": "active",
          "version": "0.2.10",
@@ -1010,8 +1010,8 @@
          "features": [
             "36 lint rules with message-for-message parity against the reference validator",
             "Client-extension awareness: knows which frontmatter fields each of 3 modeled runtimes accepts",
-            "Structure + relative-reference validation, trigger-test scaffolding",
-            "SARIF output for code scanning and a drop-in GitHub Action"
+            "Structure and relative-reference validation, with trigger-test scaffolding",
+            "SARIF output for code scanning and a ready-to-use GitHub Action"
          ],
          "github": "https://github.com/Sagargupta16/skillcheck",
          "live": "https://www.npmjs.com/package/@sagargupta1610/skillcheck"
@@ -1019,7 +1019,7 @@
       {
          "id": 47,
          "title": "ITR Agent",
-         "description": "Local-first MCP server that walks you through filing an Indian income tax return, published on npm. 16 tools spanning form selection, deterministic computation, old-vs-new regime comparison, advance tax planning, and document parsing - all on your machine. The LLM never does arithmetic; every number comes from a versioned, auditable rule pack. Works with Claude Desktop, Claude Code, and any MCP client.",
+         "description": "Local-first MCP server that walks you through filing an Indian income tax return, published on npm. 16 tools spanning form selection, deterministic computation, old-vs-new regime comparison, advance tax planning, and document parsing, all on your machine. The LLM never does arithmetic; every number comes from a versioned, auditable rule pack. Works with Claude Desktop, Claude Code, and any MCP client.",
          "date": "July 2026",
          "status": "active",
          "version": "0.7.0",
@@ -1029,7 +1029,7 @@
             "file_my_itr guided interview plus a schedule-by-schedule filing checklist ending at e-verification",
             "compute_tax covers FY 2025-26 and tax year 2026-27 slabs, 87A rebate with marginal relief, 111A/112A gains, surcharge caps, and cess",
             "Reconciles Form 16 against AIS and 26AS to pre-empt 143(1)(a) intimations",
-            "AIS decrypt and parse happen on-device - no accounts, no uploads, no cloud"
+            "AIS decrypt and parse happen on your device, with no account, upload or cloud service"
          ],
          "github": "https://github.com/Sagargupta16/itr-agent",
          "live": "https://www.npmjs.com/package/itr-agent"
@@ -1037,7 +1037,7 @@
       {
          "id": 38,
          "title": "Claude Skills",
-         "description": "Custom Claude Code plugin marketplace with 16 curated plugins covering dev workflow, Docker, dependency audits, refactoring, git workflows, open source contributions, Python clean code, animation, and more, plus four more listed from their own repos (svg-forge, orrery, foreman and zoetrope). Installable via /plugin marketplace.",
+         "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus four listed from their own repos (svg-forge, orrery, foreman and zoetrope). Installable via /plugin marketplace.",
          "date": "March 2026",
          "status": "active",
          "version": "5.10.3",
@@ -1049,9 +1049,9 @@
             "GitHub Actions"
          ],
          "features": [
-            "16 curated plugins spanning agents, hooks, skills, and slash commands",
+            "16 plugins spanning agents, hooks, skills, and slash commands",
             "Stack-specific plugins (farm-stack, docker-deploy, deps-audit, repo-polish)",
-            "clean-code (Python Clean Code catalog) and motion (animation audit/add/fix) plugins",
+            "clean-code (Python Clean Code catalog) and motion (animation audits and fixes) plugins",
             "CI validation pipeline and tiered installation guide"
          ],
          "github": "https://github.com/Sagargupta16/claude-skills",
@@ -1077,7 +1077,7 @@
             "claude-rate local CLI grades the project, ~/.claude setup, and cache hit rate from local transcripts",
             "Web-based Repo Analyzer with cost grade (A+ to F) and recommendations",
             "Cost Calculator and shields.io badge checker",
-            "12 deep-dive guides, stack-specific CLAUDE.md templates, 40+ agent support via skills.sh"
+            "12 in-depth guides, stack-specific CLAUDE.md templates and support for 40+ agents through skills.sh"
          ],
          "github": "https://github.com/Sagargupta16/claude-cost-optimizer",
          "live": "https://sagargupta.online/claude-cost-optimizer/"
@@ -1085,7 +1085,7 @@
       {
          "id": 43,
          "title": "Bedrock Multi-Model MCP",
-         "description": "MCP server for Amazon Bedrock - text, image generation and editing, video and embeddings from any MCP client. 30+ text models from 10+ providers, including Claude, GPT, Nova, Mistral, Qwen, DeepSeek, Gemma and Grok, with side-by-side comparison, blind judging and bearer token auth.",
+         "description": "MCP server for Amazon Bedrock: text, image generation and editing, video and embeddings from any MCP client. 30+ text models from 10+ providers, including Claude, GPT, Nova, Mistral, Qwen, DeepSeek, Gemma and Grok, with side-by-side comparison, blind judging and bearer token auth.",
          "date": "April 2026",
          "status": "active",
          "version": "0.9.0",
@@ -1098,7 +1098,7 @@
             "Luma Ray 2"
          ],
          "features": [
-            "bedrock_ask and bedrock_compare - send prompts to one model or 2-5 side-by-side",
+            "bedrock_ask and bedrock_compare send a prompt to one model, or to 2-5 side by side",
             "Text models: Claude, GPT and GPT-OSS, Nova, Mistral Large 3, Qwen3, DeepSeek V3.2, Gemma 4, Grok, Kimi and more",
             "Image generation with Stable Image Ultra, SD 3.5 Large and Stable Image Core, plus 13 image-editing services",
             "Video generation via Luma Ray 2 (async S3 output), Titan/Cohere embeddings, bearer token auth fallback"
@@ -1109,15 +1109,15 @@
       {
          "id": 30,
          "title": "MCP Toolkit",
-         "description": "Reusable utilities and middleware for building MCP servers, in beta. Drop-in packages for the TypeScript SDK covering auth, caching, rate limiting, logging, and CORS - so you stop reimplementing the same plumbing for every MCP server. Not on npm yet, so it builds from source.",
+         "description": "Reusable utilities and middleware for building MCP servers, in beta. Packages for the TypeScript SDK cover auth, caching, rate limiting, logging and CORS, so each new server does not reimplement them. Not on npm yet; it builds from source.",
          "date": "March 2026",
          "status": "beta",
          "version": "0.3.3",
          "tools_tech": ["TypeScript", "MCP", "Node.js", "npm workspaces"],
          "features": [
-            "@mcp-toolkit/auth - API key and JWT authentication",
-            "@mcp-toolkit/cache - response caching with TTL and LRU",
-            "@mcp-toolkit/rate-limit - token bucket strategy",
+            "@mcp-toolkit/auth: API key and JWT authentication",
+            "@mcp-toolkit/cache: response caching with TTL and LRU",
+            "@mcp-toolkit/rate-limit: token bucket limits",
             "@mcp-toolkit/logger (structured JSON) and @mcp-toolkit/cors (origin validation)",
             "Wraps registerTool() as well as the deprecated tool(), with 85 unit tests and an optional shared Redis store"
          ],
@@ -1127,7 +1127,7 @@
       {
          "id": 35,
          "title": "Claude Code Recipes",
-         "description": "49 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 7 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Every recipe works out of the box - just drop into your .claude/ folder and use immediately.",
+         "description": "49 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 7 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Copy a recipe into your .claude/ folder to use it.",
          "date": "March 2026",
          "status": "complete",
          "tools_tech": ["Claude Code", "AI Agents", "MCP", "Automation"],
@@ -1135,7 +1135,7 @@
             "15 command recipes (/code-review, /pr-description, /refactor, /debug, /migrate)",
             "9 subagent recipes (researcher, test-runner, code-reviewer, security-analyst)",
             "7 hook recipes and MCP server configurations",
-            "Model-tier annotations (haiku/sonnet/opus) for cost-aware adoption",
+            "Model-tier annotations (Haiku, Sonnet, Opus) to help control cost",
             "CI checks frontmatter, the hook schema, links and recipe counts, plus a TROUBLESHOOTING.md"
          ],
          "github": "https://github.com/Sagargupta16/claude-code-recipes",
@@ -1144,7 +1144,7 @@
       {
          "id": 31,
          "title": "Awesome MCP Servers",
-         "description": "A curated awesome list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources - covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
+         "description": "A curated awesome list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
          "date": "March 2026",
          "status": "active",
          "tools_tech": ["MCP", "AI Agents", "Curated List"],
@@ -1161,7 +1161,7 @@
       {
          "id": 32,
          "title": "Deploy Guide",
-         "description": "Step-by-step deployment guides for every platform - 38 guides, 13 platforms, 14 frameworks, 6 databases. Covers GitHub Pages, Vercel, Render, Railway, Fly.io, Netlify, Cloudflare Pages, AWS ECS, DigitalOcean, and more.",
+         "description": "38 step-by-step deployment guides covering 13 platforms, 14 frameworks and 6 databases. Platforms include GitHub Pages, Vercel, Render, Railway, Fly.io, Netlify, Cloudflare Pages, AWS ECS and DigitalOcean.",
          "date": "March 2026",
          "status": "complete",
          "tools_tech": [
@@ -1184,16 +1184,16 @@
       {
          "id": 33,
          "title": "Agent Recipes",
-         "description": "Copy-paste AI agent workflows for real-world developer tasks - code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
+         "description": "Copy-paste AI agent workflows for common developer tasks: code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
          "date": "March 2026",
          "status": "complete",
          "tools_tech": ["AI Agents", "Claude Code", "Cursor", "Aider"],
          "features": [
             "Code review: PR review, architecture review, dependency audit, performance review",
             "Testing: unit test generation, E2E writer, coverage gap finder",
-            "Migrations: JS->TS, React class->hooks, CJS->ESM",
+            "Migrations: JavaScript to TypeScript, React classes to hooks, CommonJS to ES modules",
             "Documentation: README generator, API docs, changelog writer",
-            "extract-prompt.sh feeds an agent just the prompt, and CI lints the format of all 22 recipes"
+            "extract-prompt.sh passes only the prompt to an agent, and CI lints the format of all 22 recipes"
          ],
          "github": "https://github.com/Sagargupta16/agent-recipes",
          "live": ""
@@ -1201,7 +1201,7 @@
       {
          "id": 34,
          "title": "AI Git Hooks",
-         "description": "AI-powered git hooks that review code, generate commit messages, catch bugs, and scan for security issues before you push. Drop-in hooks using Claude, OpenAI, or local Ollama for every stage of your git workflow.",
+         "description": "AI git hooks that review code, generate commit messages, catch bugs, and scan for security issues before you push. The hooks run on Claude, OpenAI or a local Ollama model, from pre-commit to pre-push.",
          "date": "March 2026",
          "status": "complete",
          "tools_tech": ["Git Hooks", "Claude", "OpenAI", "Ollama", "Bash"],
@@ -1217,7 +1217,7 @@
       {
          "id": 42,
          "title": "Credly Badge README Action",
-         "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README - no more manual updates when you earn a new cert. Categorizes badges into Industry Certifications, Professional/Partner, and Knowledge/Learning with non-destructive HTML-marker updates. An SVG card mode draws every badge into one animated card in two or three groups.",
+         "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
          "date": "March 2026",
          "status": "active",
          "version": "1.5.0",
@@ -1229,9 +1229,9 @@
             "Pillow"
          ],
          "features": [
-            "Auto-fetch Credly badges via public API and sync weekly",
+            "Fetches Credly badges from the public API and syncs weekly",
             "Categorized sections: Industry Certifications, Professional/Partner, Knowledge/Learning",
-            "Non-destructive updates using <!-- CREDLY-BADGES:START/END --> markers",
+            "Updates only the text between the <!-- CREDLY-BADGES:START/END --> markers",
             "Configurable badge size, retry logic, and categorization keywords",
             "SVG card mode: output readme, svg or both, with all badges in one animated card",
             "Card badges are inlined as WebP, about a third of the original size"
@@ -1314,7 +1314,7 @@
       {
          "repo": "forem/selfhost",
          "stars": 1480,
-         "title": "Fix AWS Ansible deploy + Elastic IP allocation",
+         "title": "Fix AWS Ansible deploy and Elastic IP allocation",
          "url": "https://github.com/forem/selfhost/pull/91",
          "status": "closed",
          "note": "Community confirmed working. Maintainers left Forem before review."
@@ -1322,21 +1322,21 @@
       {
          "repo": "anthropics/skills",
          "stars": 210588,
-         "title": "Fix: extract procedures into references to fit truncation limit",
+         "title": "Extract procedures into references to fit truncation limit",
          "url": "https://github.com/anthropics/skills/pull/941",
          "status": "open"
       },
       {
          "repo": "anthropics/skills",
          "stars": 210588,
-         "title": "Fix: merge duplicate plugins to prevent double skill loading",
+         "title": "Merge duplicate plugins to prevent double skill loading",
          "url": "https://github.com/anthropics/skills/pull/942",
          "status": "open"
       },
       {
          "repo": "awslabs/agent-plugins",
          "stars": 924,
-         "title": "Fix: check file extension before defusedxml dependency",
+         "title": "Check file extension before defusedxml dependency",
          "url": "https://github.com/awslabs/agent-plugins/pull/132",
          "merged_at": "2026-04-30",
          "status": "merged"
