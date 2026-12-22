@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.6] - 2026-12-22
+
+### Fixed
+
+- **Three cover scenes match their projects again.** Instagram Autopilot shows a release queue publishing its next finished Reel (it showed a swiping carousel), Bedrock Multi-Model MCP compares Claude, Nova Pro and DeepSeek (Llama 4 left the server), and Code Arena submits to its judge (Judge0 went with the retired backend).
+
 ## [4.26.5] - 2026-12-22
 
 ### Changed
