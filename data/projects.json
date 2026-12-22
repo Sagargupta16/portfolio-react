@@ -234,7 +234,7 @@
       {
          "id": 2,
          "title": "LeetCode Rating Predictor",
-         "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 242K+ contest records, with a FastAPI backend with LeetCode GraphQL integration and a React glassmorphism frontend.",
+         "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 242K+ contest records, served by a FastAPI backend that reads LeetCode GraphQL, with a React glassmorphism frontend.",
          "date": "December 2023",
          "status": "active",
          "version": "2.6.1",
@@ -1085,7 +1085,7 @@
       {
          "id": 43,
          "title": "Bedrock Multi-Model MCP",
-         "description": "MCP server for Amazon Bedrock - text, image generation and editing, video and embeddings from any MCP client. 35 text models from 11 providers, including Claude, GPT, Nova, Mistral, Qwen, DeepSeek, Gemma and Grok, with side-by-side comparison, blind judging and bearer token auth.",
+         "description": "MCP server for Amazon Bedrock - text, image generation and editing, video and embeddings from any MCP client. 30+ text models from 10+ providers, including Claude, GPT, Nova, Mistral, Qwen, DeepSeek, Gemma and Grok, with side-by-side comparison, blind judging and bearer token auth.",
          "date": "April 2026",
          "status": "active",
          "version": "0.9.0",
@@ -1099,7 +1099,7 @@
          ],
          "features": [
             "bedrock_ask and bedrock_compare - send prompts to one model or 2-5 side-by-side",
-            "35 text models: Claude, GPT and GPT-OSS, Nova, Mistral Large 3, Qwen3, DeepSeek V3.2, Gemma 4, Grok, Kimi and more",
+            "Text models: Claude, GPT and GPT-OSS, Nova, Mistral Large 3, Qwen3, DeepSeek V3.2, Gemma 4, Grok, Kimi and more",
             "Image generation with Stable Image Ultra, SD 3.5 Large and Stable Image Core, plus 13 image-editing services",
             "Video generation via Luma Ray 2 (async S3 output), Titan/Cohere embeddings, bearer token auth fallback"
          ],
@@ -1710,7 +1710,7 @@
       },
       {
          "repo": "aliasvault/aliasvault",
-         "title": "How do I get prompted to generate a new passkey on a site for an account where i do not have one, when I do have a different account with a passkey already gene",
+         "title": "How do I get prompted to generate a new passkey on a site for an account where i do not have one, when I do have a different account with a passkey already generated?",
          "url": "https://github.com/orgs/aliasvault/discussions/2644",
          "status": "accepted"
       },

@@ -17,6 +17,7 @@ A fact check of every section against its live source: the released resume, Cred
 ### Fixed
 
 - **CI and deploys work again.** New advisories against `cross-spawn` failed the dependency audit from 2026-12-21, which also held back the redeploy that carries the new resume. `cross-spawn`, `glob` and `minimatch` are pinned to patched versions.
+- **News titles end on a whole word.** The weekly sync cut long titles at a fixed length, sometimes mid-word.
 
 ## [4.26.0] - 2026-11-26
 

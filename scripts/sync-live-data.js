@@ -132,6 +132,12 @@ function liveStatus(pr) {
 const news = JSON.parse(readFileSync(NEWS_PATH, "utf8"));
 
 /** Add one item unless its link is already in the news; keeps newest-first by day. */
+// Shortens at a word boundary, so a long title never ends mid-word.
+function clip(text, max) {
+   if (text.length <= max) return text;
+   return `${text.slice(0, max - 3).replace(/\s+\S*$/, "")}...`;
+}
+
 function addNews(item) {
    if (item.link && news.some((n) => n.link === item.link)) return;
    // Before the first strictly older item, so same-day items keep their
@@ -154,7 +160,7 @@ function prNews(entry) {
    return {
       date: entry.merged_at,
       type: "oss",
-      text: `Merged into ${entry.repo}${stars}: ${entry.title}`.slice(0, 159),
+      text: clip(`Merged into ${entry.repo}${stars}: ${entry.title}`, 159),
       link: entry.url,
       ...(impact ? { impact } : {}),
    };
@@ -357,7 +363,7 @@ async function addNewAcceptedDiscussions(list) {
       addNews({
          date: acceptedAt(node).slice(0, 10),
          type: "community",
-         text: `Accepted answer on ${repo}: ${title}`.slice(0, 159),
+         text: clip(`Accepted answer on ${repo}: ${title}`, 159),
          link: node.url,
          impact: "minor",
       });

@@ -79,7 +79,7 @@
                   "1": "Architected an end-to-end MLOps pipeline on SageMaker, automating data processing, multi-model training and ensemble model creation for medical image classification.",
                   "2": "Deployed SageMaker endpoints with blue-green rollout, auto-scaling and drift detection, so model updates ship with zero downtime and roll back automatically.",
                   "3": "Provisioned the entire infrastructure with Terraform and built CI/CD with CodePipeline and CodeBuild, deploying a CloudFront frontend and an API Gateway and Lambda inference API.",
-                  "4": "Published the solution under aws-samples (MIT-0): 4 Terraform stacks and 13 reusable modules for any labeled images, with quality gates, drift-driven retraining and responsible AI safeguards (Fairlearn fairness gate, Model Card, Bedrock Guardrails, optional A2I review)."
+                  "4": "Published the solution under aws-samples (MIT-0): 4 Terraform stacks and 13 reusable modules for two-class image datasets, with quality gates, drift-driven retraining and responsible AI safeguards (Fairlearn fairness gate, Model Card, Bedrock Guardrails, optional A2I review)."
                },
                "case_study": {
                   "problem": "Medical image classification needed an automated path from data processing and multi-model training to production endpoints that update without downtime.",

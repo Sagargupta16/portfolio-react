@@ -30,7 +30,7 @@
    {
       "date": "2026-11-26",
       "type": "community",
-      "text": "Accepted answer on aliasvault/aliasvault: How do I get prompted to generate a new passkey on a site for an account where i do not have one, when I do have a di",
+      "text": "Accepted answer on aliasvault/aliasvault: How to get prompted for a new passkey when another account on the site already has one",
       "link": "https://github.com/orgs/aliasvault/discussions/2644",
       "impact": "minor"
    },
