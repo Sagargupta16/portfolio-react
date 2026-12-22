@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.3] - 2026-12-22
+
+### Changed
+
+- **Wording pass over the project cards, features, contribution titles and News.** Dashes used to join sentences, "+" for "and", arrows, sales phrases and leftover "Fix:" prefixes are gone. Facts are unchanged, and so are the headline, taglines and About.
+
 ## [4.26.2] - 2026-12-22
 
 ### Changed

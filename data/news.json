@@ -385,7 +385,7 @@
    {
       "date": "2026-04-30",
       "type": "oss",
-      "text": "Merged into awslabs/agent-plugins: Fix: check file extension before defusedxml dependency",
+      "text": "Merged into awslabs/agent-plugins: Check file extension before defusedxml dependency",
       "link": "https://github.com/awslabs/agent-plugins/pull/132"
    },
    {
@@ -465,19 +465,19 @@
    {
       "date": "2026-03",
       "type": "launch",
-      "text": "Released GitScope: a Chrome extension and dashboard with deep GitHub profile insights",
+      "text": "Released GitScope: a Chrome extension and dashboard that add insights to GitHub profiles",
       "link": "https://chromewebstore.google.com/detail/gitscope/fndaanihifimmlnmkjdmjbbkbdajolff"
    },
    {
       "date": "2026-03",
       "type": "launch",
-      "text": "Released Claude Cost Optimizer: a Claude Code plugin for cutting Claude Code costs",
+      "text": "Released Claude Cost Optimizer: a Claude Code plugin for reducing usage costs",
       "link": "https://sagargupta.online/claude-cost-optimizer/"
    },
    {
       "date": "2026-03",
       "type": "launch",
-      "text": "Released MCP Toolkit: drop-in auth, caching, rate limiting and logging for MCP servers",
+      "text": "Released MCP Toolkit: auth, caching, rate limiting and logging for MCP servers",
       "link": "https://github.com/Sagargupta16/mcp-toolkit"
    },
    {
@@ -489,7 +489,7 @@
    {
       "date": "2026-02",
       "type": "launch",
-      "text": "Released Instagram Likes Leaderboard: find your biggest fans and ghost followers in the browser",
+      "text": "Released Instagram Likes Leaderboard: likes, stats and follower analysis in the browser",
       "link": "https://sagargupta.online/InstagramLikesLeaderboard/"
    },
    {
