@@ -168,12 +168,17 @@
          ],
          "internal_achievements": [
             {
+               "title": "Built internal AI agents that make other builders' work easier and faster; one has 800+ active users across Amazon",
+               "type": "program",
+               "year": "2026"
+            },
+            {
                "title": "AWS Professional Services MLOps SME program graduate",
                "type": "program",
                "year": "2025"
             },
             {
-               "title": "7x TFC Ambassador across 4 communities: Generative AI, Agentic AI, GenAI/ML and Anthropic Claude (AI/ML), AWS DevOps Agent (Cloud Ops), Serverless and Connect (Communication Apps); NGDE Member (graduated) in Builder Experience",
+               "title": "7x TFC Ambassador across 4 communities: Generative AI, Agentic AI, GenAI/ML and Anthropic Claude (AI/ML), AWS DevOps Agent (Cloud Ops), Serverless and Connect (Communication Apps); 2x Member (graduated), including NGDE in Builder Experience",
                "type": "program",
                "year": "2025-2026"
             },
