@@ -21,7 +21,7 @@ import type { Keys, Loop, TintProps } from "./kit/sceneTokens";
  * svg-forge, in the order the plugin runs its scripts:
  *   forge.py      the command (--kind flow --data ...) writes an animated card
  *   the card      plays its own flow: a dot rides node to node
- *   validate      a pass over the file ticks the SV001 to SV023 rule groups
+ *   validate      a pass over the file ticks the SV001 to SV024 rule groups
  *                 green and the report reads ok
  *   frames.py     the timeline renders as a contact sheet; the playhead steps
  *                 through the six sampled frames of the loop

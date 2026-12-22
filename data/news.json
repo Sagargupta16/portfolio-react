@@ -1,5 +1,40 @@
 [
    {
+      "date": "2026-12-21",
+      "type": "community",
+      "text": "Accepted answer on orientechnologies/orientdb: How to see currently running statements?",
+      "link": "https://github.com/orientechnologies/orientdb/discussions/10998",
+      "impact": "minor"
+   },
+   {
+      "date": "2026-12-04",
+      "type": "community",
+      "text": "Accepted answer on LibreBooking/librebooking: LibreBooking without ext-LDAP",
+      "link": "https://github.com/LibreBooking/librebooking/discussions/1953",
+      "impact": "minor"
+   },
+   {
+      "date": "2026-11-29",
+      "type": "community",
+      "text": "Accepted answer on franciscoBSalgueiro/en-croissant: How to use this new feature: support for importing images and convert it to FEN?",
+      "link": "https://github.com/franciscoBSalgueiro/en-croissant/discussions/1104",
+      "impact": "minor"
+   },
+   {
+      "date": "2026-11-27",
+      "type": "community",
+      "text": "Accepted answer on sysadminsmedia/homebox: Need guidance regarding Total Value",
+      "link": "https://github.com/sysadminsmedia/homebox/discussions/1849",
+      "impact": "minor"
+   },
+   {
+      "date": "2026-11-26",
+      "type": "community",
+      "text": "Accepted answer on aliasvault/aliasvault: How to get prompted for a new passkey when another account on the site already has one",
+      "link": "https://github.com/orgs/aliasvault/discussions/2644",
+      "impact": "minor"
+   },
+   {
       "date": "2026-11-25",
       "type": "oss",
       "text": "Merged into terraform-aws-modules/terraform-aws-dynamodb-table: Replace deprecated hash_key/range_key with key_schema",
@@ -337,20 +372,8 @@
    {
       "date": "2026-07",
       "type": "launch",
-      "text": "Released Ledger Sync: a self-hosted finance dashboard with an AI chatbot over your own statements",
-      "link": "https://sagargupta.online/ledger-sync/"
-   },
-   {
-      "date": "2026-07",
-      "type": "launch",
       "text": "Published skillcheck on npm: a conformance suite for Agent Skills with 36 rules and a 3-runtime extension registry",
       "link": "https://www.npmjs.com/package/@sagargupta1610/skillcheck"
-   },
-   {
-      "date": "2026-06",
-      "type": "launch",
-      "text": "Opened a Claude Code plugin marketplace with 16 curated plugins",
-      "link": "https://github.com/Sagargupta16/claude-skills"
    },
    {
       "date": "2026-05",
@@ -368,7 +391,7 @@
    {
       "date": "2026-04",
       "type": "launch",
-      "text": "Released Bedrock Multi-Model MCP: use any AWS Bedrock model from Claude Code or any MCP client",
+      "text": "Released Bedrock Multi-Model MCP: use any Amazon Bedrock model from Claude Code or any MCP client",
       "link": "https://github.com/Sagargupta16/bedrock-multi-model-mcp"
    },
    {
@@ -436,6 +459,12 @@
    {
       "date": "2026-03",
       "type": "launch",
+      "text": "Opened a Claude Code plugin marketplace, now at 16 plugins of its own",
+      "link": "https://github.com/Sagargupta16/claude-skills"
+   },
+   {
+      "date": "2026-03",
+      "type": "launch",
       "text": "Released GitScope: a Chrome extension and dashboard with deep GitHub profile insights",
       "link": "https://chromewebstore.google.com/detail/gitscope/fndaanihifimmlnmkjdmjbbkbdajolff"
    },
@@ -444,6 +473,18 @@
       "type": "launch",
       "text": "Released Claude Cost Optimizer: a Claude Code plugin for cutting Claude Code costs",
       "link": "https://sagargupta.online/claude-cost-optimizer/"
+   },
+   {
+      "date": "2026-03",
+      "type": "launch",
+      "text": "Released MCP Toolkit: drop-in auth, caching, rate limiting and logging for MCP servers",
+      "link": "https://github.com/Sagargupta16/mcp-toolkit"
+   },
+   {
+      "date": "2026-03",
+      "type": "launch",
+      "text": "Started Awesome MCP Servers: a curated list of Model Context Protocol servers and resources",
+      "link": "https://github.com/Sagargupta16/awesome-mcp-servers"
    },
    {
       "date": "2026-02",
@@ -457,6 +498,18 @@
       "text": "Earned AWS Certified Developer - Associate",
       "link": "https://www.credly.com/badges/be7f9e0a-593a-4544-8dfd-f69f669ec57d",
       "impact": "major"
+   },
+   {
+      "date": "2026-01",
+      "type": "launch",
+      "text": "Released Ledger Sync: a self-hosted personal finance dashboard for your own bank statements",
+      "link": "https://sagargupta.online/ledger-sync/"
+   },
+   {
+      "date": "2025-11",
+      "type": "launch",
+      "text": "Released SelfHub: an MCP server that acts as a personal memory hub for AI assistants",
+      "link": "https://github.com/Sagargupta16/SelfHub"
    },
    {
       "date": "2025-07-07",
@@ -478,24 +531,6 @@
       "impact": "major"
    },
    {
-      "date": "2025-03",
-      "type": "launch",
-      "text": "Released SelfHub: an MCP server that acts as a personal memory hub for AI assistants",
-      "link": "https://github.com/Sagargupta16/SelfHub"
-   },
-   {
-      "date": "2025-03",
-      "type": "launch",
-      "text": "Released MCP Toolkit: drop-in auth, caching, rate limiting and logging for MCP servers",
-      "link": "https://github.com/Sagargupta16/mcp-toolkit"
-   },
-   {
-      "date": "2025-03",
-      "type": "launch",
-      "text": "Started Awesome MCP Servers: a curated list of Model Context Protocol servers and resources",
-      "link": "https://github.com/Sagargupta16/awesome-mcp-servers"
-   },
-   {
       "date": "2024-09-10",
       "type": "cert",
       "text": "Earned HashiCorp Certified: Terraform Associate (003)",
@@ -505,7 +540,7 @@
    {
       "date": "2024-08",
       "type": "work",
-      "text": "Moved up to ProServe (Cloud Consultant) - DevOps/MLOps at AWS",
+      "text": "Joined AWS full-time as ProServe (Cloud Consultant) - DevOps/MLOps",
       "impact": "major"
    },
    {
@@ -518,7 +553,7 @@
    {
       "date": "2024-07",
       "type": "education",
-      "text": "Post-graduated: MCA from NIT Warangal, First Division with Distinction (CGPA 8.38)",
+      "text": "Completed MCA at NIT Warangal, First Division with Distinction (CGPA 8.38)",
       "impact": "major"
    },
    {
@@ -541,7 +576,7 @@
    {
       "date": "2023-12",
       "type": "launch",
-      "text": "Built a LeetCode contest rating predictor: a neural network trained on 121K+ contest records",
+      "text": "Built a LeetCode contest rating predictor: a neural network behind a FastAPI and React app",
       "link": "https://leetcode-rating-predictor.onrender.com/"
    },
    {
@@ -606,7 +641,7 @@
    {
       "date": "2021-09",
       "type": "education",
-      "text": "Started MCA (post-graduation) at NIT Warangal"
+      "text": "Started MCA at NIT Warangal"
    },
    {
       "date": "2021-09",
