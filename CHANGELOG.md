@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.1] - 2026-12-22
+
+A fact check of every section against its live source: the released resume, Credly, LeetCode, GitHub and each project's own repository.
+
+### Changed
+
+- **Location and dates follow the resume.** Bengaluru on the profile, the current AWS role and the page metadata (the 2024 internship stays Hyderabad). Two engagement date ranges and the lead bullets of the current engagement match the resume released on 2026-12-21.
+- **Project cards match their repositories.** Counts, tool lists, model names, dates and features that had moved on were corrected, among them the three aws-samples solutions, Ledger Sync, LeetCode Rating Predictor, Bedrock Multi-Model MCP, ITR Agent, orrery and svg-forge. Deploy Guide links to its site.
+- **News dates.** SelfHub, MCP Toolkit, Awesome MCP Servers, the plugin marketplace and Ledger Sync carry the month they were first published.
+- **Names and grammar.** Amazon Bedrock, Amazon Q Developer, `terraform test`, MCP and OOP are written the way their owners write them; past roles are in the past tense; missing articles and filler words in the experience bullets are fixed. Kubernetes joins the DevOps skills, as on the resume.
+- **Synced data.** Five accepted discussion answers with their News items, six project versions, stars and LeetCode solved counts.
+
+### Fixed
+
+- **CI and deploys work again.** New advisories against `cross-spawn` failed the dependency audit from 2026-12-21, which also held back the redeploy that carries the new resume. `cross-spawn`, `glob` and `minimatch` are pinned to patched versions.
+
 ## [4.26.0] - 2026-11-26
 
 The open source block in Projects no longer grows with the lists behind it.

@@ -6,8 +6,8 @@
          "title": "ProServe (Cloud Consultant) - DevOps/MLOps",
          "position": "Full-time",
          "company": "Amazon Web Services",
-         "location": "Hyderabad, India",
-         "summary": "Helping enterprise customers design, migrate, implement and build scalable solutions on AWS with infrastructure automation and MLOps.",
+         "location": "Bengaluru, India",
+         "summary": "Helping enterprise customers design, build and migrate scalable solutions on AWS with infrastructure automation and MLOps.",
          "scene": "consulting-loop",
          "projects": [
             {
@@ -15,9 +15,9 @@
                "date": "Feb 2026 - Present",
                "scene": "landing-zone",
                "description": {
-                  "1": "Built a Terraform landing zone: Organizations OUs, SCPs, tag policies, account baselines and least-privilege deploy roles.",
-                  "2": "Automated network onboarding and tag-based firewall access with Transit Gateway.",
-                  "3": "Codified backup, patching and access with AWS Backup, Systems Manager Patch Manager and IAM Identity Center."
+                  "1": "Own the DevOps and infrastructure as code lifecycle for a multi-account AWS landing zone: organization design, security and governance controls, Terraform and CI/CD across all environments.",
+                  "2": "Automated account vending, network onboarding and deployments on Terraform Cloud with OIDC federation, so pipelines run without long-lived AWS keys.",
+                  "3": "Built the Terraform behind it: OUs, SCPs, tag policies, account baselines, Transit Gateway with tag-based firewall access, AWS Backup, Patch Manager and IAM Identity Center."
                },
                "case_study": {
                   "problem": "An enterprise customer needed its AWS landing zone built and managed as code.",
@@ -46,7 +46,7 @@
             },
             {
                "name": "DevOps Consultant, Financial market infrastructure customer",
-               "date": "Aug 2025 - Nov 2025",
+               "date": "Aug 2025 - Dec 2025",
                "scene": "tf-modernize",
                "description": {
                   "1": "Refactored and wrote Terraform infrastructure code for security and scalability.",
@@ -76,10 +76,10 @@
                "date": "Jun 2025 - Aug 2025",
                "scene": "mlops-loop",
                "description": {
-                  "1": "Architected end-to-end MLOps pipeline on SageMaker, automating data processing, multi-model training, and ensemble model creation for medical image classification.",
+                  "1": "Architected an end-to-end MLOps pipeline on SageMaker, automating data processing, multi-model training and ensemble model creation for medical image classification.",
                   "2": "Deployed SageMaker endpoints with blue-green rollout, auto-scaling and drift detection, so model updates ship with zero downtime and roll back automatically.",
-                  "3": "Provisioned entire infrastructure with Terraform and built CI/CD via CodePipeline and CodeBuild, deploying CloudFront frontend and API Gateway + Lambda inference API.",
-                  "4": "Published the solution under aws-samples (MIT-0): 86 Terraform files across 4 stacks and 13 reusable modules, with clinical quality gates, closed-loop drift retraining, and responsible-AI safeguards (Fairlearn bias gates, Model Cards, Bedrock Guardrails, optional A2I review)."
+                  "3": "Provisioned the entire infrastructure with Terraform and built CI/CD with CodePipeline and CodeBuild, deploying a CloudFront frontend and an API Gateway and Lambda inference API.",
+                  "4": "Published the solution under aws-samples (MIT-0): 4 Terraform stacks and 13 reusable modules for any labeled images, with quality gates, drift-driven retraining and responsible AI safeguards (Fairlearn fairness gate, Model Card, Bedrock Guardrails, optional A2I review)."
                },
                "case_study": {
                   "problem": "Medical image classification needed an automated path from data processing and multi-model training to production endpoints that update without downtime.",
@@ -108,7 +108,7 @@
             },
             {
                "name": "DevOps Consultant, Global financial services customer",
-               "date": "Oct 2024 - Aug 2025",
+               "date": "Sep 2024 - Oct 2025",
                "scene": "security-controls",
                "description": {
                   "1": "Wrote tested Terraform modules (terraform test, PyTest) for AWS services on a landing zone team.",
@@ -128,7 +128,7 @@
                "skills": [
                   "AWS",
                   "Terraform",
-                  "tftest",
+                  "terraform test",
                   "PyTest",
                   "EventBridge",
                   "CloudWatch",
@@ -265,18 +265,18 @@
          "position": "Internship",
          "company": "Ikarus-3D",
          "location": "Mohali, India",
-         "summary": "Containerized and deployed production applications on AWS, building CI/CD pipelines and establishing code quality infrastructure.",
+         "summary": "Containerized and deployed production applications on AWS, and set up CI/CD pipelines and code quality checks.",
          "scene": "ikarus-devops",
          "projects": [
             {
                "name": "Web Application Containerization and Deployment",
                "date": "May 2023 - Jul 2023",
                "description": {
-                  "1": "Containerized application with Docker and deployed to AWS using ECR and ECS services.",
-                  "2": "Implemented comprehensive CI/CD pipeline using GitHub Actions, automating linting, testing, building, and deployment processes.",
-                  "3": "Standardized codebase with multi-language linting (pylint, flake8, Black, ESLint, Stylelint) and unit testing (Pytest, Jest).",
+                  "1": "Containerized the application with Docker and deployed it to AWS on ECR and ECS.",
+                  "2": "Built a CI/CD pipeline with GitHub Actions that automates linting, testing, building and deployment.",
+                  "3": "Standardized the codebase with multi-language linting (pylint, flake8, Black, ESLint, Stylelint) and unit tests (Pytest, Jest).",
                   "4": "Deployed SonarQube on AWS EC2 with RDS integration for continuous code quality analysis.",
-                  "5": "Provisioned Forem platform using Ansible for streamlined infrastructure automation."
+                  "5": "Provisioned the Forem platform with Ansible."
                },
                "case_study": {
                   "problem": "A web application needed containerized deployment on AWS, an automated CI/CD pipeline and consistent code quality checks.",
@@ -330,7 +330,7 @@
             "Git",
             "GitHub",
             "React",
-            "Nodejs"
+            "Node.js"
          ]
       },
       {
@@ -342,8 +342,8 @@
          "location": "Warangal, Telangana, India",
          "summary": "Facilitated student-faculty communication and managed class operations for MCA Final Year.",
          "description": {
-            "1": "Facilitate effective communication between students and faculty, representing the class in meetings.",
-            "2": "Collaborate with class representatives to address student concerns and enhance the learning environment."
+            "1": "Represented the class in meetings and kept communication open between students and faculty.",
+            "2": "Worked with other class representatives to address student concerns and improve the learning environment."
          },
          "skills": ["Communication", "Leadership", "Teamwork", "Management"]
       }

@@ -45,20 +45,21 @@
       "SageMaker",
       "Bedrock",
       "Amazon Bedrock AgentCore",
-      "Amazon Q"
+      "Amazon Q Developer"
    ],
    "devops": [
       "Terraform",
       "HCP Terraform",
       "Atlantis",
       "Infrastructure as Code",
-      "tftest",
+      "terraform test",
       "PyTest",
       "Packer",
       "Policy-as-Code",
       "Checkov",
       "DevSecOps",
       "Docker",
+      "Kubernetes",
       "GitHub Actions",
       "CI/CD Pipelines",
       "GitOps",
@@ -93,7 +94,7 @@
    "ai_tools": [
       "Claude Code",
       "Kiro",
-      "MCP Protocol",
+      "Model Context Protocol (MCP)",
       "AI Agent Frameworks",
       "Anthropic SDK",
       "OpenAI API",
