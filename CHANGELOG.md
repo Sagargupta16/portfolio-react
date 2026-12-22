@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.5] - 2026-12-22
+
+### Changed
+
+- The two TFC memberships are named: Serverless and NGDE.
+
 ## [4.26.4] - 2026-12-22
 
 ### Changed
