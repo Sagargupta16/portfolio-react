@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.2] - 2026-12-22
+
+### Changed
+
+- The AWS role lists the internal AI agents under Programs & Recognition.
+- TFC roles read 7x Ambassador and 2x Member. The Stats highlight that counted communities shows the memberships instead.
+
 ## [4.26.1] - 2026-12-22
 
 A fact check of every section against its live source: the released resume, Credly, LeetCode, GitHub and each project's own repository.
