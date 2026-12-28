@@ -43,6 +43,12 @@
    "footer": {
       "copyright": "© {year} {name}. All rights reserved.",
       "disclaimer": "Personal projects and opinions are my own and do not represent Amazon or AWS.",
+      "analytics_credit": {
+         "caption": "100% privacy-first analytics",
+         "by": "by",
+         "name": "Simple Analytics",
+         "url": "https://www.simpleanalytics.com?utm_source=sagargupta.online&utm_content=badge"
+      },
       "easter_egg": "You found the secret! Thanks for exploring.",
       "end_line": "You've reached the bottom. Everything from here is an *email*.",
       "hold_copy": "Hold to copy {email}",

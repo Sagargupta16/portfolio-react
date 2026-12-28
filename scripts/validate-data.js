@@ -843,6 +843,7 @@ const UI_COPY = {
    footer: {
       copyright: ["year", "name"],
       disclaimer: [],
+      analytics_credit: { caption: [], by: [], name: [], url: [] },
       easter_egg: [],
       end_line: [],
       hold_copy: ["email"],
@@ -978,6 +979,12 @@ const UI_COPY = {
 };
 requireCopy(ui, "ui", UI_COPY);
 requireOneAccent(ui?.footer?.end_line, "ui.footer.end_line");
+// The free plan check of Simple Analytics looks for this link.
+requireUrlOnHost(
+   ui?.footer?.analytics_credit?.url,
+   "ui.footer.analytics_credit.url",
+   "www.simpleanalytics.com",
+);
 // A doodle nobody can answer would stall the footer's Pictionary round.
 for (const doodle of FOOTER_DOODLES) {
    const copy = ui?.footer?.scenes?.pictionary?.doodles?.[doodle];

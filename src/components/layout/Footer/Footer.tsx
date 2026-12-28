@@ -11,6 +11,7 @@ import { getUiCopy } from "@data/ui";
 import { fillTemplate } from "@utils/fillTemplate";
 import { segments } from "@utils/accentSegments";
 import VariantSwitcher from "@components/ui/VariantSwitcher";
+import AnalyticsCredit from "./AnalyticsCredit";
 import FooterStage, { type SceneStep } from "./FooterStage";
 import FooterSocial from "./FooterSocial";
 import HoldToCopy from "./HoldToCopy";
@@ -205,6 +206,7 @@ const Footer = () => {
                   {fillTemplate(COPY.copyright, { year: CURRENT_YEAR, name })}
                </p>
                <p>{COPY.disclaimer}</p>
+               <AnalyticsCredit />
             </div>
          </div>
       </footer>
