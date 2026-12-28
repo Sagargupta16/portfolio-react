@@ -797,6 +797,13 @@ export interface UiCopy {
    footer: {
       copyright: string;
       disclaimer: string;
+      /** The Simple Analytics badge wording and link, as their snippet has them. */
+      analytics_credit: {
+         caption: string;
+         by: string;
+         name: string;
+         url: string;
+      };
       easter_egg: string;
       /** May mark ONE word as *accent*, like a section title. */
       end_line: string;

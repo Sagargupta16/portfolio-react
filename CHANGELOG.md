@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.26.7] - 2026-12-28
+
+### Added
+
+- **Simple Analytics badge.** The legal lines of the footer end with the text badge of Simple Analytics, which its free plan requires; without it the dashboard, API and exports of the site stay locked.
+
 ## [4.26.6] - 2026-12-22
 
 ### Fixed
