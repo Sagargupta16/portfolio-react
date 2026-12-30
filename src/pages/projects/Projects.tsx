@@ -13,9 +13,6 @@ import { Search, X } from "lucide-react";
 import {
    getAllProjects,
    getFeaturedProjects,
-   getCollaborativeProjects,
-   getOtherProjects,
-   getCommunityProjects,
    getSpotlightProjectId,
 } from "@data/projects";
 import { getSectionCopy } from "@data/sections";
@@ -30,7 +27,7 @@ import {
 import PageSection from "@components/layout/PageSection";
 import useMotionPreference from "@hooks/useMotionPreference";
 import useSectionNavigation from "@hooks/useSectionNavigation";
-import type { Project, ProjectFilter } from "@/types";
+import type { ProjectFilter } from "@/types";
 import { fillTemplate } from "@utils/fillTemplate";
 import { parseProjectDate } from "@utils/projectMetadata";
 import {
@@ -41,7 +38,7 @@ import {
    writeProjectParam,
 } from "@utils/projectLink";
 import { FILTERS, filterLabel } from "./projectConstants";
-import type { ProjectCategory, ProjectWithCategory } from "./projectConstants";
+import type { ShowcaseProject } from "./projectConstants";
 import ProjectGrid from "./ProjectGrid";
 import OpenSourceBanner from "./OpenSourceBanner";
 import ProjectModal from "./ProjectModal";
@@ -73,7 +70,6 @@ const CHIP_STYLE: CSSProperties = {
    display: "inline-flex",
    alignItems: "center",
    gap: 8,
-   padding: "8px 12px",
    minHeight: 44,
    borderRadius: CHIP_RADIUS,
    fontSize: 13,
@@ -100,47 +96,40 @@ const TAP = { scale: 0.97 };
 // browser's fieldset frame so it lays out exactly like the old div.
 const FIELDSET_RESET: CSSProperties = { border: 0, margin: 0, padding: 0 };
 
-// The chip each project list sits under. A project in a list not named here
-// still shows under "All", filed as "Others" like getCategoryColors does.
-const CATEGORY_LISTS: [ProjectCategory, Project[]][] = [
-   ["Featured", getFeaturedProjects()],
-   ["Community", getCommunityProjects()],
-   ["Collab", getCollaborativeProjects()],
-   ["Others", getOtherProjects()],
-];
-const CATEGORY_OF = new Map(
-   CATEGORY_LISTS.flatMap(([category, list]) =>
-      list.map((project) => [project, category] as const),
-   ),
-);
-
-// Every project with its category, in "All" order.
-const PROJECTS: ProjectWithCategory[] = getAllProjects().map((project) => ({
+// Every project, in "All" order. Featured is a pick on top of the groups, so
+// a featured project shows under its own group as well.
+const FEATURED = new Set(getFeaturedProjects());
+const PROJECTS: ShowcaseProject[] = getAllProjects().map((project) => ({
    ...project,
-   category: CATEGORY_OF.get(project) ?? "Others",
+   featured: FEATURED.has(project),
 }));
 
-const countIn = (category: ProjectCategory) =>
-   PROJECTS.filter((project) => project.category === category).length;
+const projectsIn = (filter: ProjectFilter): ShowcaseProject[] => {
+   if (filter === "All") return [...PROJECTS];
+   if (filter === "Featured") return PROJECTS.filter((p) => p.featured);
+   return PROJECTS.filter((p) => p.group === filter);
+};
 
 // Counts per filter -- drive both the badge text and the "hide empty" rule.
 // Typed by the filter union, so a misspelt or missing chip fails to compile.
 const COUNTS: Record<ProjectFilter, number> = {
    All: PROJECTS.length,
-   Featured: countIn("Featured"),
-   Community: countIn("Community"),
-   Collab: countIn("Collab"),
-   Others: countIn("Others"),
+   Featured: projectsIn("Featured").length,
+   Agents: projectsIn("Agents").length,
+   Cloud: projectsIn("Cloud").length,
+   Apps: projectsIn("Apps").length,
+   Tools: projectsIn("Tools").length,
+   Learning: projectsIn("Learning").length,
 };
 
-// Skip categories with zero items so the filter bar never shows dead options.
+// Skip groups with zero items so the filter bar never shows dead options.
 // "All" is kept even at zero so the bar still renders with a fallback.
 const VISIBLE_FILTERS = FILTERS.filter((f) => f === "All" || COUNTS[f] > 0);
 
 const PROJECTS_BY_SLUG = new Map(
    PROJECTS.map((project) => [projectSlug(project.title), project]),
 );
-const openProject = (project: ProjectWithCategory) =>
+const openProject = (project: ShowcaseProject) =>
    writeProjectParam(projectSlug(project.title));
 const closeProject = () => writeProjectParam(null);
 
@@ -151,7 +140,7 @@ const Projects = () => {
    const { title, subtitle, search } = getSectionCopy("projects");
    const [query, setQuery] = useState("");
    // The grid filters on a deferred copy of the query, so the input stays
-   // responsive while up to 49 layout-animated cards re-measure in a
+   // responsive while over 50 layout-animated cards re-measure in a
    // background render that the next keystroke can interrupt.
    const deferredQuery = useDeferredValue(query);
    const searchRef = useRef<HTMLInputElement>(null);
@@ -191,22 +180,19 @@ const Projects = () => {
          ? getSpotlightProjectId()
          : null;
 
-   const categoryProjects = useMemo(() => {
-      const list =
-         activeFilter === "All"
-            ? [...PROJECTS]
-            : PROJECTS.filter((project) => project.category === activeFilter);
-
-      return list.sort(
-         (a, b) =>
-            parseProjectDate(b.date).getTime() -
-            parseProjectDate(a.date).getTime(),
-      );
-   }, [activeFilter]);
+   const shownProjects = useMemo(
+      () =>
+         projectsIn(activeFilter).sort(
+            (a, b) =>
+               parseProjectDate(b.date).getTime() -
+               parseProjectDate(a.date).getTime(),
+         ),
+      [activeFilter],
+   );
 
    const filteredProjects = useMemo(() => {
       const terms = deferredQuery.trim().toLowerCase().split(/\s+/);
-      const matches = categoryProjects.filter((project) => {
+      const matches = shownProjects.filter((project) => {
          const text = [
             project.title,
             project.description,
@@ -222,7 +208,7 @@ const Projects = () => {
       return spotlight
          ? [spotlight, ...matches.filter((project) => project !== spotlight)]
          : matches;
-   }, [categoryProjects, deferredQuery, spotlightProjectId]);
+   }, [shownProjects, deferredQuery, spotlightProjectId]);
 
    const hasSpotlight = filteredProjects.some(
       (project) => project.id === spotlightProjectId,

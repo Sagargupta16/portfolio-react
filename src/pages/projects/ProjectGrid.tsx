@@ -1,14 +1,14 @@
 import { memo, type PointerEvent } from "react";
 import { AnimatePresence } from "motion/react";
-import type { ProjectWithCategory } from "./projectConstants";
+import type { ShowcaseProject } from "./projectConstants";
 import ProjectCard from "./ProjectCard";
 
 interface ProjectGridProps {
-   projects: ProjectWithCategory[];
+   projects: ShowcaseProject[];
    spotlightProjectId: number | null;
    /** True once the filter has changed: later cards mount as swap entries. */
    hasFiltered: boolean;
-   onOpenProject: (project: ProjectWithCategory) => void;
+   onOpenProject: (project: ShowcaseProject) => void;
 }
 
 // One delegated listener for the whole grid: the card under a mouse pointer gets
@@ -52,7 +52,7 @@ const ProjectGrid = ({
          <AnimatePresence mode="popLayout">
             {projects.map((project, idx) => (
                <ProjectCard
-                  key={`${project.category}-${project.id}-${project.title}`}
+                  key={project.id}
                   data={project}
                   index={idx}
                   entering={hasFiltered}

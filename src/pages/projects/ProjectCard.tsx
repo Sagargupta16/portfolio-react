@@ -14,23 +14,20 @@ import { fillTemplate } from "@utils/fillTemplate";
 import { hasProjectUrl } from "@utils/projectMetadata";
 import useMotionPreference from "@hooks/useMotionPreference";
 import usePauseOffscreen from "@hooks/usePauseOffscreen";
-import {
-   getCategoryColors,
-   type ProjectWithCategory,
-} from "./projectConstants";
+import { GROUP_COLORS, type ShowcaseProject } from "./projectConstants";
 import ProjectLink from "./ProjectLink";
 import ProjectCardHeader from "./ProjectCardHeader";
 import ProjectCover from "./covers/ProjectCover";
 
 interface ProjectCardProps {
-   data: ProjectWithCategory;
+   data: ShowcaseProject;
    index?: number;
    /** Mounted by a filter change (short rise, index stagger), not the first scroll reveal. */
    entering?: boolean;
    spotlight?: boolean;
    /** Names the visible list; layout is measured only when it changes. */
    layoutKey?: string;
-   onOpen?: (project: ProjectWithCategory) => void;
+   onOpen?: (project: ShowcaseProject) => void;
    /** AnimatePresence popLayout measures and pins the leaving card through this ref. */
    ref?: Ref<HTMLDivElement>;
 }
@@ -87,9 +84,7 @@ const ProjectCard = ({
    usePauseOffscreen(rootRef);
    const hasGithub = hasProjectUrl(data.github);
    const hasLive = hasProjectUrl(data.live);
-   const colors = getCategoryColors(data.category);
-   const isFeatured = data.category === "Featured";
-   const isCollab = data.category === "Collab";
+   const colors = GROUP_COLORS[data.group];
 
    const hasDetail =
       (data.features?.length ?? 0) > 0 ||
@@ -138,12 +133,7 @@ const ProjectCard = ({
          <ProjectCover projectId={data.id} accent={colors.accent} />
 
          <div className="project-card-body">
-            <ProjectCardHeader
-               data={data}
-               isFeatured={isFeatured}
-               isCollab={isCollab}
-               spotlight={spotlight}
-            />
+            <ProjectCardHeader data={data} spotlight={spotlight} />
 
             {/* Description (clamped -- full text lives in the modal) */}
             <p className="project-card-summary">{data.description}</p>

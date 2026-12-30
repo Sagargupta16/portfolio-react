@@ -88,21 +88,25 @@ The personal Maker mark uses [maker.json](src/assets/brand/maker.json) for its s
 
 ### Add or remove a project
 
-1. Add a record to one of `featured_projects`, `community_projects`, `collaborative_projects`, or `other_projects` in [data/projects.json](data/projects.json). Copy a neighboring record's shape and choose a numeric ID unused across all four groups. Dates use a full month and year, such as `"September 2026"`. Set `status` to `active` (in production or shipping releases), `beta` (early, partial or unreleased) or `complete` (finished, maintenance only); the validator rejects anything else. Leave `version` out: the weekly live-data sync fills it in for active and beta projects.
+1. Add a record to one of `featured_projects`, `community_projects`, `collaborative_projects`, or `other_projects` in [data/projects.json](data/projects.json). The list decides who reads the record (`featured_projects` also puts it under the Featured chip, and the profile README is generated from these lists). Set `group` to what the project is: `Agents`, `Cloud`, `Apps`, `Tools` or `Learning`; it picks the filter chip and the card color. Copy a neighboring record's shape and choose a numeric ID unused across all four lists. Dates use a full month and year, such as `"September 2026"`. Set `status` to `active` (in production or shipping releases), `beta` (early, partial or unreleased) or `complete` (finished, maintenance only); the validator rejects anything else. Leave `version` out: the weekly live-data sync fills it in for active and beta projects.
 2. Add the same ID to `COVER_BY_ID` in [coverRegistry.ts](src/pages/projects/covers/coverRegistry.ts). Every project requires exactly one registered cover. For example, an entry inside that object can be `1000: { Scene: WebAppScene, variant: "directory" },` when the new record has ID `1000`.
 3. Every cover is an animated scene (screenshots were retired in 4.18.0). Reuse an existing scene and supported variant when the project shares its mechanism, or add a new one beside the registry. A scene shows the repo's real mechanism with its own nouns, and for a deployed app it also echoes the real UI's layout (shared drawing parts are in `covers/kit/`).
 4. Featured projects can add an optional `case_study` object (`problem`, `built`, `decisions` as 2 to 4 short phrases, `outcome`) that renders as the At a glance brief; write it only from the entry's own text and the repo's README. Experience projects accept the same field.
 5. Experience roles and their engagements can name an animated scene with an optional `scene` key in [data/experience.json](data/experience.json). The available keys and their lazy components are in [sceneRegistry.ts](src/pages/experience/scenes/sceneRegistry.ts); `pnpm validate:data` rejects a key that is not registered. A role's scene plays on its timeline card; an engagement's scene is the banner on its card in the details view.
-6. Run `pnpm validate:data`, then check the project in its category and the All filter. Open its detail modal and verify its source/demo links.
+6. Run `pnpm validate:data`, then check the project in its group and the All filter. Open its detail modal and verify its source/demo links.
 7. When removing a project, remove both its JSON record and its cover registration. Remove an image import or asset only when no remaining cover uses it.
 
 The validator reports `missing project id` for a JSON record without a cover and `orphan project id` for a cover without a record. Keep registry keys as numeric literals, matching the existing entries.
+
+### Change the project groups
+
+The groups are the entries after `Featured` in `FILTERS` ([projectConstants.ts](src/pages/projects/projectConstants.ts)). A new one needs its `ProjectGroup` type in [types/index.ts](src/types/index.ts), a color in `GROUP_COLORS`, a count in `COUNTS` ([Projects.tsx](src/pages/projects/Projects.tsx)) and a label under `projects.filters` in [data/sections.json](data/sections.json); TypeScript and `pnpm validate:data` name whichever is missing.
 
 ### Choose the spotlight project
 
 Set the top-level `spotlight_project_id` in [data/projects.json](data/projects.json) to the numeric ID of a record in `featured_projects`. For example, `"spotlight_project_id": 49` selects SageMaker Image Classification MLOps (the current spotlight), and `15` selects Ledger Sync.
 
-The selected project appears first with a Spotlight label and a wide desktop card. The remaining featured projects stay sorted by date. Search results and other categories use the regular date-sorted grid.
+The selected project appears first with a Spotlight label and a wide desktop card. The remaining featured projects stay sorted by date. Search results and other groups use the regular date-sorted grid.
 
 Set the value to `null` or remove the setting to disable the spotlight. If you remove the selected project or move it out of `featured_projects`, update this setting too. `pnpm validate:data` rejects invalid IDs.
 

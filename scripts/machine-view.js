@@ -257,13 +257,9 @@ const experienceBlock = (experience) => [
    ...(experience.positions_of_responsibility ?? []).flatMap(positionLines),
 ];
 
-const PROJECT_GROUPS = [
-   ["collaborative_projects", "Collaborative"],
-   ["other_projects", "Other"],
-   ["community_projects", "Community and tools"],
-];
-
-const projectsBlock = (projects) => [
+// Featured projects in full, then the rest under their groups, in the order and
+// with the names of the site's filter chips (projects.filters in sections.json).
+const projectsBlock = ({ projects, sections }) => [
    "## Projects",
    "",
    "### Featured",
@@ -272,16 +268,20 @@ const projectsBlock = (projects) => [
       projectLine(project, { long: true }),
    ),
    "",
-   ...PROJECT_GROUPS.filter(([key]) => projects[key]?.length).flatMap(
-      ([key, label]) => [
-         `### ${label}`,
+   ...Object.entries(sections.projects.filters).flatMap(([group, label]) => {
+      const members = [
+         ...(projects.community_projects ?? []),
+         ...(projects.collaborative_projects ?? []),
+         ...(projects.other_projects ?? []),
+      ].filter((project) => project.group === group);
+      if (members.length === 0) return [];
+      return [
+         `### ${clean(label)}`,
          "",
-         ...projects[key].map((project) =>
-            projectLine(project, { long: false }),
-         ),
+         ...members.map((project) => projectLine(project, { long: false })),
          "",
-      ],
-   ),
+      ];
+   }),
 ];
 
 function openSourceBlock(projects) {
@@ -416,7 +416,7 @@ function buildMarkdown(d) {
       ...aboutBlock(d),
       ...impactBlock(personal),
       ...experienceBlock(d.experience),
-      ...projectsBlock(d.projects),
+      ...projectsBlock(d),
       ...openSourceBlock(d.projects),
       ...skillsBlock(d.skills),
       ...certificationsBlock(d),

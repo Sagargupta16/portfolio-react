@@ -13,6 +13,17 @@
    gap: 8px;
 }
 
+/* Tight enough on phones that the seven chips fit three rows from 375px. */
+.project-filters button {
+   padding: 8px 10px;
+}
+
+@media (min-width: 640px) {
+   .project-filters button {
+      padding: 8px 12px;
+   }
+}
+
 .project-search {
    --project-accent: var(--color-accent-blue-light);
    display: flex;

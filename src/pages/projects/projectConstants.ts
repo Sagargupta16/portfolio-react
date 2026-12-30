@@ -6,31 +6,32 @@ import { getSectionCopy } from "@data/sections";
 import type {
    Project,
    ProjectFilter,
+   ProjectGroup,
    OpenSourceContribution,
    CommunityDiscussion,
 } from "@/types";
-import { AMBER, BLUE_LIGHT, GREEN, SKY } from "@/constants/theme";
+import { AMBER, BLUE_LIGHT, BLUE_PALE, GREEN, SKY } from "@/constants/theme";
 
 /* Chip order. These are ids: each one's on-screen label is
-   projects.filters in data/sections.json. */
+   projects.filters in data/sections.json. Every chip after Featured is also
+   a project group, the `group` of each record in data/projects.json. */
 export const FILTERS = [
    "All",
    "Featured",
-   "Community",
-   "Collab",
-   "Others",
+   "Agents",
+   "Cloud",
+   "Apps",
+   "Tools",
+   "Learning",
 ] as const satisfies readonly ProjectFilter[];
 
 const FILTER_LABELS = getSectionCopy("projects").filters;
 
-/** Every filter chip but "All" is also a project category. */
-export type ProjectCategory = Exclude<ProjectFilter, "All">;
-
-/** The on-screen name of a filter chip or project category. */
+/** The on-screen name of a filter chip or project group. */
 export const filterLabel = (filter: ProjectFilter): string =>
    FILTER_LABELS[filter];
 
-export interface CategoryColors {
+export interface GroupColors {
    accent: string;
    gradient: string;
    /** Colour function open at its alpha slot: append e.g. `0.1)`. */
@@ -39,26 +40,32 @@ export interface CategoryColors {
 }
 
 // Each gradient runs from the accent token to one deeper step of its own hue.
-const CATEGORY_COLORS: Record<string, CategoryColors> = {
-   Featured: {
-      accent: BLUE_LIGHT,
-      gradient: `linear-gradient(to right, ${BLUE_LIGHT}, #3b82f6)`,
-      bgAlpha: "rgb(var(--ch-blue-light) / ",
-      borderAlpha: "rgb(var(--ch-blue-light) / ",
-   },
-   Community: {
+export const GROUP_COLORS: Record<ProjectGroup, GroupColors> = {
+   Agents: {
       accent: GREEN,
       gradient: `linear-gradient(to right, ${GREEN}, #16a34a)`,
       bgAlpha: "rgb(var(--ch-green) / ",
       borderAlpha: "rgb(var(--ch-green) / ",
    },
-   Collab: {
+   Cloud: {
+      accent: BLUE_LIGHT,
+      gradient: `linear-gradient(to right, ${BLUE_LIGHT}, #3b82f6)`,
+      bgAlpha: "rgb(var(--ch-blue-light) / ",
+      borderAlpha: "rgb(var(--ch-blue-light) / ",
+   },
+   Apps: {
       accent: SKY,
       gradient: `linear-gradient(to right, ${SKY}, #0ea5e9)`,
       bgAlpha: "rgb(var(--ch-sky) / ",
       borderAlpha: "rgb(var(--ch-sky) / ",
    },
-   Others: {
+   Tools: {
+      accent: BLUE_PALE,
+      gradient: `linear-gradient(to right, ${BLUE_PALE}, ${BLUE_LIGHT})`,
+      bgAlpha: "rgb(var(--ch-blue-pale) / ",
+      borderAlpha: "rgb(var(--ch-blue-pale) / ",
+   },
+   Learning: {
       accent: AMBER,
       gradient: `linear-gradient(to right, ${AMBER}, #d97706)`,
       bgAlpha: "rgb(var(--ch-amber) / ",
@@ -66,12 +73,9 @@ const CATEGORY_COLORS: Record<string, CategoryColors> = {
    },
 };
 
-/** Resolve a category string to its palette, falling back to "Others". */
-export const getCategoryColors = (category: string): CategoryColors =>
-   CATEGORY_COLORS[category] ?? CATEGORY_COLORS.Others;
-
-export interface ProjectWithCategory extends Project {
-   category: ProjectCategory;
+export interface ShowcaseProject extends Project {
+   /** Hand-picked: also listed under the Featured chip. */
+   featured: boolean;
 }
 
 export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] =

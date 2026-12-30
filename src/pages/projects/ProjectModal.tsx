@@ -3,16 +3,13 @@ import useBreakpoint from "@hooks/useBreakpoint";
 import useFocusTrap from "@hooks/useFocusTrap";
 import useScrollLock from "@hooks/useScrollLock";
 import ModalShell from "@components/ui/ModalShell";
-import {
-   getCategoryColors,
-   type ProjectWithCategory,
-} from "./projectConstants";
+import { GROUP_COLORS, type ShowcaseProject } from "./projectConstants";
 import ProjectModalHeader from "./ProjectModalHeader";
 import ProjectModalBody from "./ProjectModalBody";
 import ProjectCover from "./covers/ProjectCover";
 
 interface ProjectModalProps {
-   project: ProjectWithCategory | null;
+   project: ShowcaseProject | null;
    onClose: () => void;
 }
 
@@ -38,10 +35,7 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
       return () => document.removeEventListener("keydown", onEsc);
    }, [project, onEsc]);
 
-   const colors = project
-      ? getCategoryColors(project.category)
-      : getCategoryColors("Others");
-   const isFeatured = project?.category === "Featured";
+   const colors = GROUP_COLORS[project?.group ?? "Apps"];
 
    return (
       <ModalShell
@@ -53,10 +47,10 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
       >
          {project && (
             <>
-               {/* Category accent bar */}
+               {/* Group accent bar */}
                <div
                   style={{
-                     height: isFeatured ? 4 : 3,
+                     height: project.featured ? 4 : 3,
                      background: colors.gradient,
                      borderRadius: "20px 20px 0 0",
                   }}

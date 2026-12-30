@@ -17,14 +17,14 @@ import {
    DURATION,
    EASING,
 } from "@/constants/theme";
-import type { CategoryColors, ProjectWithCategory } from "./projectConstants";
+import type { GroupColors, ShowcaseProject } from "./projectConstants";
 import { getProjectDemo } from "./demos/demoRegistry";
 
 const { demo: DEMO_COPY, common: COMMON_COPY } = getUiCopy();
 
 interface ProjectModalBodyProps {
-   project: ProjectWithCategory;
-   colors: CategoryColors;
+   project: ShowcaseProject;
+   colors: GroupColors;
    isMobile: boolean;
 }
 

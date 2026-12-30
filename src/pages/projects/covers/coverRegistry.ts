@@ -40,6 +40,12 @@ const AmongUsScene = lazy(() => import("./AmongUsScene"));
 const StudyHubScene = lazy(() => import("./StudyHubScene"));
 const LibraryScene = lazy(() => import("./LibraryScene"));
 const CostScene = lazy(() => import("./CostScene"));
+const ForemanScene = lazy(() => import("./ForemanScene"));
+const FarrierScene = lazy(() => import("./FarrierScene"));
+const ZoetropeScene = lazy(() => import("./ZoetropeScene"));
+const SkillListScene = lazy(() => import("./SkillListScene"));
+const CraftScene = lazy(() => import("./CraftScene"));
+const ConfabScene = lazy(() => import("./ConfabScene"));
 
 type ProjectCover = {
    Scene: SceneComponent;
@@ -90,6 +96,12 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    57: { Scene: DiagramScene }, // orrery
    58: { Scene: ForgeScene }, // svg-forge
    59: { Scene: BrainScene }, // agent-brain
+   62: { Scene: ForemanScene }, // foreman
+   63: { Scene: FarrierScene }, // farrier
+   64: { Scene: ZoetropeScene }, // zoetrope
+   65: { Scene: SkillListScene }, // Awesome Agent Skills
+   66: { Scene: CraftScene }, // craftsmanship
+   67: { Scene: ConfabScene }, // Confab
    60: { Scene: WorkflowScene }, // Shared Workflows
    45: { Scene: DocsScene, variant: "lint" }, // skillcheck (npm CLI)
    47: { Scene: TaxScene }, // ITR Agent
