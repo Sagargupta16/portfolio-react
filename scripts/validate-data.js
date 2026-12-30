@@ -826,10 +826,9 @@ const UI_COPY = {
       palette_key: [],
       contact: [],
       more: [],
-      menu_open: [],
-      menu_close: [],
+      menu: [],
       menu_label: [],
-      menu_dismiss: [],
+      search: [],
    },
    hero: {
       projects_cta: [],

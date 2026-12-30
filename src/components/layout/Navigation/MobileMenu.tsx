@@ -1,187 +1,178 @@
-import { memo, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, X } from "lucide-react";
-import { TEXT_SECONDARY, GLASS_BORDER, DURATION } from "@/constants/theme";
-import useFocusTrap from "@hooks/useFocusTrap";
+import { memo } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, Search, X } from "lucide-react";
+import { NAV_SECTIONS } from "@/constants/sections";
+import { DURATION, EASING } from "@/constants/theme";
 import useScrollLock from "@hooks/useScrollLock";
 import { getUiCopy } from "@data/copyShell";
-import { fillTemplate } from "@utils/fillTemplate";
-import type { NavSection } from "./Nav";
+import { setPaletteOpen } from "@utils/paletteState";
+import NotesToggle from "./NotesToggle";
+import useNavMenu from "./useNavMenu";
 
 const COPY = getUiCopy().nav;
 
+const STOPS = [{ id: "hero", label: COPY.home, number: "00" }, ...NAV_SECTIONS];
+
+const SHEET_TRANSITION = {
+   type: "spring",
+   stiffness: 320,
+   damping: 34,
+} as const;
+const RAIL_TRANSITION = {
+   duration: DURATION.slow,
+   delay: 0.12,
+   ease: EASING.cinematic,
+};
+const LABEL_TRANSITION = { duration: 0.2, ease: EASING.brisk };
+const ICON_TRANSITION = { duration: 0.18, ease: "easeOut" } as const;
+
 interface MobileMenuProps {
-   open: boolean;
-   sections: NavSection[];
    activeSection: string;
    onNavigate: (id: string) => void;
-   onClose: () => void;
 }
 
-const MobileMenu = ({
-   open,
-   sections,
-   activeSection,
-   onNavigate,
-   onClose,
-}: MobileMenuProps) => {
-   const panelRef = useFocusTrap<HTMLDivElement>(open);
+/**
+ * The phone nav: one wide button that names the section on screen, over a
+ * sheet that maps the whole page. The rail fills down to where the visitor is,
+ * and the numbers are the ones on the section headings.
+ */
+const MobileMenu = ({ activeSection, onNavigate }: MobileMenuProps) => {
+   const {
+      open,
+      setOpen,
+      close,
+      dismiss,
+      wrapRef,
+      triggerRef,
+      panelId,
+      onBlur,
+   } = useNavMenu();
    useScrollLock(open);
 
-   // Skips an Escape a layer above (the palette) already handled, so one press
-   // closes only the topmost layer.
-   const onEsc = useCallback(
-      (e: KeyboardEvent) => {
-         if (e.key !== "Escape" || e.defaultPrevented) return;
-         e.preventDefault();
-         onClose();
-      },
-      [onClose],
-   );
-
-   // While open: lock page scroll and allow Escape to dismiss -- mirrors the
-   // project/experience modal behavior so the overlay can't be tabbed/scrolled
-   // behind on touch. useFocusTrap restores focus to the hamburger on close.
-   useEffect(() => {
-      if (!open) return;
-      document.addEventListener("keydown", onEsc);
-      return () => document.removeEventListener("keydown", onEsc);
-   }, [open, onEsc]);
+   const activeIndex = STOPS.findIndex(({ id }) => id === activeSection);
+   const here = activeIndex > 0 ? STOPS[activeIndex] : null;
 
    return (
-      <AnimatePresence>
-         {open && (
-            <motion.div
-               // Above the annotation layer (45) and banner (46), under the
-               // nav (50).
-               style={{ position: "fixed", inset: 0, zIndex: 48 }}
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               exit={{ opacity: 0 }}
-               transition={{ duration: DURATION.quick }}
-            >
-               {/* Backdrop */}
-               <motion.div
-                  style={{
-                     position: "absolute",
-                     inset: 0,
-                     backgroundColor: "rgb(var(--ch-black) / 0.55)",
-                  }}
-                  onClick={onClose}
-               />
-
-               {/* Slide-in panel */}
-               <motion.div
-                  ref={panelRef}
-                  id="mobile-menu"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={COPY.menu_label}
-                  tabIndex={-1}
-                  data-lenis-prevent
-                  style={{
-                     position: "absolute",
-                     top: 64,
-                     right: 0,
-                     bottom: 0,
-                     width: "min(288px, 85vw)",
-                     overflowY: "auto",
-                     overscrollBehavior: "contain",
-                     backgroundColor: "rgb(var(--ch-bg) / 0.97)",
-                     borderLeft: `1px solid ${GLASS_BORDER}`,
-                     boxShadow: "-10px 0 40px rgb(var(--ch-black) / 0.3)",
-                  }}
-                  initial={{ x: "100%" }}
-                  animate={{ x: 0 }}
-                  exit={{ x: "100%" }}
-                  transition={{
-                     type: "spring",
-                     stiffness: 300,
-                     damping: 30,
-                  }}
-               >
-                  <div
-                     style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        padding: "24px 12px",
-                        gap: 2,
-                     }}
+      <div ref={wrapRef} className="nav-map" onBlur={onBlur}>
+         <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="nav-map-trigger"
+            aria-expanded={open}
+            aria-controls={panelId}
+         >
+            {here && <span className="sr-only">{COPY.menu}: </span>}
+            <span className="nav-map-here">
+               <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                     key={here?.id ?? "menu"}
+                     className="nav-map-here__label"
+                     initial={{ y: 14, opacity: 0 }}
+                     animate={{ y: 0, opacity: 1 }}
+                     exit={{ y: -14, opacity: 0 }}
+                     transition={LABEL_TRANSITION}
                   >
-                     <button
-                        type="button"
-                        onClick={onClose}
-                        aria-label={COPY.menu_dismiss}
-                        style={{
-                           width: 44,
-                           height: 44,
-                           alignSelf: "flex-end",
-                           display: "inline-flex",
-                           alignItems: "center",
-                           justifyContent: "center",
-                           color: TEXT_SECONDARY,
-                           background: "transparent",
-                           border: "none",
-                           borderRadius: 10,
-                           cursor: "pointer",
-                        }}
-                     >
-                        <X size={20} />
-                     </button>
-                     <button
-                        type="button"
-                        onClick={() => onNavigate("hero")}
-                        className="mobile-nav-link"
-                        aria-current={
-                           activeSection === "hero" ? "location" : undefined
-                        }
-                     >
-                        <span className="mobile-nav-number" aria-hidden="true">
-                           00
+                     {here && (
+                        <span className="nav-number" aria-hidden="true">
+                           {here.number}
                         </span>
-                        {COPY.home}
-                        <ArrowRight
-                           size={16}
-                           className="action-arrow"
+                     )}
+                     {here?.label ?? COPY.menu}
+                  </motion.span>
+               </AnimatePresence>
+            </span>
+            <motion.span
+               key={open ? "close" : "open"}
+               initial={{ rotate: -90, opacity: 0 }}
+               animate={{ rotate: 0, opacity: 1 }}
+               transition={ICON_TRANSITION}
+               aria-hidden="true"
+            >
+               {open ? <X size={18} /> : <Menu size={18} />}
+            </motion.span>
+         </button>
+
+         <AnimatePresence>
+            {open && (
+               <motion.div
+                  key="scrim"
+                  className="nav-map-scrim"
+                  onClick={close}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: DURATION.quick }}
+               />
+            )}
+            {open && (
+               <motion.div
+                  key="sheet"
+                  id={panelId}
+                  className="nav-map-sheet"
+                  initial={{ y: "-100%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "-100%" }}
+                  transition={SHEET_TRANSITION}
+               >
+                  <div className="nav-map-scroll" data-lenis-prevent>
+                     <div className="nav-map-list">
+                        <motion.div
                            aria-hidden="true"
+                           className="nav-map-rail"
+                           initial={{ scaleY: 0 }}
+                           animate={{
+                              scaleY: activeIndex / (STOPS.length - 1),
+                           }}
+                           transition={RAIL_TRANSITION}
                         />
-                     </button>
-                     {sections.map((section, index) => {
-                        const isActive = activeSection === section.id;
-                        return (
-                           <motion.button
-                              key={section.id}
-                              type="button"
-                              onClick={() => onNavigate(section.id)}
-                              className="mobile-nav-link"
-                              initial={{ opacity: 0, x: 20 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: index * 0.03 }}
-                              aria-current={isActive ? "location" : undefined}
-                              aria-label={fillTemplate(COPY.navigate_label, {
-                                 label: section.label,
-                              })}
-                           >
-                              <span
-                                 className="mobile-nav-number"
-                                 aria-hidden="true"
-                              >
-                                 {String(index + 1).padStart(2, "0")}
-                              </span>
-                              {section.label}
-                              <ArrowRight
-                                 size={16}
-                                 className="action-arrow"
-                                 aria-hidden="true"
-                              />
-                           </motion.button>
-                        );
-                     })}
+                        <ol aria-label={COPY.menu_label}>
+                           {STOPS.map(({ id, label, number }, index) => (
+                              <li key={id}>
+                                 <button
+                                    type="button"
+                                    onClick={() => {
+                                       close();
+                                       onNavigate(id);
+                                    }}
+                                    className={`nav-map-stop${index < activeIndex ? " is-passed" : ""}`}
+                                    aria-current={
+                                       index === activeIndex
+                                          ? "location"
+                                          : undefined
+                                    }
+                                 >
+                                    <span
+                                       className="nav-number"
+                                       aria-hidden="true"
+                                    >
+                                       {number}
+                                    </span>
+                                    {label}
+                                 </button>
+                              </li>
+                           ))}
+                        </ol>
+                     </div>
+                     <div className="nav-map-tools">
+                        <button
+                           type="button"
+                           onClick={() => {
+                              dismiss();
+                              setPaletteOpen(true);
+                           }}
+                           className="palette-trigger annotations-trigger"
+                        >
+                           <Search size={14} aria-hidden="true" />
+                           {COPY.search}
+                        </button>
+                        <NotesToggle onToggled={dismiss} />
+                     </div>
                   </div>
                </motion.div>
-            </motion.div>
-         )}
-      </AnimatePresence>
+            )}
+         </AnimatePresence>
+      </div>
    );
 };
 

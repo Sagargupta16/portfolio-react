@@ -782,10 +782,9 @@ export interface UiCopy {
       palette_key: string;
       contact: string;
       more: string;
-      menu_open: string;
-      menu_close: string;
+      menu: string;
       menu_label: string;
-      menu_dismiss: string;
+      search: string;
    };
    hero: {
       projects_cta: string;

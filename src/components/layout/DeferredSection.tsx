@@ -84,7 +84,6 @@ const DeferredSection = ({
          aria-label={label}
          tabIndex={-1}
          className={surface}
-         style={{ scrollMarginTop: 64 }}
       >
          {shouldRender ? (
             <ErrorBoundary

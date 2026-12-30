@@ -230,13 +230,11 @@ describe("navigation and persistent UI state", () => {
             query === MEDIA_QUERIES.mobile || query === MEDIA_QUERIES.tablet,
       });
       render(<App />);
-      fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+      fireEvent.click(screen.getByRole("button", { name: "Menu" }));
       expect(
-         screen.getByRole("dialog", { name: "Navigation menu" }),
+         screen.getByRole("list", { name: "Sections on this page" }),
       ).toBeTruthy();
-      fireEvent.click(
-         screen.getByRole("button", { name: "Open command palette" }),
-      );
+      fireEvent.click(screen.getByRole("button", { name: "Search" }));
       fireEvent.click(await screen.findByRole("option", { name: /cd about/ }));
       await waitFor(() => {
          expect(globalThis.location.hash).toBe("#about");

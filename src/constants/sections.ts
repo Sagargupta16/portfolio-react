@@ -25,9 +25,11 @@ export const CONTENT_SECTIONS = SECTION_LAYOUT.map((section) => ({
    label: getSectionCopy(section.id).nav,
 }));
 
-export const NAV_SECTIONS = CONTENT_SECTIONS.map(({ id, label }) => ({
+/* `number` is the one on the section's own heading. */
+export const NAV_SECTIONS = CONTENT_SECTIONS.map(({ id, label }, index) => ({
    id,
    label,
+   number: String(index + 1).padStart(2, "0"),
 }));
 
 /* Desktop nav: these stay as direct links; the rest sit under "More". */

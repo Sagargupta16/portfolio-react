@@ -12,7 +12,6 @@ type SceneComponent = ComponentType<SceneCoverProps>;
 // (and its chunk loads) when its card comes within 300 px of the viewport.
 const InfraScene = lazy(() => import("./InfraScene"));
 const McpScene = lazy(() => import("./McpScene"));
-const MlScene = lazy(() => import("./MlScene"));
 const MlopsScene = lazy(() => import("./MlopsScene"));
 const GraphScene = lazy(() => import("./GraphScene"));
 const GameScene = lazy(() => import("./GameScene"));
@@ -38,7 +37,6 @@ const PortfolioScene = lazy(() => import("./PortfolioScene"));
 const ArenaScene = lazy(() => import("./ArenaScene"));
 const AmongUsScene = lazy(() => import("./AmongUsScene"));
 const StudyHubScene = lazy(() => import("./StudyHubScene"));
-const LibraryScene = lazy(() => import("./LibraryScene"));
 const CostScene = lazy(() => import("./CostScene"));
 const ForemanScene = lazy(() => import("./ForemanScene"));
 const FarrierScene = lazy(() => import("./FarrierScene"));
@@ -74,17 +72,13 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    // Collaborative
    39: { Scene: ArenaScene }, // Code Arena
    21: { Scene: WebAppScene, variant: "placement" }, // Placemento
-   1: { Scene: WebAppScene, variant: "language" }, // Lingua Connect
    4: { Scene: AmongUsScene }, // LeetCode Among Us (collab id 4)
-   23: { Scene: WebAppScene, variant: "directory" }, // MCA NITW Website
    27: { Scene: StudyHubScene }, // Noobathon (Study HUB)
 
    // Others
    51: { Scene: WebAppScene, variant: "contacts" }, // Orbit (personal CRM)
-   46: { Scene: LibraryScene }, // Sagas (sagargupta.online/sagas)
    40: { Scene: AutomationScene, variant: "instagram" }, // Instagram Autopilot
    7: { Scene: InfraScene, variant: "pipeline" }, // Container Pipeline (GitHub Actions -> ECR -> ECS)
-   14: { Scene: MlScene }, // Stock Market Prediction
    11: { Scene: WebAppScene, variant: "social" }, // Brainstorm Verse
    5: { Scene: WebAppScene, variant: "travel" }, // Tour Vibes
    12: { Scene: GameScene, variant: "pacman" },

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import {
@@ -8,10 +8,13 @@ import {
    TEXT_SECONDARY,
 } from "@/constants/theme";
 import { getUiCopy } from "@data/copyShell";
+import NotesToggle from "./NotesToggle";
+import useNavMenu from "./useNavMenu";
 
 interface MoreSection {
    id: string;
    label: string;
+   number: string;
    blurb?: string;
 }
 
@@ -23,6 +26,8 @@ interface NavMoreMenuProps {
    pill: React.ReactNode;
    labelStyle: React.CSSProperties;
    inactiveColor: string;
+   /** Carry the "How it's built" toggle under the sections. */
+   notes: boolean;
 }
 
 // Hovering out leaves a beat before closing, so a diagonal move from the
@@ -31,28 +36,35 @@ const CLOSE_DELAY_MS = 140;
 const PANEL_TRANSITION = { duration: 0.16, ease: EASING.brisk };
 const PANEL_HIDDEN = { opacity: 0, y: -6, scale: 0.97 };
 const PANEL_SHOWN = { opacity: 1, y: 0, scale: 1 };
+const HERE_ENTER = { opacity: 0, y: 12 };
+const HERE_REST = { opacity: 1, y: 0 };
+const HERE_EXIT = { opacity: 0, y: -12 };
 const CHEVRON_TRANSITION = { duration: 0.18, ease: EASING.brisk };
 
 const PANEL_STYLE: React.CSSProperties = {
    position: "absolute",
    top: "calc(100% + 8px)",
-   right: 0,
-   width: 280,
+   left: 0,
+   width: 320,
+   // A phone on its side is shorter than the list, so it scrolls on its own.
+   maxHeight: "calc(100dvh - 78px)",
+   overflowY: "auto",
+   overscrollBehavior: "contain",
    padding: 6,
    borderRadius: 14,
-   background: "rgb(var(--ch-card) / 0.98)",
+   background: "rgb(var(--ch-card))",
    border: `1px solid ${GLASS_BORDER}`,
    boxShadow: "0 16px 40px rgb(var(--ch-black) / 0.45)",
-   transformOrigin: "top right",
+   transformOrigin: "top left",
    listStyle: "none",
    margin: 0,
 };
 
 /**
- * "More" in the desktop nav: a disclosure button over the secondary sections.
- * Click toggles it everywhere; a mouse also opens it on hover, and the first
- * click after that keeps it open. Escape, an outside press, a pick, or focus
- * leaving the menu closes it.
+ * "More" in the desktop nav: a disclosure button over the secondary sections,
+ * which adds the name of the one on screen ("More / Stats") while it is one of
+ * them. Click toggles it everywhere; a mouse also opens it on hover, and the
+ * first click after that keeps it open. useNavMenu closes it.
  */
 const NavMoreMenu = ({
    sections,
@@ -61,41 +73,25 @@ const NavMoreMenu = ({
    pill,
    labelStyle,
    inactiveColor,
+   notes,
 }: Readonly<NavMoreMenuProps>) => {
-   const [open, setOpen] = useState(false);
-   const wrapRef = useRef<HTMLDivElement>(null);
-   const triggerRef = useRef<HTMLButtonElement>(null);
+   const {
+      open,
+      setOpen,
+      close,
+      dismiss,
+      wrapRef,
+      triggerRef,
+      panelId,
+      onBlur,
+   } = useNavMenu();
    const closeTimerRef = useRef<number | undefined>(undefined);
    // A mouse opens the menu on hover; the click that usually follows on the
    // trigger should keep it open, not toggle it shut.
    const openedByHoverRef = useRef(false);
-   const panelId = useId();
-   const activeInMenu = sections.some(({ id }) => id === activeSection);
+   const here = sections.find(({ id }) => id === activeSection);
 
    const cancelClose = () => globalThis.clearTimeout(closeTimerRef.current);
-   const close = useCallback(() => {
-      globalThis.clearTimeout(closeTimerRef.current);
-      setOpen(false);
-   }, []);
-
-   useEffect(() => {
-      if (!open) return;
-      const onPointerDown = (e: PointerEvent) => {
-         if (!wrapRef.current?.contains(e.target as Node)) close();
-      };
-      const onKeyDown = (e: KeyboardEvent) => {
-         if (e.key !== "Escape" || e.defaultPrevented) return;
-         e.preventDefault();
-         close();
-         triggerRef.current?.focus();
-      };
-      document.addEventListener("pointerdown", onPointerDown);
-      document.addEventListener("keydown", onKeyDown);
-      return () => {
-         document.removeEventListener("pointerdown", onPointerDown);
-         document.removeEventListener("keydown", onKeyDown);
-      };
-   }, [open, close]);
 
    useEffect(() => () => globalThis.clearTimeout(closeTimerRef.current), []);
 
@@ -112,10 +108,7 @@ const NavMoreMenu = ({
       if (e.pointerType !== "mouse") return;
       cancelClose();
       openedByHoverRef.current = false;
-      closeTimerRef.current = globalThis.setTimeout(
-         () => setOpen(false),
-         CLOSE_DELAY_MS,
-      );
+      closeTimerRef.current = globalThis.setTimeout(close, CLOSE_DELAY_MS);
    };
    const onTriggerClick = () => {
       if (openedByHoverRef.current) {
@@ -124,9 +117,6 @@ const NavMoreMenu = ({
          return;
       }
       setOpen((o) => !o);
-   };
-   const onBlur = (e: React.FocusEvent<HTMLDivElement>) => {
-      if (!e.currentTarget.contains(e.relatedTarget)) close();
    };
 
    const pick = (id: string) => {
@@ -148,14 +138,28 @@ const NavMoreMenu = ({
             onClick={onTriggerClick}
             whileTap={{ scale: 0.97 }}
             animate={{
-               color: activeInMenu || open ? TEXT_PRIMARY : inactiveColor,
+               color: here || open ? TEXT_PRIMARY : inactiveColor,
             }}
             style={{ ...labelStyle, display: "inline-flex", gap: 4 }}
             aria-expanded={open}
             aria-controls={panelId}
          >
-            {activeInMenu && pill}
+            {here && pill}
             <span style={{ position: "relative" }}>{getUiCopy().nav.more}</span>
+            <AnimatePresence mode="popLayout" initial={false}>
+               {here && (
+                  <motion.span
+                     key={here.id}
+                     className="nav-more-here"
+                     initial={HERE_ENTER}
+                     animate={HERE_REST}
+                     exit={HERE_EXIT}
+                     transition={PANEL_TRANSITION}
+                  >
+                     <span aria-hidden="true">/</span> {here.label}
+                  </motion.span>
+               )}
+            </AnimatePresence>
             <motion.span
                aria-hidden="true"
                style={{ position: "relative", display: "inline-flex" }}
@@ -170,6 +174,7 @@ const NavMoreMenu = ({
             {open && (
                <motion.ul
                   id={panelId}
+                  data-lenis-prevent
                   style={PANEL_STYLE}
                   initial={PANEL_HIDDEN}
                   animate={PANEL_SHOWN}
@@ -186,6 +191,9 @@ const NavMoreMenu = ({
                               onClick={() => pick(section.id)}
                               aria-current={isActive ? "location" : undefined}
                            >
+                              <span className="nav-number" aria-hidden="true">
+                                 {section.number}
+                              </span>
                               <span
                                  className="nav-more-item__label"
                                  style={{ color: TEXT_PRIMARY }}
@@ -204,6 +212,11 @@ const NavMoreMenu = ({
                         </li>
                      );
                   })}
+                  {notes && (
+                     <li className="nav-more-notes">
+                        <NotesToggle onToggled={dismiss} />
+                     </li>
+                  )}
                </motion.ul>
             )}
          </AnimatePresence>
