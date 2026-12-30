@@ -312,7 +312,7 @@
       },
       {
          "id": 13,
-         "title": "Blue-Green AWS Terraform",
+         "title": "Zero-Downtime Deploys",
          "group": "Cloud",
          "description": "Terraform for blue-green deployment on AWS: a complete CI/CD pipeline with zero-downtime releases to ECS on EC2 behind an ALB, built on CodePipeline with KMS-encrypted artifacts.",
          "date": "July 2025",
@@ -342,7 +342,7 @@
             ],
             "outcome": "A push to main builds once, passes an 80% test coverage gate, deploys to test, and reaches prod after approval with zero downtime."
          },
-         "github": "https://github.com/Sagargupta16/terraform-aws-ecs-blue-green",
+         "github": "https://github.com/Sagargupta16/zero-downtime-deploys",
          "live": ""
       },
       {
@@ -715,7 +715,7 @@
       },
       {
          "id": 7,
-         "title": "AWS DevOps Infrastructure",
+         "title": "Container Pipeline",
          "group": "Cloud",
          "description": "A full-stack FARM (FastAPI, React, MongoDB) application containerized with Docker, with a GitHub Actions pipeline to Amazon ECR and ECS kept as a manually triggered reference deploy.",
          "date": "November 2023",
@@ -735,7 +735,7 @@
             "Docker Compose setup for local multi-container development",
             "Test coverage reporting with Pytest, linting with Flake8 and Prettier"
          ],
-         "github": "https://github.com/Sagargupta16/farm-stack-aws-ecs",
+         "github": "https://github.com/Sagargupta16/container-pipeline",
          "live": ""
       },
       {
@@ -1090,7 +1090,7 @@
             "Node CI that auto-detects pnpm, npm or yarn; Python CI on uv, Ruff and pytest",
             "Docker buildx and Terraform checks with SARIF output for code scanning",
             "GitHub Pages deploy and tag-triggered release with a changelog",
-            "One shared library to fix and update, used from Ledger Sync to Blue-Green AWS Terraform"
+            "One shared library to fix and update, used from Ledger Sync to Zero-Downtime Deploys"
          ],
          "github": "https://github.com/Sagargupta16/shared-workflows",
          "live": ""

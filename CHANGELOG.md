@@ -8,6 +8,7 @@ All notable changes to this project are documented here. Follows [Semantic Versi
 
 - **Projects are grouped by what they are.** The chips are Featured, Agents & Skills, Cloud & DevOps, Apps, Tools and Learning, in place of Community, Collab and Others. Each record in `projects.json` carries one `group`, and `pnpm validate:data` rejects a missing or unknown one. Featured is a pick on top of the groups, so a featured project also shows in its own group, and any project with a team shows it on its card. The Markdown view (`index.md`) uses the same groups.
 - orrery is a featured project; SelfHub moved to Agents & Skills.
+- **Two projects have clearer names**, and their repositories follow: Blue-Green AWS Terraform is Zero-Downtime Deploys (`zero-downtime-deploys`), and AWS DevOps Infrastructure is Container Pipeline (`container-pipeline`).
 
 ### Added
 

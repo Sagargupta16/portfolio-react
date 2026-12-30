@@ -83,7 +83,7 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    51: { Scene: WebAppScene, variant: "contacts" }, // Orbit (personal CRM)
    46: { Scene: LibraryScene }, // Sagas (sagargupta.online/sagas)
    40: { Scene: AutomationScene, variant: "instagram" }, // Instagram Autopilot
-   7: { Scene: InfraScene, variant: "pipeline" }, // AWS DevOps Infrastructure (GitHub Actions -> ECR -> ECS)
+   7: { Scene: InfraScene, variant: "pipeline" }, // Container Pipeline (GitHub Actions -> ECR -> ECS)
    14: { Scene: MlScene }, // Stock Market Prediction
    11: { Scene: WebAppScene, variant: "social" }, // Brainstorm Verse
    5: { Scene: WebAppScene, variant: "travel" }, // Tour Vibes

@@ -83,11 +83,15 @@ const TURNED_AWAY = beat({
    y: [0, 0, -10, 0, 0, 0],
 });
 
+/* the cards rest in the grid, clear at the top of the loop and drop in again */
 const landing = (col: number, dim: number) => {
    const on = readAt(col) + 0.03;
    return beat({
       times: [
          0,
+         0.02,
+         0.05,
+         0.06,
          on,
          on + 0.01,
          on + 0.14,
@@ -97,8 +101,8 @@ const landing = (col: number, dim: number) => {
          HOME,
          1,
       ],
-      opacity: [0, 0, 1, 1, 1, dim, dim, 0, 0],
-      y: [DROP, DROP, DROP, 0, 0, 0, 0, 0, DROP],
+      opacity: [1, 1, 0, 0, 0, 1, 1, 1, dim, dim, 1, 1],
+      y: [0, 0, 0, DROP, DROP, DROP, 0, 0, 0, 0, 0, 0],
    });
 };
 const DIM = 0.25;
