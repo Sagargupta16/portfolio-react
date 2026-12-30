@@ -215,7 +215,7 @@
             "esbuild"
          ],
          "features": [
-            "9-stat grid, coding personality, quick insights, and velocity trend",
+            "9-stat grid, coding personality, quick insights, and contribution trend",
             "Language breakdown, activity heatmap, contribution donut, repo growth timeline",
             "Profile comparison with 17 head-to-head stats, leaderboard across who you follow",
             "Personal dashboard with traffic data (views, clones, referrers) via GitHub OAuth"
@@ -277,7 +277,7 @@
          "id": 2,
          "title": "LeetCode Rating Predictor",
          "group": "Apps",
-         "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 242K+ contest records, served by a FastAPI backend that reads LeetCode GraphQL, with a React glassmorphism frontend.",
+         "description": "Predicts how a LeetCode contest will change your rating. A Dense neural network trained on 242K+ contest records powers a React web app, served by a FastAPI backend that reads LeetCode GraphQL, and a browser extension that runs the model on its own.",
          "date": "December 2023",
          "status": "active",
          "version": "2.6.2",
@@ -293,7 +293,7 @@
          "features": [
             "Dense neural network trained on 242K+ contest records",
             "Automated data pipeline via LeetCode GraphQL API",
-            "Glassmorphism React frontend with live contest selection and rank auto-fill",
+            "React frontend with live contest selection and rank auto-fill",
             "72 backend, 19 frontend and 17 browser-extension tests, Docker and Render deploy"
          ],
          "case_study": {
@@ -332,7 +332,7 @@
             "KMS encryption, least-privilege IAM and separate dev, test and prod environments"
          ],
          "case_study": {
-            "problem": "Shipping a container to production without downtime needs blue/green routing, a promotion path from test to prod, and rollback, wired the same way in every environment.",
+            "problem": "Shipping a container to production without downtime needs blue-green routing, a promotion path from test to prod, and rollback, wired the same way in every environment.",
             "built": "Wrote the Terraform that provisions the network, ECR, CI/CD pipelines and three isolated ECS environments for dev, test and prod in one terraform apply.",
             "decisions": [
                "Build once and promote the same artifact: test, manual approval, then prod",
@@ -447,7 +447,7 @@
          "id": 21,
          "title": "Placemento",
          "group": "Apps",
-         "description": "A placement management system for MCA students at NIT Warangal, with student dashboards, company profiles, placement analytics, JWT auth with email OTP password reset, interview experience sharing, and role-based access control. Built as a monorepo serving the entire batch.",
+         "description": "A placement management system for MCA students at NIT Warangal, with student dashboards, company profiles, placement analytics, JWT auth with email OTP password reset, interview experience sharing, and role-based access control. Built as a TypeScript monorepo for the whole MCA batch.",
          "date": "January 2024",
          "status": "complete",
          "tools_tech": [
@@ -476,7 +476,7 @@
          "id": 1,
          "title": "Lingua Connect",
          "group": "Apps",
-         "description": "An online platform built on the MERN stack that connects language learners with tutors for online lessons.",
+         "description": "A marketplace for one-on-one language lessons, built by a team at the TriNIT hackathon on the MERN stack. Students filter tutors by language, experience and price, book an open slot and pay through Stripe Checkout.",
          "date": "March 2024",
          "status": "complete",
          "tools_tech": [
@@ -485,13 +485,13 @@
             "React",
             "Vite",
             "Node.js",
-            "Payment Integration"
+            "Stripe"
          ],
          "features": [
-            "Language tutor matching",
-            "Flashcard storage",
-            "Lesson payments through Stripe Checkout",
-            "User registration and search"
+            "Tutor search by language, years of experience and price",
+            "Flashcard decks grouped by language",
+            "A class is booked only after Stripe confirms the payment",
+            "Tutors publish open slots and write language tests"
          ],
          "github": "https://github.com/Sagargupta16/Lingua-Connect",
          "live": "",
@@ -559,7 +559,7 @@
          "id": 27,
          "title": "Noobathon",
          "group": "Apps",
-         "description": "A team hackathon project built during MCA 1st year at the CSEA Noobathon event, featuring a multi-page website created collaboratively in a team of 3.",
+         "description": "A multi-page website built by a team of 3 at the CSEA Noobathon hackathon, in the first year of my MCA.",
          "date": "April 2022",
          "status": "complete",
          "tools_tech": ["HTML5", "CSS3", "Hackathon"],
@@ -567,7 +567,7 @@
             "Built in a team of 3",
             "CSEA Noobathon hackathon entry",
             "Multi-page website in plain HTML and CSS",
-            "First collaborative project"
+            "My first team project"
          ],
          "github": "https://github.com/sayani13-glitch/noobathon_ON-11_1",
          "live": "https://sayani13-glitch.github.io/noobathon_ON-11_1/",
@@ -606,7 +606,7 @@
          "id": 50,
          "title": "Kinfolk",
          "group": "Apps",
-         "description": "Collaborative family graph where relatives each keep their own record, invite each other, and join matching people without either side losing their copy. A family is modelled as a directed acyclic graph rather than a tree: parentage hangs off a union row, so remarriages, half-siblings, single parents, and adoption are ordinary data instead of renderer special cases. Cross-tree identity is a consent-gated link, so merging is non-destructive and an unlink restores both original views.",
+         "description": "A shared family graph where relatives keep their own record, invite each other, and join matching people without either side losing their copy. Families are stored as a graph instead of a strict tree, so remarriages, half-siblings, single parents and adoption all fit. Two records are linked only when both sides agree, and unlinking restores both original views.",
          "date": "August 2026",
          "status": "active",
          "version": "0.9.1",
@@ -621,13 +621,13 @@
             "Tailwind CSS 4"
          ],
          "features": [
-            "Family as a DAG: parentage hangs off a union row, so remarriages and adoption need no special cases",
-            "Consent-gated person links make cross-tree merging non-destructive and fully reversible",
-            "Union-find tree fusion with deterministic fused ids, so a combined graph is reproducible",
-            "Missing data is first-class: unknown is a stored value and approximate dates keep their own fields",
-            "Also a contact graph, where a friendship carries no generation and never reaches the layout engine",
+            "Family as a directed acyclic graph: children belong to a union of partners, so remarriages and adoption need no special cases",
+            "Links between two trees need consent from both sides, overwrite nothing and can be undone",
+            "Trees are combined with union-find and stable ids, so the same links always give the same graph",
+            "Handles incomplete history: unknown is a stored value and approximate dates keep their own fields",
+            "The data model also covers friends and colleagues, kept apart from the family layout",
             "Tree view or a searchable People directory, with profiles split into Family, About and Contact",
-            "Contact values never render on cards or in their accessible labels"
+            "Contact details stay off the cards, including their screen-reader labels"
          ],
          "github": "https://github.com/Sagargupta16/kinfolk",
          "live": "https://sagargupta.online/kinfolk/"
@@ -636,7 +636,7 @@
          "id": 51,
          "title": "Orbit",
          "group": "Apps",
-         "description": "Personal CRM for the people in your orbit: contacts, connections, and interaction history in a tabular relationship dashboard. FastAPI and SQLAlchemy 2 behind a React 19 frontend, with GitHub sign-in and a live Neon Postgres database. Contacts, interactions, circles, reminders and a dashboard all work end to end.",
+         "description": "A personal CRM that shows who to reach out to today. It keeps contacts, interactions, circles and reminders in one dashboard, and you set how often to stay in touch with each person. FastAPI and SQLAlchemy 2 behind a React 19 frontend, with GitHub sign-in and a live Neon Postgres database.",
          "date": "July 2026",
          "status": "active",
          "version": "0.2.3",
@@ -655,7 +655,7 @@
             "GitHub OAuth sign-in with protected routes and a live Neon-backed API",
             "Contacts table on GitHub Pages that turns into stacked cards on phones, calling a FastAPI backend on Vercel",
             "Alembic migrations over a SQLAlchemy 2 schema covering contacts, interactions, circles, and reminders",
-            "uv for Python and pnpm for the frontend, run together from root scripts"
+            "Dashboard of who is due today, upcoming reminders and birthdays, and recent activity"
          ],
          "github": "https://github.com/Sagargupta16/orbit",
          "live": "https://sagargupta.online/orbit/"
@@ -664,7 +664,7 @@
          "id": 46,
          "title": "Sagas",
          "group": "Apps",
-         "description": "Books written in the open, one chapter at a time: original fantasy, fan fiction, and essays. Astro static site with content collections and a small localStorage reader; every book is a folder of Markdown, drafts are public, and git history is the writing log.",
+         "description": "A place to write books in the open, one chapter at a time: original fantasy, fan fiction, and essays. The shelves are open and the first books are still to come. It is a static Astro site where every book is a folder of Markdown, drafts are public, git history is the writing log, and the reader remembers your place.",
          "date": "July 2026",
          "status": "active",
          "version": "0.3.1",
@@ -705,7 +705,7 @@
          ],
          "features": [
             "Queue mode: finished videos are published from a private release queue, at most two a day and 180 minutes apart",
-            "Durable receipts block blind reposts when a response is lost",
+            "Saved receipts stop a repost when a response is lost",
             "Generate mode: five weighted pillars, from tech explainers and stat stories to history timelines and myth vs fact",
             "Number grounding in generate mode: every figure on screen must appear in the source text, or the slot fails",
             "Headless Chrome frames encoded by ffmpeg to H.264, with 15 licensed Mixkit tracks"
@@ -730,10 +730,10 @@
             "MongoDB Atlas"
          ],
          "features": [
-            "Dockerized FARM stack with user management and blog system",
+            "Dockerized FARM stack with user management and a blog",
             "GitHub Actions CI on every push, with ECR and ECS deploy workflows run manually as a reference",
             "Docker Compose setup for local multi-container development",
-            "Test coverage reporting with Pytest, linting with Flake8 and Prettier"
+            "Pytest with an 80% coverage gate and Flake8 in CI, Prettier for formatting"
          ],
          "github": "https://github.com/Sagargupta16/container-pipeline",
          "live": ""
@@ -742,7 +742,7 @@
          "id": 14,
          "title": "Stock Market Prediction",
          "group": "Learning",
-         "description": "An LSTM neural network that predicts stock prices for major tech companies (AAPL, MSFT, AMZN, TSLA) using historical market data from Yahoo Finance with moving averages and technical analysis visualizations.",
+         "description": "A PyTorch LSTM that forecasts next-day closing prices for Apple, Microsoft, Amazon and Tesla, tested against a simple baseline and Amazon's Chronos-2 model. The baseline (tomorrow equals today) has the lowest average error on all four stocks, and the project reports that result.",
          "date": "December 2023",
          "status": "complete",
          "tools_tech": [
@@ -754,10 +754,10 @@
             "Jupyter"
          ],
          "features": [
-            "Multi-stock prediction (AAPL, MSFT, AMZN, TSLA)",
-            "LSTM neural network for time series forecasting",
-            "Moving averages and technical analysis",
-            "Actual vs predicted price comparisons"
+            "Next-day close forecast from five days of Yahoo Finance price history",
+            "Walk-forward benchmark: 8 test windows of 30 trading days per stock across 2022, retrained for each",
+            "Compared with a naive baseline, a log-return LSTM and zero-shot Chronos-2",
+            "Charts of actual vs predicted prices, plus 20-day and 50-day moving averages"
          ],
          "github": "https://github.com/Sagargupta16/Stock-market-prediction",
          "live": ""
@@ -766,7 +766,7 @@
          "id": 11,
          "title": "Brainstorm Verse",
          "group": "Apps",
-         "description": "An idea-sharing platform that started from JS Mastery's Next.js Threads tutorial, reworked around ideas and upgraded to the Next.js 16 App Router. It has an idea feed built on server actions, user profiles, Clerk authentication and profile photo uploads through UploadThing.",
+         "description": "An idea-sharing platform that started from JS Mastery's Next.js Threads tutorial, reworked around ideas and upgraded to the Next.js 16 App Router. People post ideas, upvote them and reply in threads, with profiles, search, Clerk sign-in and photo uploads through UploadThing.",
          "date": "August 2023",
          "status": "complete",
          "tools_tech": [
@@ -779,10 +779,10 @@
             "UploadThing"
          ],
          "features": [
-            "Next.js 16 App Router with TypeScript and shadcn/ui components",
-            "Authentication and onboarding with Clerk",
-            "Server-action idea posting with path revalidation, and profile photo upload",
-            "Forms with React Hook Form and Zod validation"
+            "Upvotes with Hot, New and Top feeds, one vote per person",
+            "Threaded replies, profiles, an activity page, and search across people and ideas",
+            "Clerk sign-in and onboarding, server actions for posts, replies and votes, Zod-validated forms",
+            "Demo mode with seeded data, no accounts or keys needed"
          ],
          "github": "https://github.com/Sagargupta16/brainstorm-verse",
          "live": ""
@@ -791,7 +791,7 @@
          "id": 5,
          "title": "Tour Vibes",
          "group": "Apps",
-         "description": "A full-stack MERN travel journal with JWT auth, image uploads via Multer, community and personal feeds with pagination, likes and comments, full-text search across titles, content and tags, and Framer Motion animations. Built with Vite 8, React 19 and shadcn/ui.",
+         "description": "A full-stack MERN travel journal where travelers post trips with photos, pin them on a world map, and like and comment on each other's journals. The live demo runs the whole app in the browser with a mock API, so it works without an account.",
          "date": "March 2023",
          "status": "complete",
          "tools_tech": [
@@ -807,8 +807,8 @@
          ],
          "features": [
             "JWT auth with 1-hour expiry, auto-logout, rate limiting on auth and feed endpoints",
-            "Travel posts with image uploads (Multer 5MB limit), tags, location, travel date",
-            "Community feed (paginated, sortable), likes/comments, full-text search",
+            "Journal map on OpenStreetMap showing every pinned journal, a pin picker for new posts, and a page per traveler",
+            "Community feed with photo uploads, tags, likes, comments, and full-text search across titles, content and tags",
             "Dark/light mode, Framer Motion transitions, skeleton loading, Sonner toasts"
          ],
          "github": "https://github.com/Sagargupta16/tour-vibes",
@@ -823,10 +823,10 @@
          "status": "complete",
          "tools_tech": ["Unity", "C#", "Game Development", "Unity2D"],
          "features": [
-            "Classic Pac-Man gameplay",
+            "Pac-Man moves through a maze collecting dots",
             "Unity 2D graphics",
-            "Keyboard controls",
-            "Game physics"
+            "Four ghosts that patrol the maze, each with its own speed setting",
+            "Arrow-key movement checked against walls with 2D raycasts"
          ],
          "github": "https://github.com/Sagargupta16/PacMan-Game__UnityEngine",
          "live": ""
@@ -840,9 +840,9 @@
          "status": "complete",
          "tools_tech": ["Unity", "C#", "Game Development", "Unity2D"],
          "features": [
-            "Classic Minesweeper gameplay",
-            "Grid-based mine detection",
-            "Mouse controls",
+            "Mines placed at random, with neighbor counts on opened cells",
+            "Three difficulty levels that change how many mines appear and the time limit",
+            "Main menu, countdown timer, score and game-over screen",
             "Unity 2D graphics"
          ],
          "github": "https://github.com/Sagargupta16/Minesweeper-Game__UnityEngine",
@@ -857,7 +857,7 @@
          "status": "complete",
          "tools_tech": ["Unity", "C#", "Game Development", "Unity2D"],
          "features": [
-            "Classic Snake gameplay",
+            "Main menu, sound effects and game-over screen",
             "Timer-stepped grid movement with adjustable snake and food-spawn speed sliders",
             "Score tracking",
             "Unity 2D graphics"
@@ -874,9 +874,9 @@
          "status": "complete",
          "tools_tech": ["Unity", "C#", "Game Development", "Unity2D"],
          "features": [
-            "Flappy Bird gameplay",
-            "Physics-based mechanics",
-            "Oscillating pipe obstacles",
+            "Bird movement on Unity 2D physics, with a camera that follows it",
+            "Pipes that move up and down at different speeds",
+            "Any collision restarts the level",
             "Unity 2D graphics"
          ],
          "github": "https://github.com/Sagargupta16/FlappyBird-Game__UnityEngine",
@@ -1075,7 +1075,7 @@
          "id": 60,
          "title": "Shared Workflows",
          "group": "Cloud",
-         "description": "Seven reusable GitHub Actions workflows that 10 of my active repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
+         "description": "Seven reusable GitHub Actions workflows that 9 of my repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
          "date": "May 2026",
          "status": "active",
          "version": "1.0.0",
@@ -1341,7 +1341,7 @@
          "id": 31,
          "title": "Awesome MCP Servers",
          "group": "Agents",
-         "description": "A curated awesome list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
+         "description": "A curated list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
          "date": "March 2026",
          "status": "active",
          "tools_tech": ["MCP", "AI Agents", "Curated List"],
@@ -1418,7 +1418,7 @@
          "id": 42,
          "title": "Credly Badge README Action",
          "group": "Tools",
-         "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
+         "description": "A GitHub Action that keeps your Credly certifications and badges in sync on your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
          "date": "March 2026",
          "status": "active",
          "version": "1.5.0",
@@ -2026,7 +2026,7 @@
    ],
    "demos": {
       "13": {
-         "slider_label": "Drag to compare before and after the blue/green cutover",
+         "slider_label": "Drag to compare before and after the blue-green cutover",
          "hint": "drag the divider or use the arrow keys",
          "stack": "ALB / ECS on EC2",
          "before": {

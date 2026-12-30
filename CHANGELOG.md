@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.27.1] - 2026-12-30
+
+### Changed
+
+- **Project wording reviewed against each repository.** Lingua Connect, Tour Vibes, Brainstorm Verse, Orbit and Kinfolk now describe what the apps do today, and the four Unity games name what they contain instead of generic features. Titles and `?project=` links are unchanged.
+
+### Fixed
+
+- Stock Market Prediction says it forecasts next-day closes and that the simple baseline has the lowest average error, instead of claiming that it predicts stock prices.
+- Shared Workflows is called by 9 repositories, not 10. Sagas says its first books are still to come.
+
 ## [4.27.0] - 2026-12-30
 
 ### Changed
