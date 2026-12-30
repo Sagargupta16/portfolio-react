@@ -134,7 +134,7 @@ src/
 │   ├── layout/
 │   │   ├── AmbientBackground.tsx      # Aurora glows + dot lattice + light beams
 │   │   ├── Header/                    # Hero (split into sub-components)
-│   │   ├── Navigation/                # Nav + DesktopNav (+ More menu) + MobileMenu
+│   │   ├── Navigation/                # Nav + DesktopNav (+ More menu) + MobileMenu (page map)
 │   │   ├── Footer/                    # Footer, FooterStage (loads and swaps scenes), HoldToCopy, SlideToContact, FooterSocial
 │   │   │   └── scenes/                # types.ts contract, registry.ts, one folder per scene, cast/ sprite engine
 │   │   ├── DeferredSection.tsx        # Stable anchors + lazy loading/error boundaries

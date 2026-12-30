@@ -473,33 +473,6 @@
          "contributors": ["Sagargupta16", "MCA NITW Team"]
       },
       {
-         "id": 1,
-         "title": "Lingua Connect",
-         "group": "Apps",
-         "description": "A marketplace for one-on-one language lessons, built by a team at the TriNIT hackathon on the MERN stack. Students filter tutors by language, experience and price, book an open slot and pay through Stripe Checkout.",
-         "date": "March 2024",
-         "status": "complete",
-         "tools_tech": [
-            "MongoDB",
-            "Express.js",
-            "React",
-            "Vite",
-            "Node.js",
-            "Stripe"
-         ],
-         "features": [
-            "Tutor search by language, years of experience and price",
-            "Flashcard decks grouped by language",
-            "A class is booked only after Stripe confirms the payment",
-            "Tutors publish open slots and write language tests"
-         ],
-         "github": "https://github.com/Sagargupta16/Lingua-Connect",
-         "live": "",
-         "team": "BugBiters",
-         "organization": "TriNIT",
-         "contributors": ["Sagargupta16", "Team Members"]
-      },
-      {
          "id": 4,
          "title": "LeetCode Among Us",
          "group": "Apps",
@@ -525,32 +498,6 @@
          ],
          "github": "https://github.com/MCA-NITW/leetcode_among_us",
          "live": "https://leetcode-among-us.onrender.com/",
-         "team": "MCA NITW Dev Team",
-         "organization": "MCA-NITW",
-         "contributors": ["Sagargupta16", "MCA NITW Team"]
-      },
-      {
-         "id": 23,
-         "title": "MCA NITW Website",
-         "group": "Apps",
-         "description": "A web portal for the MCA department at NIT Warangal with sign-in and an alumni directory. Pages for students, faculty, study materials and the placement cell are laid out as placeholders for the department to fill.",
-         "date": "February 2023",
-         "status": "complete",
-         "tools_tech": [
-            "React 19",
-            "React Router 8",
-            "Express 5",
-            "MongoDB",
-            "Mongoose"
-         ],
-         "features": [
-            "Alumni directory with individual profile pages",
-            "Sign-in with bcrypt-hashed passwords",
-            "Page structure for students, faculty, study materials and the placement cell",
-            "Light and dark mode, responsive design"
-         ],
-         "github": "https://github.com/MCA-NITW/mca_nitw",
-         "live": "https://mca-nitw.github.io/mca_nitw/",
          "team": "MCA NITW Dev Team",
          "organization": "MCA-NITW",
          "contributors": ["Sagargupta16", "MCA NITW Team"]
@@ -661,31 +608,6 @@
          "live": "https://sagargupta.online/orbit/"
       },
       {
-         "id": 46,
-         "title": "Sagas",
-         "group": "Apps",
-         "description": "A place to write books in the open, one chapter at a time: original fantasy, fan fiction, and essays. The shelves are open and the first books are still to come. It is a static Astro site where every book is a folder of Markdown, drafts are public, git history is the writing log, and the reader remembers your place.",
-         "date": "July 2026",
-         "status": "active",
-         "version": "0.3.1",
-         "tools_tech": [
-            "Astro 7",
-            "TypeScript",
-            "Markdown",
-            "Content Collections",
-            "GitHub Pages"
-         ],
-         "features": [
-            "Three shelves: original fantasy, fan fiction, and essays",
-            "One folder per book: book.md plus a Markdown file per chapter",
-            "Chapter status tracking (draft / revising / final) with RSS feed on publish",
-            "Reader with saved theme and type settings, resume position, and browser read-aloud",
-            "Per-chapter writing history from git, deploys to GitHub Pages on every push"
-         ],
-         "github": "https://github.com/Sagargupta16/sagas",
-         "live": "https://sagargupta.online/sagas/"
-      },
-      {
          "id": 40,
          "title": "Instagram Autopilot",
          "group": "Tools",
@@ -736,30 +658,6 @@
             "Pytest with an 80% coverage gate and Flake8 in CI, Prettier for formatting"
          ],
          "github": "https://github.com/Sagargupta16/container-pipeline",
-         "live": ""
-      },
-      {
-         "id": 14,
-         "title": "Stock Market Prediction",
-         "group": "Learning",
-         "description": "A PyTorch LSTM that forecasts next-day closing prices for Apple, Microsoft, Amazon and Tesla, tested against a simple baseline and Amazon's Chronos-2 model. The baseline (tomorrow equals today) has the lowest average error on all four stocks, and the project reports that result.",
-         "date": "December 2023",
-         "status": "complete",
-         "tools_tech": [
-            "Python",
-            "PyTorch",
-            "LSTM",
-            "Yahoo Finance API",
-            "Matplotlib",
-            "Jupyter"
-         ],
-         "features": [
-            "Next-day close forecast from five days of Yahoo Finance price history",
-            "Walk-forward benchmark: 8 test windows of 30 trading days per stock across 2022, retrained for each",
-            "Compared with a naive baseline, a log-return LSTM and zero-shot Chronos-2",
-            "Charts of actual vs predicted prices, plus 20-day and 50-day moving averages"
-         ],
-         "github": "https://github.com/Sagargupta16/Stock-market-prediction",
          "live": ""
       },
       {

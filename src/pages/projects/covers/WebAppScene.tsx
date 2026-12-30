@@ -1,11 +1,9 @@
 import type { ComponentType } from "react";
 import ContactsPanel from "./webapp/ContactsPanel";
 import DefaultPanel from "./webapp/DefaultPanel";
-import DirectoryPanel from "./webapp/DirectoryPanel";
 import PlacementPanel from "./webapp/PlacementPanel";
 import SocialPanel from "./webapp/SocialPanel";
 import TravelPanel from "./webapp/TravelPanel";
-import TutoringPanel from "./webapp/TutoringPanel";
 import { ROOT, type PanelProps } from "./webapp/shared";
 
 interface CoverSceneProps {
@@ -21,8 +19,6 @@ interface CoverSceneProps {
 
 const STAGE_BY_VARIANT: Record<string, ComponentType<PanelProps>> = {
    placement: PlacementPanel,
-   language: TutoringPanel,
-   directory: DirectoryPanel,
    contacts: ContactsPanel,
    social: SocialPanel,
    travel: TravelPanel,

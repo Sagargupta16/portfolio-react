@@ -2,16 +2,22 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
-## [4.27.1] - 2026-12-30
+## [4.28.0] - 2026-12-30
 
 ### Changed
 
-- **Project wording reviewed against each repository.** Lingua Connect, Tour Vibes, Brainstorm Verse, Orbit and Kinfolk now describe what the apps do today, and the four Unity games name what they contain instead of generic features. Titles and `?project=` links are unchanged.
+- **The nav shows where you are at every width.** On phones the bar has a wide button that names the current section, next to Contact Me, and it opens a numbered map of the whole page with Search and How it's built below. Tablets from 768 px get the desktop links instead of the menu button. On desktop the links sit beside the logo, and More adds the name of the section on screen ("More / Stats").
+- **Project wording reviewed against each repository.** Tour Vibes, Brainstorm Verse, Orbit and Kinfolk now describe what the apps do today, and the four Unity games name what they contain instead of generic features. Titles and `?project=` links are unchanged.
+
+### Removed
+
+- Four projects that are unfinished or do not work well enough to show: Stock Market Prediction, Lingua Connect, MCA NITW Website and Sagas, with their cover scenes.
 
 ### Fixed
 
-- Stock Market Prediction says it forecasts next-day closes and that the simple baseline has the lowest average error, instead of claiming that it predicts stock prices.
-- Shared Workflows is called by 9 repositories, not 10. Sagas says its first books are still to come.
+- The nav marks the right section after a jump to the end of the page.
+- The bar is opaque once content scrolls under it, keyboard focus no longer hides behind it, and closing the command palette returns focus to where it was.
+- Shared Workflows is called by 9 repositories, not 10.
 
 ## [4.27.0] - 2026-12-30
 
