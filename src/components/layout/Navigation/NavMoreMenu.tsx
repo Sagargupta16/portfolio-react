@@ -46,6 +46,10 @@ const PANEL_STYLE: React.CSSProperties = {
    top: "calc(100% + 8px)",
    left: 0,
    width: 320,
+   // A phone on its side is shorter than the list, so it scrolls on its own.
+   maxHeight: "calc(100dvh - 78px)",
+   overflowY: "auto",
+   overscrollBehavior: "contain",
    padding: 6,
    borderRadius: 14,
    background: "rgb(var(--ch-card))",
@@ -170,6 +174,7 @@ const NavMoreMenu = ({
             {open && (
                <motion.ul
                   id={panelId}
+                  data-lenis-prevent
                   style={PANEL_STYLE}
                   initial={PANEL_HIDDEN}
                   animate={PANEL_SHOWN}
