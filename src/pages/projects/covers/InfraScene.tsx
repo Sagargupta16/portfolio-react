@@ -5,9 +5,9 @@ import type { TintProps } from "./infra/tokens";
 
 /*
  * AWS container deploy family; each variant moves a different mechanism.
- * default  -- Blue Green AWS Terraform: CodeDeploy blue/green behind one ALB,
+ * default  -- Zero-Downtime Deploys: CodeDeploy blue/green behind one ALB,
  *             test listener probe, canary, listener switch, old tasks drain.
- * pipeline -- AWS DevOps Infrastructure: the GitHub Actions job graph, then
+ * pipeline -- Container Pipeline: the GitHub Actions job graph, then
  *             docker push to ECR and a rolling ECS force-new-deployment.
  */
 

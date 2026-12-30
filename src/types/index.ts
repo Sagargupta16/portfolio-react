@@ -309,13 +309,16 @@ export interface StatsCopy {
 /** Hand-set: shipping or in production, early or partial, or finished. */
 export type ProjectStatus = "active" | "beta" | "complete";
 
-/** Project filter chips; every category but All is also a project category. */
-export type ProjectFilter =
-   "All" | "Featured" | "Community" | "Collab" | "Others";
+/** What a project is. Each project belongs to exactly one group. */
+export type ProjectGroup = "Agents" | "Cloud" | "Apps" | "Tools" | "Learning";
+
+/** Project filter chips: the groups, the hand-picked Featured set and All. */
+export type ProjectFilter = "All" | "Featured" | ProjectGroup;
 
 export interface Project {
    id: number;
    title: string;
+   group: ProjectGroup;
    description: string;
    date: string;
    status: ProjectStatus;

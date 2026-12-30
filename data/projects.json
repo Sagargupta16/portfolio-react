@@ -2,8 +2,45 @@
    "spotlight_project_id": 49,
    "featured_projects": [
       {
+         "id": 57,
+         "title": "orrery",
+         "group": "Agents",
+         "description": "Animated architecture and system design diagrams from one YAML spec, with 18,600+ icons, including the official AWS, Azure, Google Cloud, Kubernetes, GitHub and IBM sets. The Eclipse Layout Kernel places nested boundaries and routes edges, an optional animation sends packets along every edge, and one spec renders to SVG, PNG, editable draw.io, a React component and an HTML viewer. Ships as an Agent Skill and Claude Code plugin.",
+         "date": "October 2026",
+         "status": "active",
+         "version": "0.15.1",
+         "tools_tech": [
+            "TypeScript",
+            "ELK",
+            "SVG",
+            "draw.io",
+            "Claude Code",
+            "Agent Skills"
+         ],
+         "features": [
+            "AWS groups follow the AWS Architecture Icons deck; Azure and Google Cloud groups follow their own guides",
+            "Automatic layout with right-angle edges, fan-in trunks and the node order you wrote",
+            "Validator whose every error names the fix, such as a misspelled icon or key",
+            "orrery review scores a diagram at the width readers see it, and four reviewer agents only keep patches that raise the score"
+         ],
+         "case_study": {
+            "problem": "Architecture diagrams are slow to draw by hand, drift from the code they describe and rarely follow each cloud vendor's own drawing rules.",
+            "built": "Built a CLI, Agent Skill and Claude Code plugin that turn one YAML spec into diagrams with official cloud icons, laid out automatically and rendered to SVG, PNG, draw.io, React and HTML.",
+            "decisions": [
+               "No coordinates to write: the Eclipse Layout Kernel places boundaries and routes edges",
+               "Defaults follow the drawing rules AWS, Azure and Google Cloud publish",
+               "Each node can name the file and line it came from, and a check fails when that evidence is gone",
+               "Four reviewer agents propose patches, and only those that raise the measured score stay"
+            ],
+            "outcome": "One spec gives every output, in light and dark, for READMEs, docs and slides, from the command line or from any agent that reads Agent Skills."
+         },
+         "github": "https://github.com/Sagargupta16/orrery",
+         "live": "https://sagargupta.online/orrery/"
+      },
+      {
          "id": 49,
          "title": "SageMaker Image Classification MLOps",
+         "group": "Cloud",
          "description": "Published as a solution under aws-samples (MIT-0): an end-to-end MLOps pipeline for image classification on Amazon SageMaker, declared entirely in Terraform across 4 stacks and 13 reusable modules. Event-driven ingestion, multi-architecture training behind hard quality gates, human-approved deployment, and a closed drift-to-retrain loop. It works with any labeled images: put two classes in two folders and choose the positive one.",
          "date": "July 2026",
          "status": "complete",
@@ -45,6 +82,7 @@
       {
          "id": 52,
          "title": "AWS Organizations Governance on Control Tower",
+         "group": "Cloud",
          "description": "Published as a solution under aws-samples (MIT-0), the second after the SageMaker MLOps sample: a Terraform governance layer for AWS Organizations on top of an existing Control Tower landing zone. It declares the OU hierarchy, six Organizations policy types, Control Tower baselines and controls, and delegated administrators for 14 AWS services, all from the management account.",
          "date": "September 2026",
          "status": "complete",
@@ -84,6 +122,7 @@
       {
          "id": 61,
          "title": "AgentCore Harness Agent with Governed MCP Tools",
+         "group": "Cloud",
          "description": "Published as a solution under aws-samples (MIT-0), the third sample: a skills-based AI agent hosted on the Amazon Bedrock AgentCore harness and deployed entirely with Terraform. Its tools run as an MCP server on AgentCore Runtime behind AgentCore Gateway, where a default-deny Cedar policy allows only the listed tools and callers, so Claude Code, Codex and Kiro can call them directly or hand a whole request to the hosted agent.",
          "date": "October 2026",
          "status": "complete",
@@ -123,6 +162,7 @@
       {
          "id": 44,
          "title": "Kalchar",
+         "group": "Apps",
          "description": "Production portfolio and commission site for a traditional folk artist. It has a gallery of Madhubani, Pichwai, Lippan and Gond artwork with a buy filter, events, workshops, custom orders and a server-rendered admin panel. Public pages are static, the catalog lives in Neon Postgres, and artwork images are served from Cloudflare R2.",
          "date": "May 2026",
          "status": "active",
@@ -160,6 +200,7 @@
       {
          "id": 37,
          "title": "GitScope",
+         "group": "Tools",
          "description": "A Chrome extension and web dashboard that add insights to GitHub profiles: a 9-stat grid, coding personality badges, language breakdown, activity heatmap, contribution donut, repo growth timeline, profile comparison, and a leaderboard across everyone you follow. Published on the Chrome Web Store with GitHub sign-in for traffic analytics.",
          "date": "March 2026",
          "status": "active",
@@ -196,6 +237,7 @@
       {
          "id": 15,
          "title": "Ledger Sync",
+         "group": "Apps",
          "description": "A self-hosted personal finance dashboard with an AI assistant that uses 19 read-only tools to answer questions about your spending, trends, tax, and goals. Upload Excel or CSV bank statements and get SHA-256 deduplication, 50/30/20 budgeting, bill calendar, GST analysis, subscription tracking, year-in-review, FIRE planning (Lean/Barista/Standard/Fat), India FY tax estimation, Sankey cash flow, and a Financial Health Score across 8 metrics.",
          "date": "January 2026",
          "status": "active",
@@ -234,6 +276,7 @@
       {
          "id": 2,
          "title": "LeetCode Rating Predictor",
+         "group": "Apps",
          "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 242K+ contest records, served by a FastAPI backend that reads LeetCode GraphQL, with a React glassmorphism frontend.",
          "date": "December 2023",
          "status": "active",
@@ -269,7 +312,8 @@
       },
       {
          "id": 13,
-         "title": "Blue-Green AWS Terraform",
+         "title": "Zero-Downtime Deploys",
+         "group": "Cloud",
          "description": "Terraform for blue-green deployment on AWS: a complete CI/CD pipeline with zero-downtime releases to ECS on EC2 behind an ALB, built on CodePipeline with KMS-encrypted artifacts.",
          "date": "July 2025",
          "status": "complete",
@@ -298,12 +342,13 @@
             ],
             "outcome": "A push to main builds once, passes an 80% test coverage gate, deploys to test, and reaches prod after approval with zero downtime."
          },
-         "github": "https://github.com/Sagargupta16/terraform-aws-ecs-blue-green",
+         "github": "https://github.com/Sagargupta16/zero-downtime-deploys",
          "live": ""
       },
       {
          "id": 20,
          "title": "Instagram Likes Leaderboard",
+         "group": "Tools",
          "description": "A browser-based tool with three modes: Likes Leaderboard, Stats Dashboard and Follower Analysis. It scans your Instagram posts and shows your most frequent likers, ghost followers, non-mutual follows and engagement metrics, with no download or sign-up.",
          "date": "February 2026",
          "status": "active",
@@ -338,6 +383,7 @@
       {
          "id": 3,
          "title": "Personal Portfolio",
+         "group": "Apps",
          "description": "This site: a minimal dark developer portfolio with an ambient aurora background, project cards with an animated SVG cover scene for every project, and all content driven by JSON files. Built with React 19, Vite 8, Tailwind CSS v4, Motion, and Lenis smooth scroll.",
          "date": "October 2022",
          "status": "active",
@@ -369,39 +415,13 @@
          },
          "github": "https://github.com/Sagargupta16/portfolio-react",
          "live": "https://sagargupta.online/portfolio-react/"
-      },
-      {
-         "id": 22,
-         "title": "SelfHub",
-         "description": "A Model Context Protocol (MCP) server that gives AI assistants a shared personal memory. Store notes, preferences, code snippets and tasks from any MCP client, such as Claude Desktop or VS Code Copilot, and recall them in later conversations.",
-         "date": "November 2025",
-         "status": "active",
-         "version": "0.3.0",
-         "tools_tech": ["TypeScript", "MCP", "Node.js", "MongoDB", "pnpm"],
-         "features": [
-            "MCP-compliant server with stdio transport for Claude Desktop and VS Code",
-            "9 tools, including store_memory, list_memories and search_memories",
-            "Memories persist across assistants and are available from any MCP client",
-            "Setup through the client's MCP config file"
-         ],
-         "case_study": {
-            "problem": "What you tell one AI assistant does not carry over to the next conversation or to a different MCP client.",
-            "built": "Built a TypeScript MCP server with 9 tools for storing, searching and grouping memories, backed by MongoDB, for Claude Desktop and VS Code Copilot.",
-            "decisions": [
-               "stdio transport, so Claude Desktop and VS Code launch it from their config",
-               "Separate MCP, service and storage layers over MongoDB via Mongoose",
-               "Contexts group related memories and load them on activation"
-            ],
-            "outcome": "Any MCP client can store, search and recall the same memories, and they persist across server restarts in MongoDB."
-         },
-         "github": "https://github.com/Sagargupta16/SelfHub",
-         "live": ""
       }
    ],
    "collaborative_projects": [
       {
          "id": 39,
          "title": "Code Arena",
+         "group": "Apps",
          "description": "A competitive coding platform where 2-5 friends race to solve LeetCode problems in Blind Race and Live Status Board modes, with a match timer and a LeetCode-style Monaco editor. The original FastAPI and WebSocket backend has been retired; the live site is a frontend demo where you play a full match against bots with simulated verdicts, no sign-in needed.",
          "date": "April 2026",
          "status": "complete",
@@ -426,6 +446,7 @@
       {
          "id": 21,
          "title": "Placemento",
+         "group": "Apps",
          "description": "A placement management system for MCA students at NIT Warangal, with student dashboards, company profiles, placement analytics, JWT auth with email OTP password reset, interview experience sharing, and role-based access control. Built as a monorepo serving the entire batch.",
          "date": "January 2024",
          "status": "complete",
@@ -454,6 +475,7 @@
       {
          "id": 1,
          "title": "Lingua Connect",
+         "group": "Apps",
          "description": "An online platform built on the MERN stack that connects language learners with tutors for online lessons.",
          "date": "March 2024",
          "status": "complete",
@@ -480,6 +502,7 @@
       {
          "id": 4,
          "title": "LeetCode Among Us",
+         "group": "Apps",
          "description": "A competitive LeetCode tracking platform for MCA NITW students with personal dashboards, live leaderboards, contest performance tracking, and badge collections. Features four leaderboard views (Overview, Problems, Contests, Consistency), batch-wise comparisons, and a head-to-head Compare page.",
          "date": "August 2023",
          "status": "active",
@@ -509,6 +532,7 @@
       {
          "id": 23,
          "title": "MCA NITW Website",
+         "group": "Apps",
          "description": "A web portal for the MCA department at NIT Warangal with sign-in and an alumni directory. Pages for students, faculty, study materials and the placement cell are laid out as placeholders for the department to fill.",
          "date": "February 2023",
          "status": "complete",
@@ -534,6 +558,7 @@
       {
          "id": 27,
          "title": "Noobathon",
+         "group": "Apps",
          "description": "A team hackathon project built during MCA 1st year at the CSEA Noobathon event, featuring a multi-page website created collaboratively in a team of 3.",
          "date": "April 2022",
          "status": "complete",
@@ -553,8 +578,34 @@
    ],
    "other_projects": [
       {
+         "id": 67,
+         "title": "Confab",
+         "group": "Apps",
+         "description": "A group chat in the browser whose other members are Amazon Bedrock models: mention one and it answers, and the models can mention each other up to a hop cap.",
+         "date": "November 2026",
+         "status": "active",
+         "version": "0.5.2",
+         "tools_tech": [
+            "Python",
+            "FastAPI",
+            "Amazon Bedrock",
+            "React",
+            "TypeScript"
+         ],
+         "features": [
+            "Mention one model, several or @all, and a mention inside a reply makes that model answer next",
+            "One shared transcript, rebuilt for each model from its own seat",
+            "Four room modes: Open room, Debate, Build and Fact-check",
+            "Rounds run on a server worker, so a dropped connection does not end one",
+            "Cost per reply and per model, with three spending levels"
+         ],
+         "github": "https://github.com/Sagargupta16/confab",
+         "live": ""
+      },
+      {
          "id": 50,
          "title": "Kinfolk",
+         "group": "Apps",
          "description": "Collaborative family graph where relatives each keep their own record, invite each other, and join matching people without either side losing their copy. A family is modelled as a directed acyclic graph rather than a tree: parentage hangs off a union row, so remarriages, half-siblings, single parents, and adoption are ordinary data instead of renderer special cases. Cross-tree identity is a consent-gated link, so merging is non-destructive and an unlink restores both original views.",
          "date": "August 2026",
          "status": "active",
@@ -584,6 +635,7 @@
       {
          "id": 51,
          "title": "Orbit",
+         "group": "Apps",
          "description": "Personal CRM for the people in your orbit: contacts, connections, and interaction history in a tabular relationship dashboard. FastAPI and SQLAlchemy 2 behind a React 19 frontend, with GitHub sign-in and a live Neon Postgres database. Contacts, interactions, circles, reminders and a dashboard all work end to end.",
          "date": "July 2026",
          "status": "active",
@@ -611,6 +663,7 @@
       {
          "id": 46,
          "title": "Sagas",
+         "group": "Apps",
          "description": "Books written in the open, one chapter at a time: original fantasy, fan fiction, and essays. Astro static site with content collections and a small localStorage reader; every book is a folder of Markdown, drafts are public, and git history is the writing log.",
          "date": "July 2026",
          "status": "active",
@@ -635,6 +688,7 @@
       {
          "id": 40,
          "title": "Instagram Autopilot",
+         "group": "Tools",
          "description": "Automated Instagram publisher that posts up to twice a day through GitHub Actions and Composio v3. It publishes finished Reels from a private release queue, and each publish is checkpointed so a lost response never reposts. A separate generate mode writes topics with Amazon Bedrock and renders animated SVG Reels with headless Chrome and ffmpeg.",
          "date": "March 2026",
          "status": "active",
@@ -661,7 +715,8 @@
       },
       {
          "id": 7,
-         "title": "AWS DevOps Infrastructure",
+         "title": "Container Pipeline",
+         "group": "Cloud",
          "description": "A full-stack FARM (FastAPI, React, MongoDB) application containerized with Docker, with a GitHub Actions pipeline to Amazon ECR and ECS kept as a manually triggered reference deploy.",
          "date": "November 2023",
          "status": "complete",
@@ -680,12 +735,13 @@
             "Docker Compose setup for local multi-container development",
             "Test coverage reporting with Pytest, linting with Flake8 and Prettier"
          ],
-         "github": "https://github.com/Sagargupta16/farm-stack-aws-ecs",
+         "github": "https://github.com/Sagargupta16/container-pipeline",
          "live": ""
       },
       {
          "id": 14,
          "title": "Stock Market Prediction",
+         "group": "Learning",
          "description": "An LSTM neural network that predicts stock prices for major tech companies (AAPL, MSFT, AMZN, TSLA) using historical market data from Yahoo Finance with moving averages and technical analysis visualizations.",
          "date": "December 2023",
          "status": "complete",
@@ -709,6 +765,7 @@
       {
          "id": 11,
          "title": "Brainstorm Verse",
+         "group": "Apps",
          "description": "An idea-sharing platform that started from JS Mastery's Next.js Threads tutorial, reworked around ideas and upgraded to the Next.js 16 App Router. It has an idea feed built on server actions, user profiles, Clerk authentication and profile photo uploads through UploadThing.",
          "date": "August 2023",
          "status": "complete",
@@ -733,6 +790,7 @@
       {
          "id": 5,
          "title": "Tour Vibes",
+         "group": "Apps",
          "description": "A full-stack MERN travel journal with JWT auth, image uploads via Multer, community and personal feeds with pagination, likes and comments, full-text search across titles, content and tags, and Framer Motion animations. Built with Vite 8, React 19 and shadcn/ui.",
          "date": "March 2023",
          "status": "complete",
@@ -759,6 +817,7 @@
       {
          "id": 12,
          "title": "PacMan Game Unity",
+         "group": "Learning",
          "description": "A classic Pac-Man game built in Unity with C# from a Unity 2D tutorial, extended with individual ghost speeds.",
          "date": "June 2022",
          "status": "complete",
@@ -775,6 +834,7 @@
       {
          "id": 16,
          "title": "Minesweeper Game Unity",
+         "group": "Learning",
          "description": "A classic Minesweeper game built in Unity with C# from a Unity 2D tutorial, extended with a main menu, three difficulty levels, a countdown timer and scoring.",
          "date": "June 2022",
          "status": "complete",
@@ -791,6 +851,7 @@
       {
          "id": 17,
          "title": "Snake Game Unity",
+         "group": "Learning",
          "description": "A classic Snake game built in Unity with C# from a Unity 2D tutorial, extended with a main menu, adjustable snake and food-spawn speed sliders, and score tracking.",
          "date": "June 2022",
          "status": "complete",
@@ -807,6 +868,7 @@
       {
          "id": 18,
          "title": "Flappy Bird Game Unity",
+         "group": "Learning",
          "description": "A Flappy Bird clone built in Unity with C# from a Unity 2D tutorial, extended with pipes that oscillate up and down at different speeds and a win line.",
          "date": "June 2022",
          "status": "complete",
@@ -823,32 +885,37 @@
    ],
    "community_projects": [
       {
-         "id": 57,
-         "title": "orrery",
-         "description": "Animated architecture and system design diagrams from one YAML spec, with 18,600+ icons, including the official AWS, Azure, Google Cloud, Kubernetes, GitHub and IBM sets. The Eclipse Layout Kernel places nested boundaries and routes edges, an optional animation sends packets along every edge, and one spec renders to SVG, PNG, editable draw.io, a React component and an HTML viewer. Ships as an Agent Skill and Claude Code plugin.",
-         "date": "October 2026",
+         "id": 22,
+         "title": "SelfHub",
+         "group": "Agents",
+         "description": "A Model Context Protocol (MCP) server that gives AI assistants a shared personal memory. Store notes, preferences, code snippets and tasks from any MCP client, such as Claude Desktop or VS Code Copilot, and recall them in later conversations.",
+         "date": "November 2025",
          "status": "active",
-         "version": "0.15.1",
-         "tools_tech": [
-            "TypeScript",
-            "ELK",
-            "SVG",
-            "draw.io",
-            "Claude Code",
-            "Agent Skills"
-         ],
+         "version": "0.3.0",
+         "tools_tech": ["TypeScript", "MCP", "Node.js", "MongoDB", "pnpm"],
          "features": [
-            "AWS groups follow the AWS Architecture Icons deck; Azure and Google Cloud groups follow their own guides",
-            "Automatic layout with right-angle edges, fan-in trunks and the node order you wrote",
-            "Validator whose every error names the fix, such as a misspelled icon or key",
-            "orrery review scores a diagram at the width readers see it, and four reviewer agents only keep patches that raise the score"
+            "MCP-compliant server with stdio transport for Claude Desktop and VS Code",
+            "9 tools, including store_memory, list_memories and search_memories",
+            "Memories persist across assistants and are available from any MCP client",
+            "Setup through the client's MCP config file"
          ],
-         "github": "https://github.com/Sagargupta16/orrery",
-         "live": "https://sagargupta.online/orrery/"
+         "case_study": {
+            "problem": "What you tell one AI assistant does not carry over to the next conversation or to a different MCP client.",
+            "built": "Built a TypeScript MCP server with 9 tools for storing, searching and grouping memories, backed by MongoDB, for Claude Desktop and VS Code Copilot.",
+            "decisions": [
+               "stdio transport, so Claude Desktop and VS Code launch it from their config",
+               "Separate MCP, service and storage layers over MongoDB via Mongoose",
+               "Contexts group related memories and load them on activation"
+            ],
+            "outcome": "Any MCP client can store, search and recall the same memories, and they persist across server restarts in MongoDB."
+         },
+         "github": "https://github.com/Sagargupta16/SelfHub",
+         "live": ""
       },
       {
          "id": 58,
          "title": "svg-forge",
+         "group": "Agents",
          "description": "A Claude Code plugin for designing animated SVGs that render everywhere they are shown: self-contained files for GitHub READMEs and img tags, and React plus Motion scenes for web apps. It packages the rules and gotchas from building animated README cards and project cover scenes into three skills, a designer agent, a generator, and a validator.",
          "date": "October 2026",
          "status": "active",
@@ -866,6 +933,7 @@
       {
          "id": 59,
          "title": "agent-brain",
+         "group": "Agents",
          "description": "An agent harness plus a shared markdown brain that Claude Code, Codex and Kiro all read and write. Each fact is one markdown file with its source; facts get corrected or withdrawn with history, never silently overwritten, and recall runs over BM25 through a stdio MCP server. Ships with 15 skills, 7 subagents, safety hooks, always-on rules, and 27 public lessons from real failures.",
          "date": "October 2026",
          "status": "active",
@@ -888,8 +956,125 @@
          "live": ""
       },
       {
+         "id": 62,
+         "title": "foreman",
+         "group": "Agents",
+         "description": "A Claude Code plugin that splits a task into subtasks, routes each one to a predefined agent and a Claude model by the kind of work, checks the plan with a script, then runs it in dependency waves and verifies once.",
+         "date": "November 2026",
+         "status": "active",
+         "version": "0.4.1",
+         "tools_tech": [
+            "Claude Code",
+            "Subagents",
+            "Python",
+            "JavaScript",
+            "pytest"
+         ],
+         "features": [
+            "Ten predefined agent types, each with its own model and effort",
+            "Routing by kind of work across Haiku, Sonnet, Opus and Fable",
+            "Plan checker that rejects overlapping file ownership, dependency cycles and missing checks before any agent starts",
+            "Seven task templates, from bug fix and refactor to migration and research",
+            "Run log with success rates per kind of work and model, plus tuning hints"
+         ],
+         "github": "https://github.com/Sagargupta16/foreman",
+         "live": ""
+      },
+      {
+         "id": 63,
+         "title": "farrier",
+         "group": "Agents",
+         "description": "A Claude Code plugin that finds broken, conflicting and stale instructions in your setup, repairs working copies, tests old against new with your own prompts, and goes live only after your yes, with one command to undo it.",
+         "date": "December 2026",
+         "status": "active",
+         "version": "0.1.1",
+         "tools_tech": [
+            "Claude Code",
+            "Agent Skills",
+            "Subagents",
+            "Python",
+            "GitHub Actions"
+         ],
+         "features": [
+            "Scan for dead paths, contradictions, rules that never load and missing or cut skill descriptions",
+            "Repairs go to working copies, with the originals kept",
+            "A second-reader agent compares old and new and never edits",
+            "Before-and-after test in isolated sessions, with prompts from your own history",
+            "Lists every \"never\" or \"ask first\" line that lost its counterpart"
+         ],
+         "github": "https://github.com/Sagargupta16/farrier",
+         "live": ""
+      },
+      {
+         "id": 64,
+         "title": "zoetrope",
+         "group": "Agents",
+         "description": "A Claude Code plugin that plans, scripts, animates, scores and renders short videos from code, with a storyboard and proof you approve and coded QA checks on the finished file.",
+         "date": "October 2026",
+         "status": "active",
+         "version": "2.12.3",
+         "tools_tech": ["Claude Code", "Python", "Pillow", "NumPy", "FFmpeg"],
+         "features": [
+            "Every frame is a pure function of time, on a frame-exact schedule",
+            "41 style cards, from product launches and explainers to recipes and trailers",
+            "A builder agent, plus a reviewer that never sees the builder's report",
+            "63 coded QA checks on picture, sound and timing",
+            "Scored soundtrack mastered to -14 LUFS"
+         ],
+         "github": "https://github.com/Sagargupta16/zoetrope",
+         "live": ""
+      },
+      {
+         "id": 65,
+         "title": "Awesome Agent Skills",
+         "group": "Agents",
+         "description": "A curated list of Agent Skills for coding agents such as Claude Code, Codex and Cursor. CI checks each submission for a real SKILL.md, an open source license and recent activity, and the list is published as a searchable website.",
+         "date": "November 2026",
+         "status": "active",
+         "tools_tech": [
+            "Agent Skills",
+            "Python",
+            "GitHub Actions",
+            "JavaScript",
+            "GitHub Pages"
+         ],
+         "features": [
+            "Submission gate on SKILL.md frontmatter, license, last push and README, with no minimum star count",
+            "Issue form that opens the pull request, for submitting without git",
+            "Website with search, category and agent filters, and copyable install commands",
+            "Finder skill that lets an agent search the published list",
+            "Monthly audit for dead, archived, unlicensed or stale entries"
+         ],
+         "github": "https://github.com/Sagargupta16/awesome-skills",
+         "live": "https://sagargupta.online/awesome-skills/"
+      },
+      {
+         "id": 66,
+         "title": "craftsmanship",
+         "group": "Agents",
+         "description": "Seven agent-agnostic skills that give AI coding agents engineering discipline: plan before big changes, confirm destructive commands, and run the thing before calling it done.",
+         "date": "April 2026",
+         "status": "active",
+         "tools_tech": [
+            "Agent Skills",
+            "Markdown",
+            "Skills CLI",
+            "GitHub Actions"
+         ],
+         "features": [
+            "Seven skills for the stages of a task: plan, guard, debug, verify, review, audit and ship",
+            "Verify maps each change type to its minimum check, so a migration means run it, check the schema and test the rollback",
+            "Guard asks for confirmation before destructive commands and keeps secrets out of git",
+            "Debug reproduces first, tests one hypothesis at a time and stops after two failed fixes",
+            "Installs whole or one skill at a time with npx skills add"
+         ],
+         "github": "https://github.com/Sagargupta16/craftsmanship",
+         "live": "https://skills.sh/sagargupta16/craftsmanship"
+      },
+      {
          "id": 60,
          "title": "Shared Workflows",
+         "group": "Cloud",
          "description": "Seven reusable GitHub Actions workflows that 10 of my active repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
          "date": "May 2026",
          "status": "active",
@@ -905,7 +1090,7 @@
             "Node CI that auto-detects pnpm, npm or yarn; Python CI on uv, Ruff and pytest",
             "Docker buildx and Terraform checks with SARIF output for code scanning",
             "GitHub Pages deploy and tag-triggered release with a changelog",
-            "One shared library to fix and update, used from Ledger Sync to Blue-Green AWS Terraform"
+            "One shared library to fix and update, used from Ledger Sync to Zero-Downtime Deploys"
          ],
          "github": "https://github.com/Sagargupta16/shared-workflows",
          "live": ""
@@ -913,6 +1098,7 @@
       {
          "id": 53,
          "title": "GitHub Stats Card Action",
+         "group": "Tools",
          "description": "A GitHub Action that renders an animated GitHub stats card as an SVG in your own repo, so your profile README never depends on a hosted widget. Five stat tiles, a contribution calendar, current and longest streak, and top languages in one self-hosted card, published on the GitHub Marketplace.",
          "date": "September 2026",
          "status": "active",
@@ -935,6 +1121,7 @@
       {
          "id": 54,
          "title": "LeetCode Card Action",
+         "group": "Tools",
          "description": "A GitHub Action that renders an animated LeetCode card as an SVG in your own repo. Contest rating history is drawn as a line with the peak marked, next to the contest badge, current rating, top percentage, and problems solved by difficulty. Published on the GitHub Marketplace.",
          "date": "September 2026",
          "status": "active",
@@ -957,6 +1144,7 @@
       {
          "id": 55,
          "title": "OSS Contributions Card Action",
+         "group": "Tools",
          "description": "A GitHub Action that finds your merged and open pull requests to other people's repos through the GitHub GraphQL search, with no manual list to maintain, and renders them as animated SVG cards in your own repo: a summary card, a merged list, and an in-review list. Published on the GitHub Marketplace.",
          "date": "September 2026",
          "status": "active",
@@ -979,6 +1167,7 @@
       {
          "id": 56,
          "title": "readme-kit",
+         "group": "Tools",
          "description": "A GitHub Action that turns one profile.yml into a matching set of self-hosted animated SVG cards for your GitHub profile README: hero, terminal, section headers, divider, footer, timeline, tiles, panels, stats, buttons, and project cards. One theme.accent colors the whole set. Published on the GitHub Marketplace.",
          "date": "September 2026",
          "status": "active",
@@ -996,6 +1185,7 @@
       {
          "id": 45,
          "title": "skillcheck",
+         "group": "Agents",
          "description": "Conformance suite for Agent Skills (SKILL.md), published on npm. It has 36 rules with exact skills-ref parity, a 19-field client-extension registry across 3 runtimes (Claude Code, Copilot, Cursor), structure and reference validation, SARIF output, and a GitHub Action listed on the GitHub Marketplace.",
          "date": "July 2026",
          "status": "active",
@@ -1019,6 +1209,7 @@
       {
          "id": 47,
          "title": "ITR Agent",
+         "group": "Agents",
          "description": "Local-first MCP server that walks you through filing an Indian income tax return, published on npm. 16 tools spanning form selection, deterministic computation, old-vs-new regime comparison, advance tax planning, and document parsing, all on your machine. The LLM never does arithmetic; every number comes from a versioned, auditable rule pack. Works with Claude Desktop, Claude Code, and any MCP client.",
          "date": "July 2026",
          "status": "active",
@@ -1037,7 +1228,8 @@
       {
          "id": 38,
          "title": "Claude Skills",
-         "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus four listed from their own repos (svg-forge, orrery, foreman and zoetrope). Installable via /plugin marketplace.",
+         "group": "Agents",
+         "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus five listed from their own repos (svg-forge, orrery, foreman, zoetrope and farrier). Installable via /plugin marketplace.",
          "date": "March 2026",
          "status": "active",
          "version": "5.10.3",
@@ -1060,6 +1252,7 @@
       {
          "id": 36,
          "title": "Claude Cost Optimizer",
+         "group": "Agents",
          "description": "Claude Code plugin with a cost-mode skill for concise responses, model routing and efficient workflow patterns, plus ready-to-wire budget hooks and claude-rate, a local CLI that grades a project, your ~/.claude setup, and 30 days of real usage. Includes web-based Repo Analyzer, Cost Calculator, and Badge Checker tools.",
          "date": "March 2026",
          "status": "active",
@@ -1085,6 +1278,7 @@
       {
          "id": 43,
          "title": "Bedrock Multi-Model MCP",
+         "group": "Agents",
          "description": "MCP server for Amazon Bedrock: text, image generation and editing, video and embeddings from any MCP client. 30+ text models from 10+ providers, including Claude, GPT, Nova, Mistral, Qwen, DeepSeek, Gemma and Grok, with side-by-side comparison, blind judging and bearer token auth.",
          "date": "April 2026",
          "status": "active",
@@ -1109,6 +1303,7 @@
       {
          "id": 30,
          "title": "MCP Toolkit",
+         "group": "Agents",
          "description": "Reusable utilities and middleware for building MCP servers, in beta. Packages for the TypeScript SDK cover auth, caching, rate limiting, logging and CORS, so each new server does not reimplement them. Not on npm yet; it builds from source.",
          "date": "March 2026",
          "status": "beta",
@@ -1127,6 +1322,7 @@
       {
          "id": 35,
          "title": "Claude Code Recipes",
+         "group": "Agents",
          "description": "49 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 7 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Copy a recipe into your .claude/ folder to use it.",
          "date": "March 2026",
          "status": "complete",
@@ -1144,6 +1340,7 @@
       {
          "id": 31,
          "title": "Awesome MCP Servers",
+         "group": "Agents",
          "description": "A curated awesome list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
          "date": "March 2026",
          "status": "active",
@@ -1161,6 +1358,7 @@
       {
          "id": 32,
          "title": "Deploy Guide",
+         "group": "Cloud",
          "description": "38 step-by-step deployment guides covering 13 platforms, 14 frameworks and 6 databases. Platforms include GitHub Pages, Vercel, Render, Railway, Fly.io, Netlify, Cloudflare Pages, AWS ECS and DigitalOcean.",
          "date": "March 2026",
          "status": "complete",
@@ -1184,6 +1382,7 @@
       {
          "id": 33,
          "title": "Agent Recipes",
+         "group": "Agents",
          "description": "Copy-paste AI agent workflows for common developer tasks: code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
          "date": "March 2026",
          "status": "complete",
@@ -1201,6 +1400,7 @@
       {
          "id": 34,
          "title": "AI Git Hooks",
+         "group": "Tools",
          "description": "AI git hooks that review code, generate commit messages, catch bugs, and scan for security issues before you push. The hooks run on Claude, OpenAI or a local Ollama model, from pre-commit to pre-push.",
          "date": "March 2026",
          "status": "complete",
@@ -1217,6 +1417,7 @@
       {
          "id": 42,
          "title": "Credly Badge README Action",
+         "group": "Tools",
          "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
          "date": "March 2026",
          "status": "active",

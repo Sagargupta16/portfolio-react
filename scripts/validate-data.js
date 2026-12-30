@@ -685,10 +685,11 @@ const requireKeyedLabels = (record, path, ids, source) => {
    }
 };
 const PROJECT_FILTERS_SOURCE = "src/pages/projects/projectConstants.ts";
+const PROJECT_FILTER_KEY = /^[ \t]+"([A-Z][a-z]+)",$/gm;
 requireKeyedLabels(
    sections?.projects?.filters,
    "sections.projects.filters",
-   readSourceKeys(PROJECT_FILTERS_SOURCE, /^[ \t]+"([A-Z][a-z]+)",$/gm),
+   readSourceKeys(PROJECT_FILTERS_SOURCE, PROJECT_FILTER_KEY),
    PROJECT_FILTERS_SOURCE,
 );
 const DEMO_REGISTRY = "src/pages/projects/demos/demoRegistry.ts";
@@ -1259,6 +1260,13 @@ const projectCategories = [
    "other_projects",
    "community_projects",
 ];
+// The groups are the filter chips of the page, minus the two that are not one.
+const PROJECT_GROUPS = readSourceKeys(
+   PROJECT_FILTERS_SOURCE,
+   PROJECT_FILTER_KEY,
+);
+PROJECT_GROUPS.delete("All");
+PROJECT_GROUPS.delete("Featured");
 const allProjects = [];
 if (requireRecord(projects, "projects")) {
    for (const category of projectCategories) {
@@ -1278,6 +1286,9 @@ if (requireRecord(projects, "projects")) {
                `${path}.date`,
                'must be a full month name and a four-digit year, like "September 2026"',
             );
+         }
+         if (!PROJECT_GROUPS.has(project?.group)) {
+            fail(`${path}.group`, `must be ${[...PROJECT_GROUPS].join(", ")}`);
          }
          requireStringArray(project?.tools_tech, `${path}.tools_tech`);
          requireStringArray(project?.features, `${path}.features`);

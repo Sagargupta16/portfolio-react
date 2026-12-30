@@ -2,14 +2,12 @@ import { Pin, Users, Star } from "lucide-react";
 import { getEvidence, STATUS_LABEL } from "@utils/projectEvidence";
 import { getSectionCopy } from "@data/sections";
 import type { Project } from "@/types";
-import { filterLabel, type ProjectWithCategory } from "./projectConstants";
+import { filterLabel, type ShowcaseProject } from "./projectConstants";
 
 const COPY = getSectionCopy("projects").card;
 
 interface ProjectCardHeaderProps {
-   data: ProjectWithCategory;
-   isFeatured: boolean;
-   isCollab: boolean;
+   data: ShowcaseProject;
    spotlight: boolean;
 }
 
@@ -60,27 +58,22 @@ export const EvidenceBadges = ({ project, className }: EvidenceBadgesProps) => {
    );
 };
 
-const ProjectCardHeader = ({
-   data,
-   isFeatured,
-   isCollab,
-   spotlight,
-}: ProjectCardHeaderProps) => (
+const ProjectCardHeader = ({ data, spotlight }: ProjectCardHeaderProps) => (
    <>
       <div className="project-card-meta">
          <span className="project-card-category">
             {spotlight ? (
                <Pin size={12} aria-hidden="true" />
             ) : (
-               isFeatured && <Star size={12} aria-hidden="true" />
+               data.featured && <Star size={12} aria-hidden="true" />
             )}
-            {spotlight ? COPY.spotlight : filterLabel(data.category)}
+            {spotlight ? COPY.spotlight : filterLabel(data.group)}
          </span>
          <span>{data.date}</span>
       </div>
       <h3 className="project-card-title">{data.title}</h3>
       <EvidenceBadges project={data} className="project-card-evidence" />
-      {(isCollab || isFeatured) && data.team && (
+      {data.team && (
          <span className="project-card-team">
             <Users size={14} aria-hidden="true" />
             {data.team}

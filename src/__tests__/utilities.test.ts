@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { credlyThumb } from "@utils/credlyThumb";
 import { isPresent, splitDateRange } from "@utils/dateRange";
 import { hasProjectUrl, parseProjectDate } from "@utils/projectMetadata";
-import { getCategoryColors } from "@pages/projects/projectConstants";
 
 describe("shared utilities", () => {
    it("splits date ranges and recognizes current roles", () => {
@@ -21,11 +20,10 @@ describe("shared utilities", () => {
       expect(parseProjectDate("Unknown nope").getFullYear()).toBe(1900);
    });
 
-   it("rejects empty project links and falls back for unknown categories", () => {
+   it("rejects empty project links", () => {
       expect(hasProjectUrl("https://example.com")).toBe(true);
       expect(hasProjectUrl("#")).toBe(false);
       expect(hasProjectUrl("")).toBe(false);
-      expect(getCategoryColors("missing")).toEqual(getCategoryColors("Others"));
    });
 
    it("resizes only exact Credly image hosts", () => {

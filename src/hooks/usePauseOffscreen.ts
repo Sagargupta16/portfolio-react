@@ -79,10 +79,12 @@ export const watchVisibility = (
  * CSS loops pause through `data-offscreen` (index.css), not `pause()`, which
  * would pin their play state and break the rails' hover and focus pause.
  * Motion and other Web Animations pause directly. Motion's JS loops (SVG
- * transforms and paths) cannot be paused from here and keep running, so an
- * endless Web Animations loop resumes where it would be by now, not where it
+ * transforms and paths) cannot be paused from here and keep running, so a
+ * paused loop resumes where it would be by now, not where it
  * stopped, and stays in step with them. Reduced is left to
- * useFreezeAnimations, which holds those loops on their rest frame.
+ * useFreezeAnimations, which holds those loops on their rest frame. One-shot
+ * animations always play out: a project card leaving off screen is removed
+ * only when its exit finishes.
  */
 const usePauseOffscreen = (
    ref: RefObject<HTMLElement | null>,
@@ -107,7 +109,8 @@ const usePauseOffscreen = (
             if (
                animation instanceof CSSAnimation ||
                animation instanceof CSSTransition ||
-               animation.playState !== "running"
+               animation.playState !== "running" ||
+               animation.effect?.getTiming().iterations !== Infinity
             )
                continue;
             animation.pause();
@@ -130,10 +133,8 @@ const usePauseOffscreen = (
          const now = performance.now();
          for (const [animation, at] of paused) {
             if (animation.playState !== "paused") continue;
-            if (animation.effect?.getTiming().iterations === Infinity) {
-               animation.currentTime =
-                  (Number(animation.currentTime) || 0) + (now - at);
-            }
+            animation.currentTime =
+               (Number(animation.currentTime) || 0) + (now - at);
             animation.play();
          }
          paused.clear();

@@ -7,7 +7,7 @@ import MotionPreferenceControl from "@components/ui/MotionPreferenceControl";
 import QuickFacts from "@pages/about/QuickFacts";
 import ExpandableExtras from "@pages/education/ExpandableExtras";
 import ProjectCard from "@pages/projects/ProjectCard";
-import type { ProjectWithCategory } from "@pages/projects/projectConstants";
+import type { ShowcaseProject } from "@pages/projects/projectConstants";
 import TimelineCardContent from "@pages/experience/TimelineCardContent";
 import type { Education, ProfessionalExperience } from "@/types";
 import { BLUE_LIGHT } from "@/constants/theme";
@@ -21,7 +21,7 @@ const renderWithMotion = (ui: React.ReactNode) =>
       </BreakpointProvider>,
    );
 
-const project: ProjectWithCategory = {
+const project: ShowcaseProject = {
    id: 3,
    title: "Portfolio React",
    description: "A portfolio project.",
@@ -31,7 +31,8 @@ const project: ProjectWithCategory = {
    features: ["Accessible details"],
    github: "https://github.com/Sagargupta16/portfolio-react",
    live: "https://sagargupta.online/portfolio-react/",
-   category: "Featured",
+   group: "Apps",
+   featured: true,
 };
 
 const education: Education = {

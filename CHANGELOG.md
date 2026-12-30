@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.27.0] - 2026-12-30
+
+### Changed
+
+- **Projects are grouped by what they are.** The chips are Featured, Agents & Skills, Cloud & DevOps, Apps, Tools and Learning, in place of Community, Collab and Others. Each record in `projects.json` carries one `group`, and `pnpm validate:data` rejects a missing or unknown one. Featured is a pick on top of the groups, so a featured project also shows in its own group, and any project with a team shows it on its card. The Markdown view (`index.md`) uses the same groups.
+- orrery is a featured project; SelfHub moved to Agents & Skills.
+- **Two projects have clearer names**, and their repositories follow: Blue-Green AWS Terraform is Zero-Downtime Deploys (`zero-downtime-deploys`), and AWS DevOps Infrastructure is Container Pipeline (`container-pipeline`).
+
+### Added
+
+- **Six projects with their own cover scenes:** foreman, farrier, zoetrope, Awesome Agent Skills, craftsmanship and Confab.
+
+### Fixed
+
+- Switching the project group after scrolling no longer leaves the old group's off-screen cards on the page. The off-screen pause now holds loops only, so a leaving card's exit can finish.
+
 ## [4.26.7] - 2026-12-28
 
 ### Added

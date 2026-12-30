@@ -84,9 +84,11 @@
       "filters": {
          "All": "All",
          "Featured": "Featured",
-         "Community": "Community",
-         "Collab": "Collab",
-         "Others": "Others"
+         "Agents": "Agents & Skills",
+         "Cloud": "Cloud & DevOps",
+         "Apps": "Apps",
+         "Tools": "Tools",
+         "Learning": "Learning"
       },
       "card": {
          "spotlight": "Spotlight",

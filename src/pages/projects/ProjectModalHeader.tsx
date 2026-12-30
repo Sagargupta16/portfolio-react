@@ -19,15 +19,15 @@ import {
 import { getSectionCopy } from "@data/sections";
 import {
    filterLabel,
-   type CategoryColors,
-   type ProjectWithCategory,
+   type GroupColors,
+   type ShowcaseProject,
 } from "./projectConstants";
 import { projectShareUrl, projectSlug } from "@utils/projectLink";
 import { EvidenceBadges } from "./ProjectCardHeader";
 
 interface ProjectModalHeaderProps {
-   project: ProjectWithCategory;
-   colors: CategoryColors;
+   project: ShowcaseProject;
+   colors: GroupColors;
    isMobile: boolean;
    onClose: () => void;
 }
@@ -74,8 +74,7 @@ const ProjectModalHeader = ({
    isMobile,
    onClose,
 }: ProjectModalHeaderProps) => {
-   const isFeatured = project.category === "Featured";
-   const IconComponent = isFeatured ? Star : FolderGit2;
+   const IconComponent = project.featured ? Star : FolderGit2;
 
    return (
       <ModalHeaderShell
@@ -161,7 +160,7 @@ const ProjectModalHeader = ({
                   border: `1px solid ${colors.borderAlpha}0.2)`,
                }}
             >
-               {filterLabel(project.category)}
+               {filterLabel(project.group)}
             </span>
             <EvidenceBadges project={project} />
             <CopyLinkButton title={project.title} />
