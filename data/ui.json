@@ -25,10 +25,9 @@
       "palette_key": "Ctrl K",
       "contact": "Contact Me",
       "more": "More",
-      "menu_open": "Open menu",
-      "menu_close": "Close menu",
-      "menu_label": "Navigation menu",
-      "menu_dismiss": "Close navigation menu"
+      "menu": "Menu",
+      "menu_label": "Sections on this page",
+      "search": "Search"
    },
    "hero": {
       "projects_cta": "See projects",

@@ -124,7 +124,7 @@ export const SectionNavigationProvider = ({
 
       if (lenis && !reducedMotion) {
          lenis.resize();
-         // Lenis honors the anchor's scroll-margin-top, just like native scroll.
+         // Lenis honors the root's scroll-padding-top, just like native scroll.
          // force: an open modal's scroll lock stops Lenis, and the page behind
          // it should still land on the section the link names.
          lenis.scrollTo(target, {

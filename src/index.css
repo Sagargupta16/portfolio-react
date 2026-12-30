@@ -97,6 +97,8 @@ html {
    -moz-osx-font-smoothing: grayscale;
    /* Keeps the page still when useScrollLock hides the root scrollbar. */
    scrollbar-gutter: stable;
+   /* The fixed bar: section jumps and keyboard focus stop below it. */
+   scroll-padding-top: 64px;
    font-optical-sizing: auto;
 }
 
@@ -450,54 +452,6 @@ html[data-motion="reduced"] .project-action:active {
       color: var(--color-accent-blue-light);
       text-decoration-color: currentColor;
    }
-}
-
-.mobile-nav-link {
-   display: flex;
-   align-items: center;
-   gap: 12px;
-   min-height: 48px;
-   padding: 12px 16px;
-   border: 0;
-   border-radius: 10px;
-   background: transparent;
-   color: var(--color-text-secondary);
-   font-size: 14px;
-   font-weight: 500;
-   text-align: left;
-   cursor: pointer;
-   transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
-}
-
-.mobile-nav-link:focus-visible,
-.mobile-nav-link[aria-current="location"] {
-   background: rgb(var(--ch-white) / 0.08);
-   color: var(--color-text-primary);
-}
-
-@media (hover: hover) {
-   .mobile-nav-link:hover {
-      background: rgb(var(--ch-white) / 0.08);
-      color: var(--color-text-primary);
-   }
-}
-
-.mobile-nav-number {
-   color: var(--color-text-muted);
-   font-family: var(--font-mono);
-   font-size: 11px;
-   font-variant-numeric: tabular-nums;
-}
-
-.mobile-nav-link[aria-current="location"] .mobile-nav-number {
-   color: var(--color-accent-blue-light);
-}
-
-.mobile-nav-link > .action-arrow {
-   margin-left: auto;
-   color: var(--color-accent-blue-light);
 }
 
 /* ===== Flat Card (was glass-card) ===== */
@@ -1046,11 +1000,274 @@ html[data-motion="reduced"] .sagar-face {
    padding: 6px 16px;
 }
 
-/* ===== Nav "More" menu (NavMoreMenu.tsx) ===== */
-.nav-more-item {
+/* ===== Nav bar =====
+   Every "you are here" mark in the nav is the same blue: the section number in
+   both menus, the dot on the phone map and the dot in the Contact pill. */
+.nav-row {
    display: flex;
-   flex-direction: column;
-   gap: 2px;
+   align-items: center;
+   gap: 16px;
+   height: 100%;
+   max-width: 1280px;
+   margin: 0 auto;
+   padding: 0 24px;
+}
+
+.nav-actions {
+   display: flex;
+   flex-shrink: 0;
+   align-items: center;
+   gap: 12px;
+   margin-left: auto;
+}
+
+.nav-contact {
+   position: relative;
+   min-height: 44px;
+   font-size: 13px;
+   white-space: nowrap;
+}
+
+.nav-contact[aria-current="location"]::before {
+   content: "";
+   position: absolute;
+   top: calc(50% - 3px);
+   left: 7px;
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background: var(--color-accent-blue);
+}
+
+.nav-number {
+   color: var(--color-text-muted);
+   font-family: var(--font-mono);
+   font-size: 11px;
+   font-variant-numeric: tabular-nums;
+}
+
+[aria-current="location"] > .nav-number,
+.nav-map-here .nav-number {
+   color: var(--color-accent-blue-light);
+}
+
+@media (max-width: 767px) {
+   .nav-row {
+      gap: 10px;
+   }
+}
+
+@media (max-width: 374px) {
+   .nav-row {
+      gap: 8px;
+      padding: 0 16px;
+   }
+
+   .nav-contact {
+      padding-inline: 14px;
+   }
+
+   .nav-contact[aria-current="location"]::before {
+      left: 4px;
+   }
+}
+
+/* ----- Phone: the section button and the page map (MobileMenu.tsx) ----- */
+.nav-map {
+   flex: 1;
+   min-width: 0;
+   max-width: 260px;
+}
+
+.nav-map-trigger {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   width: 100%;
+   height: 44px;
+   padding: 0 12px;
+   border: 1px solid rgb(var(--ch-white) / 0.1);
+   border-radius: 10px;
+   background: var(--color-bg-card);
+   color: var(--color-text-primary);
+   font-size: 13px;
+   font-weight: 600;
+   cursor: pointer;
+}
+
+.nav-map-here {
+   position: relative;
+   flex: 1;
+   min-width: 0;
+   overflow: hidden;
+   text-align: left;
+}
+
+.nav-map-here__label {
+   display: flex;
+   align-items: baseline;
+   gap: 8px;
+   white-space: nowrap;
+}
+
+/* Both lie behind the bar's own row: a negative layer inside the nav, which is
+   its own stacking context. The sheet slides out from under the bar. */
+.nav-map-scrim,
+.nav-map-sheet {
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+}
+
+.nav-map-scrim {
+   z-index: -2;
+   height: 100dvh;
+   background: rgb(var(--ch-black) / 0.6);
+}
+
+.nav-map-sheet {
+   z-index: -1;
+   padding-top: 64px;
+   border-bottom: 1px solid rgb(var(--ch-white) / 0.1);
+   border-radius: 0 0 20px 20px;
+   background: var(--color-bg-primary);
+}
+
+/* Scrolls on its own below the bar on a phone too short for the whole map. */
+.nav-map-scroll {
+   max-height: calc(100dvh - 65px);
+   overflow-y: auto;
+   overscroll-behavior: contain;
+   padding: 12px 24px 16px;
+}
+
+/* One row per stop, shared out so all eleven and the tools fit a 667px phone
+   without scrolling. */
+.nav-map-list {
+   --stop-h: clamp(44px, 6.4dvh, 54px);
+   position: relative;
+}
+
+.nav-map-list::before,
+.nav-map-rail {
+   content: "";
+   position: absolute;
+   top: calc(var(--stop-h) / 2);
+   bottom: calc(var(--stop-h) / 2);
+   left: 5px;
+   width: 1px;
+   background: rgb(var(--ch-white) / 0.12);
+}
+
+.nav-map-rail {
+   background: var(--color-accent-blue-light);
+   transform-origin: top;
+}
+
+.nav-map-stop {
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   width: 100%;
+   height: var(--stop-h);
+   padding: 0 12px 0 32px;
+   border: 0;
+   border-radius: 10px;
+   background: none;
+   color: var(--color-text-secondary);
+   font-size: 16px;
+   font-weight: 500;
+   text-align: left;
+   cursor: pointer;
+}
+
+.nav-map-stop::before {
+   content: "";
+   position: absolute;
+   left: 0;
+   width: 11px;
+   height: 11px;
+   border: 1px solid rgb(var(--ch-white) / 0.3);
+   border-radius: 50%;
+   background: var(--color-bg-primary);
+}
+
+.nav-map-stop.is-passed::before {
+   border-color: var(--color-accent-blue-light);
+}
+
+.nav-map-stop[aria-current="location"] {
+   color: var(--color-text-primary);
+   font-weight: 600;
+}
+
+.nav-map-stop[aria-current="location"]::before {
+   border-color: var(--color-accent-blue-light);
+   background: var(--color-accent-blue-light);
+}
+
+.nav-map-stop:active {
+   color: var(--color-text-primary);
+}
+
+@media (hover: hover) {
+   .nav-map-stop:hover {
+      color: var(--color-text-primary);
+   }
+}
+
+.nav-map-tools {
+   display: grid;
+   grid-template-columns: 1fr minmax(max-content, 1fr);
+   gap: 10px;
+   margin-top: 12px;
+}
+
+.nav-map-tools > .palette-trigger {
+   justify-content: center;
+   min-height: 44px;
+}
+
+/* The section name needs the room more than its number. */
+@media (max-width: 359px) {
+   .nav-map-trigger {
+      gap: 4px;
+      padding: 0 8px;
+   }
+
+   .nav-map-here .nav-number {
+      display: none;
+   }
+}
+
+/* ----- Wide: the "More" menu (NavMoreMenu.tsx) ----- */
+.nav-more-here {
+   position: relative;
+   white-space: nowrap;
+}
+
+.nav-more-here > span {
+   color: var(--color-accent-blue-light);
+}
+
+.nav-more-notes {
+   margin-top: 6px;
+   padding: 6px 6px 2px;
+   border-top: 1px solid rgb(var(--ch-white) / 0.06);
+}
+
+.nav-more-notes > .palette-trigger {
+   justify-content: center;
+   width: 100%;
+}
+
+.nav-more-item {
+   display: grid;
+   grid-template-columns: 28px minmax(0, 1fr);
+   row-gap: 2px;
+   align-items: baseline;
    width: 100%;
    padding: 10px 12px;
    border: none;
@@ -1069,6 +1286,7 @@ html[data-motion="reduced"] .sagar-face {
 }
 
 .nav-more-item__blurb {
+   grid-column: 2;
    font-size: 12px;
    line-height: 1.4;
 }

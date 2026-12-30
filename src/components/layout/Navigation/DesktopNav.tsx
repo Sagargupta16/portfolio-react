@@ -1,17 +1,27 @@
 import { memo } from "react";
 import { motion } from "motion/react";
 import { EASING, TEXT_PRIMARY } from "@/constants/theme";
-import { NAV_MORE_BLURBS, NAV_PRIMARY_IDS } from "@/constants/sections";
+import {
+   NAV_MORE_BLURBS,
+   NAV_PRIMARY_IDS,
+   NAV_SECTIONS,
+} from "@/constants/sections";
 import { getUiCopy } from "@data/copyShell";
 import { fillTemplate } from "@utils/fillTemplate";
-import type { NavSection } from "./Nav";
 import NavMoreMenu from "./NavMoreMenu";
 
 interface DesktopNavProps {
-   sections: NavSection[];
    activeSection: string;
    onNavigate: (id: string) => void;
+   /** Tablets have no room for the notes toggle in the bar. */
+   notesInMenu: boolean;
 }
+
+const PRIMARY = NAV_SECTIONS.filter(({ id }) => NAV_PRIMARY_IDS.includes(id));
+// Contact is the white pill, so neither list repeats it.
+const MORE = NAV_SECTIONS.filter(
+   ({ id }) => id !== "contact" && !NAV_PRIMARY_IDS.includes(id),
+).map((section) => ({ ...section, blurb: NAV_MORE_BLURBS[section.id] }));
 
 // TEXT_SECONDARY at 90%, as a literal: Motion tweens labels to and from it.
 const TEXT_INACTIVE = "rgba(156, 169, 176, 0.9)";
@@ -57,18 +67,10 @@ const Pill = () => (
 );
 
 const DesktopNav = ({
-   sections,
    activeSection,
    onNavigate,
+   notesInMenu,
 }: DesktopNavProps) => {
-   const primary = sections.filter(({ id }) => NAV_PRIMARY_IDS.includes(id));
-   const more = sections
-      .filter(({ id }) => !NAV_PRIMARY_IDS.includes(id))
-      .map((section) => ({
-         ...section,
-         blurb: NAV_MORE_BLURBS[section.id],
-      }));
-
    return (
       <div
          style={{
@@ -77,7 +79,7 @@ const DesktopNav = ({
             display: "flex",
          }}
       >
-         {primary.map((section) => {
+         {PRIMARY.map((section) => {
             const isActive = activeSection === section.id;
             return (
                <motion.button
@@ -99,16 +101,15 @@ const DesktopNav = ({
                </motion.button>
             );
          })}
-         {more.length > 0 && (
-            <NavMoreMenu
-               sections={more}
-               activeSection={activeSection}
-               onNavigate={onNavigate}
-               pill={<Pill />}
-               labelStyle={LABEL_STYLE}
-               inactiveColor={TEXT_INACTIVE}
-            />
-         )}
+         <NavMoreMenu
+            sections={MORE}
+            activeSection={activeSection}
+            onNavigate={onNavigate}
+            pill={<Pill />}
+            labelStyle={LABEL_STYLE}
+            inactiveColor={TEXT_INACTIVE}
+            notes={notesInMenu}
+         />
       </div>
    );
 };
