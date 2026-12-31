@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import type { MotionStyle } from "motion/react";
-import { GREEN } from "@/constants/theme";
+import { GREEN, TEXT_SECONDARY } from "@/constants/theme";
 import { Bar, Label, Panel, Shell, Wire } from "./kit/primitives";
 import {
    DOTS,
@@ -73,9 +73,8 @@ const NEXT_Y = 97;
 /* the waiting title stands behind its label */
 const NEXT_X = 71;
 const TITLE_W = 84;
-/* opaque, so that two titles on one spot look like one */
-const TITLE = "#bcc1c4";
-const DIM = 0.5;
+/* the opacity of a waiting title */
+const DIM = 0.6;
 
 const PARTS = [0, 1, 2, 3, 4];
 const PART_W = 25;
@@ -232,8 +231,9 @@ const Clip = ({
    );
 };
 
+/* an opaque colour, so that two titles on one spot look like one */
 const Title = ({ x, y }: Readonly<{ x: number; y: number }>) => (
-   <Bar box={[x, y - 2.5, TITLE_W, 5]} fill={TITLE} />
+   <Bar box={[x, y - 2.5, TITLE_W, 5]} fill={TEXT_SECONDARY} />
 );
 
 const ChatLine = ({ line }: Readonly<{ line: number }>) => {
