@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.29.1] - 2026-12-31
+
+### Fixed
+
+- Three advisories in development tools: `minimatch` goes from 11.0.19 to 11.0.31 and `glob` from 15.0.9 to 15.0.20. Neither is part of the site that visitors load.
+
 ## [4.29.0] - 2026-12-31
 
 ### Added
