@@ -904,6 +904,24 @@
          "live": ""
       },
       {
+         "id": 68,
+         "title": "tidemark",
+         "group": "Agents",
+         "description": "A Claude Code plugin that shows how far along each request is and about how much time is left, in a small box above the prompt. The time left is a range, and a finished row shows how long it took beside the first guess.",
+         "date": "December 2026",
+         "status": "active",
+         "tools_tech": ["Claude Code", "TypeScript", "SVG", "GitHub Actions"],
+         "features": [
+            "A bar with one part per step, moved only when Claude reports it",
+            "Time left is a range built from past requests, Claude's own guess and the pace so far",
+            "A request typed while Claude works shows as Next in the same box",
+            "Runs in the terminal and in the Code tab of the Desktop app",
+            "Keeps numbers only, never the words of a request or a step"
+         ],
+         "github": "https://github.com/Sagargupta16/tidemark",
+         "live": ""
+      },
+      {
          "id": 64,
          "title": "zoetrope",
          "group": "Agents",
@@ -1127,7 +1145,7 @@
          "id": 38,
          "title": "Claude Skills",
          "group": "Agents",
-         "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus five listed from their own repos (svg-forge, orrery, foreman, zoetrope and farrier). Installable via /plugin marketplace.",
+         "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus six listed from their own repos (svg-forge, orrery, foreman, zoetrope, farrier and tidemark). Installable via /plugin marketplace.",
          "date": "March 2026",
          "status": "active",
          "version": "5.10.3",

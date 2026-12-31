@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.29.0] - 2026-12-31
+
+### Added
+
+- **tidemark is in the projects,** in Agents & Skills next to farrier: a Claude Code plugin that shows how far along each request is and about how much time is left. Its cover scene shows the box above the prompt at work. Steps fill the bar, the time left shrinks, and a request typed meanwhile waits as the next one.
+
+### Fixed
+
+- Claude Skills lists six plugins from their own repos, not five.
+
 ## [4.28.0] - 2026-12-30
 
 ### Changed
