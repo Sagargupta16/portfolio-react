@@ -1236,21 +1236,28 @@
          "live": ""
       },
       {
-         "id": 35,
-         "title": "Claude Code Recipes",
+         "id": 33,
+         "title": "Agent Recipes",
          "group": "Agents",
-         "description": "49 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 7 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Copy a recipe into your .claude/ folder to use it.",
+         "description": "66 copy-paste recipes for AI coding agents. 32 are developer tasks that install as skills in Claude Code, Codex, Cursor or GitHub Copilot and load when a request fits. The rest set the agent up with subagents, hooks, MCP configs, workflows and AGENTS.md templates.",
          "date": "March 2026",
          "status": "complete",
-         "tools_tech": ["Claude Code", "AI Agents", "MCP", "Automation"],
-         "features": [
-            "15 command recipes (/code-review, /pr-description, /refactor, /debug, /migrate)",
-            "9 subagent recipes (researcher, test-runner, code-reviewer, security-analyst)",
-            "7 hook recipes and MCP server configurations",
-            "Model-tier annotations (Haiku, Sonnet, Opus) to help control cost",
-            "CI checks frontmatter, the hook schema, links and recipe counts, plus a TROUBLESHOOTING.md"
+         "tools_tech": [
+            "AI Agents",
+            "Agent Skills",
+            "Claude Code",
+            "Codex",
+            "Cursor",
+            "MCP"
          ],
-         "github": "https://github.com/Sagargupta16/claude-code-recipes",
+         "features": [
+            "32 task recipes: PR review, debugging, tests, commit and PR text, docs, migrations, security audits, CI/CD and deploys",
+            "One line installs them in any agent (npx skills add), or pick from five Claude Code plugins",
+            "9 subagents and 7 hooks, among them guards that block dangerous commands and secrets",
+            "Each task skill is generated from its recipe, so the prompt you read is the prompt the agent runs",
+            "CI checks the recipe format, the skills, links and counts, and tests every hook on Linux, macOS and Windows"
+         ],
+         "github": "https://github.com/Sagargupta16/agent-recipes",
          "live": ""
       },
       {
@@ -1294,24 +1301,6 @@
          ],
          "github": "https://github.com/Sagargupta16/deploy-guide",
          "live": "https://sagargupta.online/deploy-guide/"
-      },
-      {
-         "id": 33,
-         "title": "Agent Recipes",
-         "group": "Agents",
-         "description": "Copy-paste AI agent workflows for common developer tasks: code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
-         "date": "March 2026",
-         "status": "complete",
-         "tools_tech": ["AI Agents", "Claude Code", "Cursor", "Aider"],
-         "features": [
-            "Code review: PR review, architecture review, dependency audit, performance review",
-            "Testing: unit test generation, E2E writer, coverage gap finder",
-            "Migrations: JavaScript to TypeScript, React classes to hooks, CommonJS to ES modules",
-            "Documentation: README generator, API docs, changelog writer",
-            "extract-prompt.sh passes only the prompt to an agent, and CI lints the format of all 22 recipes"
-         ],
-         "github": "https://github.com/Sagargupta16/agent-recipes",
-         "live": ""
       },
       {
          "id": 34,
