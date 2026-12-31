@@ -40,6 +40,7 @@ const StudyHubScene = lazy(() => import("./StudyHubScene"));
 const CostScene = lazy(() => import("./CostScene"));
 const ForemanScene = lazy(() => import("./ForemanScene"));
 const FarrierScene = lazy(() => import("./FarrierScene"));
+const TidemarkScene = lazy(() => import("./TidemarkScene"));
 const ZoetropeScene = lazy(() => import("./ZoetropeScene"));
 const SkillListScene = lazy(() => import("./SkillListScene"));
 const CraftScene = lazy(() => import("./CraftScene"));
@@ -92,6 +93,7 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    59: { Scene: BrainScene }, // agent-brain
    62: { Scene: ForemanScene }, // foreman
    63: { Scene: FarrierScene }, // farrier
+   68: { Scene: TidemarkScene }, // tidemark
    64: { Scene: ZoetropeScene }, // zoetrope
    65: { Scene: SkillListScene }, // Awesome Agent Skills
    66: { Scene: CraftScene }, // craftsmanship
