@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.30.0] - 2026-12-31
+
+### Changed
+
+- **Agent Recipes is one project now.** The repos behind Claude Code Recipes and Agent Recipes were merged into one, so the two cards became one: 66 recipes for any coding agent, 32 of them as installable skills. Its cover sends the prompt to Claude Code, Codex and Cursor.
+
+### Removed
+
+- The Claude Code Recipes card and its cover scene.
+
 ## [4.29.1] - 2026-12-31
 
 ### Fixed

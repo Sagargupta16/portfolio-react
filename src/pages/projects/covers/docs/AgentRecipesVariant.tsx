@@ -33,10 +33,10 @@ import {
 /*
  * Agent Recipes: every recipe is one markdown file with fixed sections. The
  * fenced block under `## The Prompt` lights and is extracted on its own
- * (extract-prompt.sh) while When to Use and the worked Example dim, because
- * piping the example in would poison the instructions. The prompt then fans
- * out to any assistant: Claude Code, Cursor, Aider each pick it up and go
- * green.
+ * (build-skills.sh writes it into skills/<name>/SKILL.md) while When to Use
+ * and the worked Example dim, because the example would poison the
+ * instructions. The skill then fans out to any agent: Claude Code, Codex,
+ * Cursor each pick it up and go green.
  *
  * Animated nodes (9): fence highlight, sections dimming, extract packet,
  * three fan-out packets, three agent marks.
@@ -69,8 +69,8 @@ const AGENT_RING = 6;
 const RING_OFFSET = 1 + 7 + AGENT_RING / 2;
 const AGENTS = [
    { y: 24, name: "CLAUDE" },
-   { y: 50, name: "CURSOR" },
-   { y: 76, name: "AIDER" },
+   { y: 50, name: "CODEX" },
+   { y: 76, name: "CURSOR" },
 ];
 const EXTRACT_LEG: Leg = {
    curve: sCurve({ x: FENCE_RIGHT, y: FENCE_MID }, JUNCTION),

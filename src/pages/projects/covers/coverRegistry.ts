@@ -105,7 +105,6 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    36: { Scene: CostScene }, // Claude Cost Optimizer
    43: { Scene: McpScene, variant: "bedrock" }, // Bedrock Multi-Model MCP
    30: { Scene: GateScene, variant: "middleware" }, // MCP Toolkit
-   35: { Scene: DocsScene, variant: "claude-recipes" }, // Claude Code Recipes
    31: { Scene: DocsScene, variant: "list" }, // Awesome MCP Servers
    32: { Scene: GuideScene }, // Deploy Guide
    33: { Scene: DocsScene, variant: "agent-recipes" }, // Agent Recipes
