@@ -166,7 +166,7 @@ src/
 │   │   └── covers/                    # Cover registry, lazy scene families, shared kit/
 │   ├── achievement/
 │   ├── services/
-│   │   └── animations/                # 7 service card animations on an 80x80 canvas (160x80 for the lead card)
+│   │   └── animations/                # 7 service card animations: 80x112 beside the copy, 160x80 on phones and for the lead card
 │   ├── stats/                         # Stats.tsx, impact figures, and coding profiles
 │   ├── news/                          # News.tsx: the dated commit-log feed
 │   └── contact/
