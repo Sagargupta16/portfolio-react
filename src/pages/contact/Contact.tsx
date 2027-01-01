@@ -4,7 +4,7 @@ import Toast from "@components/ui/Toast";
 import { getContactOptions } from "@data/contact";
 import { getSectionCopy } from "@data/sections";
 import { rotateInUp, staggerContainer, staggerItem } from "@utils/animations";
-import { DURATION, MAX_WIDTH_FORM, TEXT_MUTED } from "@/constants/theme";
+import { DURATION, MAX_WIDTH, TEXT_MUTED } from "@/constants/theme";
 import useBreakpoint from "@hooks/useBreakpoint";
 import PageSection from "@components/layout/PageSection";
 import ContactCard from "./ContactCard";
@@ -36,11 +36,11 @@ const Contact = () => {
          id="contact"
          title={title}
          subtitle={subtitle}
-         maxWidth={MAX_WIDTH_FORM}
+         maxWidth={MAX_WIDTH}
       >
          <motion.div
             style={{
-               maxWidth: MAX_WIDTH_FORM,
+               maxWidth: MAX_WIDTH,
                margin: "0 auto",
                display: "grid",
                gap: isMobile ? 24 : 32,

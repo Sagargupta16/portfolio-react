@@ -1,6 +1,6 @@
 import { getGitHubUsername } from "@data/personal";
 import { getSectionCopy } from "@data/sections";
-import { MAX_WIDTH_WIDE } from "@/constants/theme";
+import { MAX_WIDTH } from "@/constants/theme";
 import CodingProfiles from "./CodingProfiles";
 import StatsBand from "./StatsBand";
 import PageSection from "@components/layout/PageSection";
@@ -15,9 +15,9 @@ const Stats = () => {
          id="stats"
          title={title}
          subtitle={subtitle}
-         maxWidth={MAX_WIDTH_WIDE}
+         maxWidth={MAX_WIDTH}
       >
-         <div style={{ maxWidth: MAX_WIDTH_WIDE, margin: "0 auto" }}>
+         <div style={{ maxWidth: MAX_WIDTH, margin: "0 auto" }}>
             {/* Derived counters: consulting impact, delivery/credentials, open source */}
             <StatsBand />
 

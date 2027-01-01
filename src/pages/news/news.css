@@ -4,7 +4,6 @@
 .news-filters {
    display: flex;
    flex-wrap: wrap;
-   justify-content: center;
    gap: 8px;
 }
 
@@ -433,7 +432,6 @@ a.news-row:focus-visible .news-node::before {
 @media (max-width: 767px) {
    .news-filters {
       flex-wrap: nowrap;
-      justify-content: flex-start;
       margin-inline: -16px;
       padding: 6px 16px; /* room for the 2px + 3px focus ring inside the scroller */
       overflow-x: auto;

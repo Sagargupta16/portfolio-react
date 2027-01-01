@@ -34,9 +34,7 @@ export const MONO_FONT = "Geist Mono Variable, ui-monospace, monospace";
 
 // ===== Layout =====
 export const MAX_WIDTH = 1152;
-export const MAX_WIDTH_NARROW = 960;
-export const MAX_WIDTH_WIDE = 1024; // GitHub calendar section
-export const MAX_WIDTH_FORM = 896; // Contact form + cards
+export const MAX_WIDTH_WIDE = 1024; // Experience details
 
 // ===== Responsive Breakpoints =====
 // Align with Tailwind defaults -- single source of truth for media queries.

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, type Transition } from "motion/react";
 import { getNews } from "@data/news";
 import { getSectionCopy } from "@data/sections";
 import { fillTemplate } from "@utils/fillTemplate";
-import { EASING, MAX_WIDTH_NARROW, MONO_FONT } from "@/constants/theme";
+import { EASING, MAX_WIDTH, MONO_FONT } from "@/constants/theme";
 import useMotionPreference from "@hooks/useMotionPreference";
 import useScrollAnchor from "@hooks/useScrollAnchor";
 import PageSection from "@components/layout/PageSection";
@@ -136,7 +136,7 @@ const News = () => {
          id={SECTION_ID}
          title={title}
          subtitle={subtitle}
-         maxWidth={MAX_WIDTH_NARROW}
+         maxWidth={MAX_WIDTH}
       >
          <NewsFilters
             active={filter}
