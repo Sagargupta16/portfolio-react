@@ -16,7 +16,7 @@ import useContactForm from "./useContactForm";
 const VCARD_HREF = `${import.meta.env.BASE_URL}sagar-gupta.vcf`;
 
 const Contact = () => {
-   const { isMobile } = useBreakpoint();
+   const { isMobile, isTablet } = useBreakpoint();
    const contactOptions = getContactOptions();
    const { title, subtitle, vcard } = getSectionCopy("contact");
 
@@ -44,7 +44,11 @@ const Contact = () => {
                margin: "0 auto",
                display: "grid",
                gap: isMobile ? 24 : 32,
-               gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "2fr 3fr",
+               // Side by side on a tablet, the cards cut off every address.
+               gridTemplateColumns:
+                  isMobile || isTablet
+                     ? "minmax(0, 1fr)"
+                     : "minmax(0, 2fr) minmax(0, 3fr)",
             }}
             variants={staggerContainer}
          >

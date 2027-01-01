@@ -6,7 +6,7 @@ const PAGE_END_PX = 80;
 
 /**
  * True while the page is being scrolled down, until the reader scrolls back up
- * or reaches the end. Phones use it to keep the floating buttons off the text.
+ * or reaches the end. Phones and tablets use it to keep the floating buttons off the text.
  */
 const useReadingDown = (): boolean => {
    const [down, setDown] = useState(false);

@@ -15,10 +15,11 @@ const SCROLL_THRESHOLD_PX = 500;
 const HOVER_LIFT = { y: -2, borderColor: "rgba(56, 189, 248, 0.3)" };
 
 const BackToTop = () => {
-   const { isMobile } = useBreakpoint();
+   const { isMobile, isTablet } = useBreakpoint();
    const readingDown = useReadingDown();
    const visible =
-      useScrolledPast(SCROLL_THRESHOLD_PX) && !(isMobile && readingDown);
+      useScrolledPast(SCROLL_THRESHOLD_PX) &&
+      !((isMobile || isTablet) && readingDown);
    const { navigateToSection } = useSectionNavigation();
    const { reducedMotion } = useMotionPreference();
    const lift = reducedMotion ? undefined : HOVER_LIFT;

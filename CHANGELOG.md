@@ -17,7 +17,7 @@ All notable changes to this project are documented here. Follows [Semantic Versi
 - Stats, News and Contact are as wide as the other sections.
 - The quick facts in About sit under the portrait on desktop, so the section fits one screen.
 - Scheduling a chat comes first in Contact, and GitHub and Instagram share a row.
-- The motion and back-to-top buttons stay beside the content on desktop, where the motion label folds to its icon after the hero. On phones both step aside while you scroll down.
+- The motion and back-to-top buttons stay beside the content on desktop, where the motion label folds to its icon after the hero. On phones and tablets both step aside while you scroll down.
 - The last project card fills its row when it would stand alone.
 - The certification count says "active", and the expired certification is dimmed.
 
@@ -29,6 +29,7 @@ All notable changes to this project are documented here. Follows [Semantic Versi
 
 - Certification names and dialog titles no longer cut off, and the Experience dialog keeps its dates on phones.
 - The role under the logo fits on one line on phones.
+- Contact stacks on tablets, where the side by side layout cut off every address.
 - A comma after a tooltip term no longer wraps to the next line alone.
 
 ## [4.30.0] - 2026-12-31

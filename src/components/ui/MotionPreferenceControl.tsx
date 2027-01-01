@@ -17,7 +17,7 @@ import { fillTemplate } from "@utils/fillTemplate";
 
 // On phones the control would sit on the hero CTAs at the fold, so it waits
 // for the first real scroll, and steps aside while the page is being read
-// downward. Desktop shows it at once with its label, and
+// downward, as it does on tablets. Desktop shows it at once with its label, and
 // folds to the icon past the same point, which fits the page gutter beside
 // the content; hover or focus brings the label back.
 const PAST_HERO_PX = 120;
@@ -32,14 +32,16 @@ const PreferenceIcon = ({ preference }: { preference: MotionPreference }) => {
 };
 
 const MotionPreferenceControl = () => {
-   const { isMobile } = useBreakpoint();
+   const { isMobile, isTablet } = useBreakpoint();
    const { preference, setPreference } = useMotionPreference();
    const pastFold = useScrolledPast(PAST_HERO_PX);
    const readingDown = useReadingDown();
    const [hovered, setHovered] = useState(false);
    const [focused, setFocused] = useState(false);
 
-   const shown = !isMobile || (pastFold && !readingDown);
+   const shown = isMobile
+      ? pastFold && !readingDown
+      : !(isTablet && readingDown);
    const labelled = !isMobile && (!pastFold || hovered || focused);
    const currentIndex = ORDER.indexOf(preference);
    const nextPreference = ORDER[(currentIndex + 1) % ORDER.length];
