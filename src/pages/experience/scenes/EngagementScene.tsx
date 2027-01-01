@@ -47,7 +47,7 @@ const BOTTOM_FADE: CSSProperties = {
    inset: 0,
    pointerEvents: "none",
    background:
-      "linear-gradient(180deg, transparent 72%, rgb(14 20 23 / 0.85) 100%)",
+      "linear-gradient(180deg, transparent 88%, rgb(14 20 23 / 0.85) 100%)",
 };
 
 /**

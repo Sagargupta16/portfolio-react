@@ -9,8 +9,8 @@ import { sceneDriver } from "@utils/sceneClock";
  * Geometry is drawn in a 320 x 200 SVG stage, the slot's own 16:10 ratio, so
  * it scales evenly (about 1.1 px per unit on a 343 to 370 px card). Packets,
  * status pips and labels are HTML at the same stage coordinates with fixed px
- * sizes. Compositions use x 26 to 294 and y 16 to 170: the card's bottom fade
- * starts at 72 percent of the slot height.
+ * sizes. Compositions use x 26 to 294 and y 16 to 170: ProjectCover enlarges
+ * the scene by a tenth, which fills that margin, unless it is `fullBleed`.
  *
  * Static hairlines keep a 1 px non-scaling stroke. Animated pathLength and
  * pathOffset strokes never do: Chrome measures the normalised dash in user

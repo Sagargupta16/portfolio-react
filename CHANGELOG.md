@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.32.0] - 2027-01-01
+
+### Changed
+
+- Project covers fill their frame: the scenes are a tenth larger and the bottom fade starts lower. Experience scenes grow a little too.
+- The Zero-Downtime Deploys cover shows users, both ALB listeners, the canary's share of traffic and the lit route moving between target groups.
+- The Container Pipeline cover shows jobs with steps, the image's layers in ECR and ECS tasks rolling one at a time.
+- The About portrait is redrawn from his photos in the same comic style, with his own hair, beard and skin tone. The mascot and the footer figure take the same skin tone.
+- The Infrastructure as Code card's scene is drawn tall beside the copy and wide above it on phones, so it fills its panel.
+
+### Fixed
+
+- The GitHub Stats Card cover's green dot no longer covers the word STREAK, and the Flappy Bird pipes no longer cross the labels.
+
 ## [4.31.1] - 2027-01-01
 
 ### Fixed

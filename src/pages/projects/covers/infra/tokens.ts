@@ -83,6 +83,20 @@ export const boxAt = ([x, y]: Point, w: number, h: number): CSSProperties => ({
    marginTop: -h / 2,
 });
 
+/* A box in stage units: it scales with the slot, unlike boxAt's px boxes. */
+export const rectAt = (rect: {
+   x: number;
+   y: number;
+   w: number;
+   h: number;
+}): CSSProperties => ({
+   position: "absolute",
+   left: pctX(rect.x),
+   top: pctY(rect.y),
+   width: pctX(rect.w),
+   height: pctY(rect.h),
+});
+
 /* Mid layer: hairline border on an opaque dark fill, so the wiring and the
    packets beneath end cleanly at the panel edge at every slot width. */
 export const panel = (radius = 6): CSSProperties => ({

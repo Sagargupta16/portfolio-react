@@ -263,10 +263,14 @@ const HitRing = () => (
    />
 );
 
+/* Labels sit in the ground band, below every post. */
+const GROUND_LABEL = `${GROUND_Y + 5}%`;
+
 const flapLabel: CSSProperties = {
    ...labelStyle,
-   left: `${((BIRD.x - 8) / 160) * 100}%`,
-   top: "62%",
+   left: "50%",
+   top: GROUND_LABEL,
+   transform: "translateX(-50%)",
 };
 
 const Reload = () => (
@@ -308,8 +312,12 @@ const Flappy = ({ tint }: { tint: string }) => (
          <Bird tint={tint} />
          <HitRing />
       </svg>
-      <span style={{ ...labelStyle, left: "8%", top: "8%" }}>RIGIDBODY2D</span>
-      <span style={{ ...labelStyle, right: "8%", top: "8%" }}>SWITCHTIME</span>
+      <span style={{ ...labelStyle, left: "6%", top: GROUND_LABEL }}>
+         RIGIDBODY2D
+      </span>
+      <span style={{ ...labelStyle, right: "6%", top: GROUND_LABEL }}>
+         SWITCHTIME
+      </span>
       <motion.span
          initial={{ opacity: 0 }}
          animate={{ opacity: FLAP_OPACITY }}
