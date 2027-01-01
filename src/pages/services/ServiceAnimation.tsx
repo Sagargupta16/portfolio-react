@@ -100,7 +100,12 @@ const ServiceAnimation = ({
          }
       >
          {nearViewport ? (
-            <AnimComponent key={preference} color={color} wide={wide} />
+            <AnimComponent
+               // A layout flip restarts the whole scene on one clock.
+               key={`${preference}-${wide}`}
+               color={color}
+               wide={wide}
+            />
          ) : (
             // Same footprint as the canvas, so mounting it shifts nothing.
             <div style={{ width, height }} />
