@@ -45,7 +45,8 @@ const factItem: Variants = {
 };
 
 /**
- * Compact facts band under the About bio -- location, role, degree, languages.
+ * Compact facts, two by two: location, role, degree, languages. Under the
+ * portrait on desktop, after the bio on phones.
  * Replaces the old stat-counter grid, which duplicated the hero stats verbatim.
  */
 const QuickFacts = ({ isMobile }: { isMobile: boolean }) => {
@@ -88,12 +89,12 @@ const QuickFacts = ({ isMobile }: { isMobile: boolean }) => {
       <motion.div
          style={{
             display: "grid",
-            gridTemplateColumns: isMobile
-               ? "repeat(2, minmax(0, 1fr))"
-               : "repeat(4, 1fr)",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
             gap: isMobile ? 16 : 24,
-            marginTop: isMobile ? 40 : 56,
-            paddingTop: isMobile ? 24 : 32,
+            width: "100%",
+            maxWidth: isMobile ? undefined : 440,
+            marginTop: 40,
+            paddingTop: isMobile ? 24 : 28,
             borderTop: "1px dashed rgb(var(--ch-white) / 0.12)",
          }}
          initial="hidden"
