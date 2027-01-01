@@ -9,13 +9,15 @@ import {
 } from "@/constants/theme";
 import useBreakpoint from "@hooks/useBreakpoint";
 import useMotionPreference from "@hooks/useMotionPreference";
+import useReadingDown from "@hooks/useReadingDown";
 import useScrolledPast from "@hooks/useScrolledPast";
 import type { MotionPreference } from "@hooks/motionPreferenceContext";
 import { getUiCopy } from "@data/copyShell";
 import { fillTemplate } from "@utils/fillTemplate";
 
 // On phones the control would sit on the hero CTAs at the fold, so it waits
-// for the first real scroll. Desktop shows it at once with its label, and
+// for the first real scroll, and steps aside while the page is being read
+// downward. Desktop shows it at once with its label, and
 // folds to the icon past the same point, which fits the page gutter beside
 // the content; hover or focus brings the label back.
 const PAST_HERO_PX = 120;
@@ -33,10 +35,11 @@ const MotionPreferenceControl = () => {
    const { isMobile } = useBreakpoint();
    const { preference, setPreference } = useMotionPreference();
    const pastFold = useScrolledPast(PAST_HERO_PX);
+   const readingDown = useReadingDown();
    const [hovered, setHovered] = useState(false);
    const [focused, setFocused] = useState(false);
 
-   const shown = !isMobile || pastFold;
+   const shown = !isMobile || (pastFold && !readingDown);
    const labelled = !isMobile && (!pastFold || hovered || focused);
    const currentIndex = ORDER.indexOf(preference);
    const nextPreference = ORDER[(currentIndex + 1) % ORDER.length];

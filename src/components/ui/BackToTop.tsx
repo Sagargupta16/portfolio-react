@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ChevronUp } from "lucide-react";
 import useBreakpoint from "@hooks/useBreakpoint";
 import useMotionPreference from "@hooks/useMotionPreference";
+import useReadingDown from "@hooks/useReadingDown";
 import useScrolledPast from "@hooks/useScrolledPast";
 import useSectionNavigation from "@hooks/useSectionNavigation";
 import { BLUE_LIGHT, DURATION, EASING, GLASS_BORDER } from "@/constants/theme";
@@ -15,7 +16,9 @@ const HOVER_LIFT = { y: -2, borderColor: "rgba(56, 189, 248, 0.3)" };
 
 const BackToTop = () => {
    const { isMobile } = useBreakpoint();
-   const visible = useScrolledPast(SCROLL_THRESHOLD_PX);
+   const readingDown = useReadingDown();
+   const visible =
+      useScrolledPast(SCROLL_THRESHOLD_PX) && !(isMobile && readingDown);
    const { navigateToSection } = useSectionNavigation();
    const { reducedMotion } = useMotionPreference();
    const lift = reducedMotion ? undefined : HOVER_LIFT;
