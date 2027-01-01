@@ -1,7 +1,8 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import type { LearningBadge } from "@/types";
 import usePauseOffscreen from "@hooks/usePauseOffscreen";
+import useRailFocus from "@hooks/useRailFocus";
 import { fadeInUp, VIEWPORT_MARGIN } from "@utils/animations";
 import { DURATION, EASING } from "@/constants/theme";
 import RailBadge from "./RailBadge";
@@ -15,10 +16,6 @@ interface BadgeRailProps {
    loopSeconds: number;
 }
 
-/* A focused badge is slid at least this far inside the rail, clear of the
-   edge fades: 12% of the rail width, never under 48px. */
-const FOCUS_PAD_RATIO = 0.12;
-const FOCUS_PAD_MIN = 48;
 const SHIFT_TRANSITION = { duration: DURATION.quick, ease: EASING.brisk };
 
 /**
@@ -29,32 +26,9 @@ const SHIFT_TRANSITION = { duration: DURATION.quick, ease: EASING.brisk };
  */
 const BadgeRail = ({ badges, size, gap, loopSeconds }: BadgeRailProps) => {
    const railRef = useRef<HTMLDivElement>(null);
-   const [shift, setShift] = useState(0);
+   const { shift, onFocus, onBlur } = useRailFocus(railRef);
    // Off-screen the track falls off the compositor and costs a full core.
    usePauseOffscreen(railRef);
-
-   // Focus pauses the marquee, but the focused badge may already have
-   // travelled out of the clipped viewport. Slide the whole track so it is in
-   // view; the rail is overflow: clip, so the browser never scrolls it itself.
-   const handleFocus = (e: React.FocusEvent<HTMLDivElement>) => {
-      const rail = railRef.current;
-      if (!rail) return;
-      const bounds = rail.getBoundingClientRect();
-      const target = e.target.getBoundingClientRect();
-      const pad = Math.max(FOCUS_PAD_MIN, bounds.width * FOCUS_PAD_RATIO);
-      let delta = 0;
-      if (target.left < bounds.left + pad) {
-         delta = bounds.left + pad - target.left;
-      } else if (target.right > bounds.right - pad) {
-         delta = bounds.right - pad - target.right;
-      }
-      if (delta !== 0) setShift((current) => current + delta);
-   };
-
-   // Focus leaving the rail hands the track back to the loop.
-   const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
-      if (!e.currentTarget.contains(e.relatedTarget)) setShift(0);
-   };
 
    const railStyle = {
       "--rail-duration": `${loopSeconds}s`,
@@ -80,8 +54,8 @@ const BadgeRail = ({ badges, size, gap, loopSeconds }: BadgeRailProps) => {
          initial="hidden"
          whileInView="visible"
          viewport={{ once: true, margin: VIEWPORT_MARGIN }}
-         onFocus={handleFocus}
-         onBlur={handleBlur}
+         onFocus={onFocus}
+         onBlur={onBlur}
       >
          <motion.div animate={{ x: shift }} transition={SHIFT_TRANSITION}>
             <div className="badge-rail__track">

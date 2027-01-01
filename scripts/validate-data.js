@@ -535,6 +535,12 @@ const SECTION_EXTRAS = {
       card: { cgpa: [], coursework: [] },
       extras: { achievements_one: ["count"], achievements_many: ["count"] },
    },
+   skills: {
+      chip: {
+         projects_one: ["skill", "count"],
+         projects_many: ["skill", "count"],
+      },
+   },
    projects: {
       subsections: { open_source: [] },
       links: {
@@ -556,6 +562,9 @@ const SECTION_EXTRAS = {
          empty_title: [],
          empty_body: ["total"],
          reset: [],
+         skill_remove: ["skill"],
+         show_all: ["count"],
+         show_less: [],
          filter_label: [],
          filter_count_one: ["filter", "count"],
          filter_count_many: ["filter", "count"],
@@ -608,6 +617,7 @@ const SECTION_EXTRAS = {
          group_label: [],
          show_all: ["count"],
          show_less: [],
+         answers_run: ["count"],
       },
    },
    contact: {

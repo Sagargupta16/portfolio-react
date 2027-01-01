@@ -1,7 +1,6 @@
 import {
    useState,
    useMemo,
-   useCallback,
    useDeferredValue,
    useEffect,
    useRef,
@@ -27,9 +26,19 @@ import {
 import PageSection from "@components/layout/PageSection";
 import useMotionPreference from "@hooks/useMotionPreference";
 import useSectionNavigation from "@hooks/useSectionNavigation";
+import useBreakpoint from "@hooks/useBreakpoint";
+import useScrollAnchor from "@hooks/useScrollAnchor";
 import type { ProjectFilter } from "@/types";
 import { fillTemplate } from "@utils/fillTemplate";
 import { parseProjectDate } from "@utils/projectMetadata";
+import { projectsWithSkill } from "@utils/projectSkills";
+import {
+   INITIAL_PROJECT_VIEW,
+   readProjectView,
+   showProjects,
+   subscribeProjectView,
+   type ProjectView,
+} from "@utils/projectView";
 import {
    projectSlug,
    readLocationHref,
@@ -110,6 +119,15 @@ const projectsIn = (filter: ProjectFilter): ShowcaseProject[] => {
    return PROJECTS.filter((p) => p.group === filter);
 };
 
+const shownIn = ({ filter, skill }: ProjectView): ShowcaseProject[] => {
+   if (!skill) return projectsIn(filter);
+   const ids = new Set(projectsWithSkill(skill).map(({ id }) => id));
+   return PROJECTS.filter(({ id }) => ids.has(id));
+};
+
+// Phones stack the cards one per row, so a list opens with the first few.
+const PHONE_CARDS = 4;
+
 // Counts per filter -- drive both the badge text and the "hide empty" rule.
 // Typed by the filter union, so a misspelt or missing chip fails to compile.
 const COUNTS: Record<ProjectFilter, number> = {
@@ -136,9 +154,14 @@ const closeProject = () => writeProjectParam(null);
 const Projects = () => {
    const { reducedMotion } = useMotionPreference();
    const { navigateToSection } = useSectionNavigation();
-   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Featured");
+   const { isMobile } = useBreakpoint();
+   const view = useSyncExternalStore(subscribeProjectView, readProjectView);
+   const { filter: activeFilter, skill, query } = view;
+   // "Show all" holds for the view it was pressed in; any other one starts short.
+   const [expandedView, setExpandedView] = useState<ProjectView | null>(null);
+   const expanded = expandedView === view;
+   const holdScroll = useScrollAnchor("projects");
    const { title, subtitle, search } = getSectionCopy("projects");
-   const [query, setQuery] = useState("");
    // The grid filters on a deferred copy of the query, so the input stays
    // responsive while over 50 layout-animated cards re-measure in a
    // background render that the next keystroke can interrupt.
@@ -146,7 +169,7 @@ const Projects = () => {
    const searchRef = useRef<HTMLInputElement>(null);
    // Flips on the first filter change: cards mounted afterwards enter with the
    // short swap rise instead of the taller first-scroll reveal.
-   const [hasFiltered, setHasFiltered] = useState(false);
+   const hasFiltered = view !== INITIAL_PROJECT_VIEW;
    const href = useSyncExternalStore(
       subscribeProjectLocation,
       readLocationHref,
@@ -170,24 +193,19 @@ const Projects = () => {
       }
    }, [slug, address.hash, selectedProject, navigateToSection]);
 
-   const handleFilterChange = useCallback((filter: ProjectFilter) => {
-      setActiveFilter(filter);
-      setHasFiltered(true);
-   }, []);
-
    const spotlightProjectId =
-      activeFilter === "Featured" && !deferredQuery.trim()
+      activeFilter === "Featured" && !skill && !deferredQuery.trim()
          ? getSpotlightProjectId()
          : null;
 
    const shownProjects = useMemo(
       () =>
-         projectsIn(activeFilter).sort(
+         shownIn({ filter: activeFilter, skill, query: "" }).sort(
             (a, b) =>
                parseProjectDate(b.date).getTime() -
                parseProjectDate(a.date).getTime(),
          ),
-      [activeFilter],
+      [activeFilter, skill],
    );
 
    const filteredProjects = useMemo(() => {
@@ -214,8 +232,20 @@ const Projects = () => {
       (project) => project.id === spotlightProjectId,
    );
 
+   // A search shows every match: the visitor is already looking for one.
+   const collapsible =
+      isMobile &&
+      !deferredQuery.trim() &&
+      filteredProjects.length > PHONE_CARDS + 1;
+   const collapsed = collapsible && !expanded;
+   const gridProjects = useMemo(
+      () =>
+         collapsed ? filteredProjects.slice(0, PHONE_CARDS) : filteredProjects,
+      [collapsed, filteredProjects],
+   );
+
    const clearSearch = () => {
-      setQuery("");
+      showProjects({ filter: activeFilter, skill });
       searchRef.current?.focus();
    };
 
@@ -224,13 +254,13 @@ const Projects = () => {
    const projectGrid = useMemo(
       () => (
          <ProjectGrid
-            projects={filteredProjects}
+            projects={gridProjects}
             spotlightProjectId={spotlightProjectId}
             hasFiltered={hasFiltered}
             onOpenProject={openProject}
          />
       ),
-      [filteredProjects, spotlightProjectId, hasFiltered],
+      [gridProjects, spotlightProjectId, hasFiltered],
    );
 
    return (
@@ -246,14 +276,14 @@ const Projects = () => {
                   style={FIELDSET_RESET}
                >
                   {VISIBLE_FILTERS.map((filter) => {
-                     const isActive = activeFilter === filter;
+                     const isActive = !skill && activeFilter === filter;
                      const count = COUNTS[filter];
                      const label = filterLabel(filter);
                      return (
                         <motion.button
                            key={filter}
                            type="button"
-                           onClick={() => handleFilterChange(filter)}
+                           onClick={() => showProjects({ filter, query })}
                            style={{
                               ...CHIP_STYLE,
                               color: isActive ? ACTIVE_LABEL : TEXT_SECONDARY,
@@ -302,6 +332,19 @@ const Projects = () => {
                         </motion.button>
                      );
                   })}
+                  {skill && (
+                     <button
+                        type="button"
+                        className="project-skill"
+                        aria-label={fillTemplate(search.skill_remove, {
+                           skill,
+                        })}
+                        onClick={() => showProjects({ query })}
+                     >
+                        {skill}
+                        <X size={14} aria-hidden="true" />
+                     </button>
+                  )}
                </fieldset>
                <div className="project-search">
                   <Search size={18} aria-hidden="true" />
@@ -313,8 +356,11 @@ const Projects = () => {
                      name="project-search"
                      value={query}
                      onChange={(event) => {
-                        setQuery(event.target.value);
-                        setHasFiltered(true);
+                        showProjects({
+                           filter: activeFilter,
+                           skill,
+                           query: event.target.value,
+                        });
                      }}
                      onKeyDown={(event) => {
                         if (event.key === "Escape") clearSearch();
@@ -342,8 +388,8 @@ const Projects = () => {
             <div className="project-results-summary">
                <span id="project-result-count" role="status" aria-live="polite">
                   {fillTemplate(search.summary, {
-                     shown: filteredProjects.length,
-                     total: COUNTS[activeFilter],
+                     shown: gridProjects.length,
+                     total: skill ? shownProjects.length : COUNTS[activeFilter],
                   })}
                </span>
                <span>
@@ -370,13 +416,34 @@ const Projects = () => {
                      type="button"
                      className="btn-outline"
                      onClick={() => {
-                        handleFilterChange("All");
-                        clearSearch();
+                        showProjects({ filter: "All" });
+                        searchRef.current?.focus();
                      }}
                   >
                      {search.reset}
                   </button>
                </motion.div>
+            )}
+
+            {collapsible && (
+               <div className="project-more">
+                  <button
+                     type="button"
+                     className="btn-outline"
+                     aria-expanded={expanded}
+                     aria-controls="project-results"
+                     onClick={(event) => {
+                        if (expanded) holdScroll(event.currentTarget);
+                        setExpandedView(expanded ? null : view);
+                     }}
+                  >
+                     {expanded
+                        ? search.show_less
+                        : fillTemplate(search.show_all, {
+                             count: filteredProjects.length,
+                          })}
+                  </button>
+               </div>
             )}
 
             {/* Open Source Contributions Banner */}

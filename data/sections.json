@@ -51,7 +51,11 @@
    "skills": {
       "nav": "Skills",
       "title": "Skills & Technologies",
-      "subtitle": "What I work with"
+      "subtitle": "What I work with",
+      "chip": {
+         "projects_one": "{skill}: show {count} project",
+         "projects_many": "{skill}: show {count} projects"
+      }
    },
    "projects": {
       "nav": "Projects",
@@ -77,6 +81,9 @@
          "empty_title": "No matching projects",
          "empty_body": "Try another name or technology, or reset the filters to explore all {total} projects.",
          "reset": "Reset filters",
+         "skill_remove": "Remove the {skill} filter",
+         "show_all": "Show all {count}",
+         "show_less": "Show less",
          "filter_label": "Filter projects",
          "filter_count_one": "{filter} ({count} project)",
          "filter_count_many": "{filter} ({count} projects)"
@@ -190,7 +197,8 @@
          "all": "All",
          "group_label": "Filter news by type",
          "show_all": "Show all {count}",
-         "show_less": "Show less"
+         "show_less": "Show less",
+         "answers_run": "{count} accepted answers"
       },
       "types": {
          "launch": { "chip": "Launches", "label": "Launch" },

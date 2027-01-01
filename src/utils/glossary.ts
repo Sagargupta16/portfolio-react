@@ -5,6 +5,7 @@
    Surface forms match case-sensitively and as whole words, so "OU" never
    matches inside "YOUR". */
 import glossaryData from "../../data/glossary.json";
+import { escapeRegExp } from "./escapeRegExp";
 
 interface GlossEntry {
    term: string;
@@ -29,9 +30,6 @@ const FORM_TO_TERM = new Map(
       match.map((form) => [form, term] as const),
    ),
 );
-
-const escapeRegExp = (value: string) =>
-   value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 /* Longest form first so "AWS Organizations" wins over "Organizations" and
    "SCPs" over "SCP"; the lookarounds keep matches to whole words. */

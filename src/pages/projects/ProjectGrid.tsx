@@ -42,6 +42,10 @@ const ProjectGrid = ({
 }: ProjectGridProps) => {
    const ids = projects.map((project) => project.id).join(",");
    const layoutKey = `${spotlightProjectId}:${ids}`;
+   // The spotlight fills the first row; a last card with no neighbours in the
+   // three-column grid lies across its row instead of leaving it empty.
+   const hasSpotlight = projects.some(({ id }) => id === spotlightProjectId);
+   const loneLast = (projects.length - (hasSpotlight ? 1 : 0)) % 3 === 1;
 
    return (
       <div
@@ -57,6 +61,7 @@ const ProjectGrid = ({
                   index={idx}
                   entering={hasFiltered}
                   spotlight={project.id === spotlightProjectId}
+                  wide={loneLast && idx === projects.length - 1}
                   layoutKey={layoutKey}
                   onOpen={onOpenProject}
                />

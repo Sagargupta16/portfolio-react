@@ -537,6 +537,9 @@ interface ProjectSearchCopy {
    empty_title: string;
    empty_body: string;
    reset: string;
+   skill_remove: string;
+   show_all: string;
+   show_less: string;
    filter_label: string;
    filter_count_one: string;
    filter_count_many: string;
@@ -601,6 +604,9 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
    education: SectionCopy & {
       card: { cgpa: string; coursework: string };
       extras: { achievements_one: string; achievements_many: string };
+   };
+   skills: SectionCopy & {
+      chip: { projects_one: string; projects_many: string };
    };
    projects: SectionCopy & {
       subsections: { open_source: string };
@@ -667,6 +673,7 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          group_label: string;
          show_all: string;
          show_less: string;
+         answers_run: string;
       };
       types: Record<NewsType, NewsTypeCopy>;
    };
