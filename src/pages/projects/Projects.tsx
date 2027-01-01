@@ -167,6 +167,7 @@ const Projects = () => {
    // background render that the next keystroke can interrupt.
    const deferredQuery = useDeferredValue(query);
    const searchRef = useRef<HTMLInputElement>(null);
+   const initialChipRef = useRef<HTMLButtonElement>(null);
    // Flips on the first filter change: cards mounted afterwards enter with the
    // short swap rise instead of the taller first-scroll reveal.
    const hasFiltered = view !== INITIAL_PROJECT_VIEW;
@@ -290,6 +291,11 @@ const Projects = () => {
                            }}
                            variants={filterChipVariants}
                            whileTap={TAP}
+                           ref={
+                              filter === INITIAL_PROJECT_VIEW.filter
+                                 ? initialChipRef
+                                 : undefined
+                           }
                            aria-pressed={isActive}
                            aria-controls="project-results"
                            aria-label={fillTemplate(
@@ -339,7 +345,11 @@ const Projects = () => {
                         aria-label={fillTemplate(search.skill_remove, {
                            skill,
                         })}
-                        onClick={() => showProjects({ query })}
+                        onClick={() => {
+                           // This button goes away; keep the focus in the row.
+                           initialChipRef.current?.focus();
+                           showProjects({ query });
+                        }}
                      >
                         {skill}
                         <X size={14} aria-hidden="true" />

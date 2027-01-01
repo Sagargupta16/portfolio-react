@@ -4,9 +4,21 @@ import { getAllProjects } from "@data/projects";
 import type { Project } from "@/types";
 import { escapeRegExp } from "./escapeRegExp";
 
-/** "Model Context Protocol (MCP)" -> its name alone; "Pandas / NumPy" -> both. */
-const namesOf = (skill: string) =>
-   skill.replace(/ \([^)]*\)$/, "").split(" / ");
+/** What the projects call a skill, where that differs from data/skills.json. */
+const ALIASES: Record<string, string> = {
+   "Chrome Extensions": "Chrome Extension",
+   "Express.js": "Express",
+   "Model Context Protocol (MCP)": "MCP",
+   PostgreSQL: "Postgres",
+   RCPs: "Resource Control Policies",
+   SCPs: "Service Control Policies",
+};
+
+/** "Feast (Feature Store)" -> its name alone; "Pandas / NumPy" -> both. */
+const namesOf = (skill: string) => {
+   const names = skill.replace(/ \([^)]*\)$/, "").split(" / ");
+   return skill in ALIASES ? [...names, ALIASES[skill]] : names;
+};
 
 const usesSkill = (skill: string) => {
    const pattern = new RegExp(

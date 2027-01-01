@@ -16,7 +16,9 @@ const useRailFocus = (railRef: RefObject<HTMLElement | null>) => {
 
    const onFocus = (event: FocusEvent<HTMLElement>) => {
       const rail = railRef.current;
-      if (!rail) return;
+      // A mouse press focuses too; sliding then would pull the item out from
+      // under the pointer before the click lands.
+      if (!rail || !event.target.matches(":focus-visible")) return;
       const bounds = rail.getBoundingClientRect();
       const target = event.target.getBoundingClientRect();
       const pad = Math.max(FOCUS_PAD_MIN, bounds.width * FOCUS_PAD_RATIO);
