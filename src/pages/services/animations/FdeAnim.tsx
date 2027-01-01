@@ -61,16 +61,19 @@ const TESTED = 0.6;
 const SHIP = 0.67;
 const ARRIVE = 0.79;
 
-/* Leaves for the next engagement, comes in from outside, sits with the team */
+/* Leaves for the next engagement, comes in from outside, sits with the team.
+   Offsets from the seat: Reduced holds the loop with no transform applied. */
+const SEATED: Pt = [0, 0];
+const AWAY: Pt = [OUTSIDE[0] - SEAT[0], OUTSIDE[1] - SEAT[1]];
 const ENGINEER = trip([
-   [0, SEAT, 1],
-   [0.05, SEAT, 1],
-   [0.16, OUTSIDE, 1],
-   [0.18, OUTSIDE, 0],
-   [0.22, OUTSIDE, 0],
-   [0.24, OUTSIDE, 1],
-   [0.35, SEAT, 1],
-   [1, SEAT, 1],
+   [0, SEATED, 1],
+   [0.05, SEATED, 1],
+   [0.16, AWAY, 1],
+   [0.18, AWAY, 0],
+   [0.22, AWAY, 0],
+   [0.24, AWAY, 1],
+   [0.35, SEATED, 1],
+   [1, SEATED, 1],
 ]);
 
 /* The pattern rides the hairline from the module to SAMPLES */
@@ -199,7 +202,7 @@ const FdeAnim = ({ color }: ColorProps) => (
       <Module color={color} />
       <Samples color={color} />
       <motion.span style={dot([0, 0], 3, color)} {...animate(PACKET)} />
-      <motion.span style={dot([0, 0], 5, color)} {...animate(ENGINEER)} />
+      <motion.span style={dot(SEAT, 5, color)} {...animate(ENGINEER)} />
    </div>
 );
 

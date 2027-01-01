@@ -188,10 +188,10 @@ const Gate = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
          <motion.span
             {...animate({
                times: [0, TRAIN, TRAIN + 0.05, ...SCORE, 1],
-               scaleX: [0.92, 0.92, 0, 0, 0.92, 0.92],
+               scaleX: [1, 1, 0, 0, 1, 1],
             })}
             style={{
-               ...rounded(track, 2),
+               ...rounded([track[0], track[1], track[2] * 0.92, track[3]], 2),
                background: color,
                transformOrigin: "left center",
             }}
