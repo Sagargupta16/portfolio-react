@@ -16,6 +16,7 @@ import {
    labelAt,
    looping,
    pathD,
+   popBack,
    rounded,
 } from "./canvasKit";
 import type { Rect, Size } from "./canvasKit";
@@ -288,11 +289,7 @@ const AgentToolAnim = ({
             <span key={at.join()} style={dot(at, 4.5, "#8a9499")} />
          ))}
          <motion.span
-            {...animate({
-               times: [0, 0.05, 0.09, LAND, LAND + 0.03, LAND + 0.07, 1],
-               opacity: [1, 1, 0, 0, 1, 1, 1],
-               scale: [1, 1, 0.5, 0.5, 1.35, 1, 1],
-            })}
+            {...animate(popBack(LAND))}
             style={{
                ...dot(head, 8, color),
                border: "2px solid #0e1a22",

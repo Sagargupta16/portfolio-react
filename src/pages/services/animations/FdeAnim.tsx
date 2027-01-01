@@ -8,12 +8,15 @@ import {
    CHROME_GHOST,
    CHROME_HAIR,
    CHROME_LINE,
+   EMPTIED,
    MICRO_LABEL,
+   back,
    box,
    dot,
+   hop,
+   journey,
    looping,
-   flashes,
-   pop,
+   popBack,
    trip,
 } from "./canvasKit";
 import Hairlines from "./Hairlines";
@@ -31,12 +34,12 @@ type ColorProps = Readonly<FdeAnimProps>;
  *   comes in from outside and takes the open seat in the customer team's row;
  *   a module card fills line by line and its test pip goes green; a packet
  *   carries the pattern out along the hairline to SAMPLES, which lights on
- *   arrival; the engineer then leaves for the next engagement and the card
- *   clears. Seven animated nodes, one 6 s loop; everything that moves is
- *   hidden or reset at both ends of the loop.
+ *   arrival. It rests on that finished engagement; at the top of the loop the
+ *   engineer leaves, the card clears and the next one starts. Seven animated
+ *   nodes, one 6.5 s loop.
  */
 
-const animate = looping(6);
+const animate = looping(6.5);
 
 const WIDE_CANVAS = { ...CANVAS, width: ART_CANVAS_WIDE };
 
@@ -54,46 +57,36 @@ const SAMPLES_IN: Pt = [SAMPLES.left, 50];
 const HAIRLINES = `M${MODULE_EXIT[0]} ${MODULE_EXIT[1]} H${SAMPLES_IN[0]}`;
 
 /* Beats as fractions of the loop */
-const SEATED = 0.16;
-const TESTED = 0.42;
-const SHIP = 0.5;
-const ARRIVE = 0.64;
-const LEAVE = 0.8;
-const GONE = 0.92;
-const CLEAR = 0.95;
+const TESTED = 0.6;
+const SHIP = 0.67;
+const ARRIVE = 0.79;
 
-/* In from outside, sit with the team, leave for the next engagement */
+/* Leaves for the next engagement, comes in from outside, sits with the team */
 const ENGINEER = trip([
-   [0, OUTSIDE, 0],
-   [0.03, OUTSIDE, 1],
-   [SEATED, SEAT, 1],
-   [LEAVE, SEAT, 1],
-   [GONE - 0.03, OUTSIDE, 1],
-   [GONE, OUTSIDE, 0],
-   [1, OUTSIDE, 0],
+   [0, SEAT, 1],
+   [0.05, SEAT, 1],
+   [0.16, OUTSIDE, 1],
+   [0.18, OUTSIDE, 0],
+   [0.22, OUTSIDE, 0],
+   [0.24, OUTSIDE, 1],
+   [0.35, SEAT, 1],
+   [1, SEAT, 1],
 ]);
 
 /* The pattern rides the hairline from the module to SAMPLES */
-const PACKET = trip([
-   [0, MODULE_EXIT, 0],
-   [SHIP, MODULE_EXIT, 0],
-   [SHIP + 0.02, MODULE_EXIT, 1],
-   [ARRIVE, SAMPLES_IN, 1],
-   [ARRIVE + 0.02, SAMPLES_IN, 0],
-   [1, MODULE_EXIT, 0],
-]);
+const PACKET = journey(hop([MODULE_EXIT, SAMPLES_IN], SHIP, ARRIVE));
 
-/* A requirement line writes itself left to right, holds, clears with the card */
+/* A requirement line writes itself left to right */
 const written = (on: number) => ({
-   times: [0, on, on + 0.08, CLEAR - 0.03, CLEAR, 1],
-   scaleX: [0, 0, 1, 1, 0, 0],
-   opacity: [0, 0, 1, 1, 0, 0],
+   times: back(on, 0.07),
+   scaleX: EMPTIED,
+   opacity: EMPTIED,
 });
 
 const MODULE_LINES = [
-   { top: 43, width: 40, on: 0.2 },
-   { top: 50, width: 28, on: 0.27 },
-   { top: 57, width: 34, on: 0.34 },
+   { top: 43, width: 40, on: 0.38 },
+   { top: 50, width: 28, on: 0.44 },
+   { top: 57, width: 34, on: 0.5 },
 ];
 
 /* The customer team: frame, label, three seated members and an open seat */
@@ -155,7 +148,7 @@ const Module = ({ color }: ColorProps) => (
       ))}
       <motion.span
          style={dot([MODULE.left + MODULE.width - 5, MODULE.top + 5], 3, GREEN)}
-         {...animate(pop(TESTED, CLEAR))}
+         {...animate(popBack(TESTED))}
       />
    </>
 );
@@ -181,7 +174,7 @@ const Samples = ({ color }: ColorProps) => (
             border: `1px solid ${color}`,
             background: `${color}1a`,
          }}
-         {...animate(flashes([ARRIVE, ARRIVE + 0.12]))}
+         {...animate({ times: back(ARRIVE, 0.03), opacity: EMPTIED })}
       />
       {/* Centred in the box at any label size */}
       <span

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.33.1] - 2027-01-01
+
+### Fixed
+
+- The Forward Deployed Engineering card rests on its finished picture like the other six, so Reduced motion no longer shows it half empty.
+
 ## [4.33.0] - 2027-01-01
 
 ### Changed
