@@ -22,7 +22,8 @@
          "Security Hub, GuardDuty and Inspector baselines",
          "Account baselines with least-privilege deploy roles",
          "Delegated admin for organization-wide security"
-      ]
+      ],
+      "related": { "skill": "Control Tower" }
    },
    {
       "id": 2,
@@ -34,7 +35,8 @@
          "GitHub Actions, CodePipeline, OIDC roles",
          "Blue-green and canary with auto rollback",
          "Plan and test before every apply"
-      ]
+      ],
+      "related": { "skill": "Terraform" }
    },
    {
       "id": 3,
@@ -58,7 +60,8 @@
          "Blue-green endpoints with automatic rollback",
          "Bedrock Guardrails and optional A2I review",
          "Pipeline published as a solution on aws-samples"
-      ]
+      ],
+      "related": { "skill": "Bedrock" }
    },
    {
       "id": 5,
@@ -70,7 +73,8 @@
          "AI-DLC: CLAUDE.md, skills, hooks, subagents",
          "Spec-driven design with Kiro, Claude Code",
          "skillcheck: Agent Skills conformance on npm"
-      ]
+      ],
+      "related": { "group": "Agents" }
    },
    {
       "id": 6,
@@ -82,6 +86,7 @@
          "Postgres on Neon with Drizzle or SQLAlchemy",
          "In-app AI assistants on read-only tools",
          "Live on Vercel, Render and GitHub Pages"
-      ]
+      ],
+      "related": { "group": "Apps" }
    }
 ]

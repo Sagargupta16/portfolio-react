@@ -507,6 +507,8 @@ export interface Service {
    key: ServiceKey;
    title: string;
    list: string[];
+   /** Projects the card links to: by one skill, or by a whole group. */
+   related?: { skill: string } | { group: ProjectGroup };
 }
 
 // ===== Sections =====
@@ -582,6 +584,8 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          source_label: string;
          details: string;
          details_label: string;
+         projects_one: string;
+         projects_many: string;
       };
       card: {
          responsibilities: string;
@@ -661,7 +665,12 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          place: string;
       };
    };
-   services: SectionCopy & { cta: string; cta_label: string };
+   services: SectionCopy & {
+      cta: string;
+      cta_label: string;
+      /** The link to a card's related projects; `{projects}` is its text. */
+      projects: { one: string; many: string; label: string };
+   };
    stats: SectionCopy & { subsections: { platforms: string } };
    news: SectionCopy & {
       filters: {

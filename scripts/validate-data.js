@@ -495,6 +495,9 @@ if (personal && requireRecord(personal.stats, "personal.stats")) {
 // the heading: group -> field -> the placeholders that field may use, or a
 // nested group.
 const SECTION_EXTRAS = {
+   services: {
+      projects: { one: [], many: ["count"], label: ["projects", "title"] },
+   },
    about: {
       facts: {
          based_in: [],
@@ -512,6 +515,8 @@ const SECTION_EXTRAS = {
          source_label: ["name"],
          details: [],
          details_label: ["company"],
+         projects_one: [],
+         projects_many: ["count"],
       },
       card: { responsibilities: [], skills: [], present: [], active_role: [] },
       modal: {
@@ -1267,6 +1272,18 @@ const PROJECT_GROUPS = readSourceKeys(
 );
 PROJECT_GROUPS.delete("All");
 PROJECT_GROUPS.delete("Featured");
+
+// A Focus Area links to the projects that use one skill, or to one group.
+for (const [index, { related } = {}] of (services ?? []).entries()) {
+   if (related === undefined) continue;
+   const path = `services[${index}].related`;
+   if (!requireRecord(related, path)) continue;
+   if ("group" in related) {
+      if (!PROJECT_GROUPS.has(related.group)) {
+         fail(`${path}.group`, `must be ${[...PROJECT_GROUPS].join(", ")}`);
+      }
+   } else requireString(related.skill, `${path}.skill`);
+}
 const allProjects = [];
 if (requireRecord(projects, "projects")) {
    for (const category of projectCategories) {
