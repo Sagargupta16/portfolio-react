@@ -19,8 +19,8 @@ interface ContactFormProps {
     *  timeout); the fields are read-only so no edit goes unsent. */
    locked?: boolean;
    isMobile: boolean;
-   /** The only programmatic validation is the email-pattern check, so an
-    *  error about a field is always about the email; empty when none. */
+   /** Only the email is validated in code (its pattern, then whether it can
+    *  receive mail), so a field error is always about it; empty when none. */
    emailError: string;
    onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,

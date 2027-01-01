@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.31.1] - 2027-01-01
+
+### Fixed
+
+- The contact form refuses an email address that cannot receive mail: a domain with no mail server, or a Gmail name under 6 characters. Only the domain is looked up (`dns.google`), and a failed lookup lets the message through.
+
 ## [4.31.0] - 2027-01-01
 
 ### Added
