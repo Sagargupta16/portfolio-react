@@ -1,4 +1,3 @@
-import type { CSSProperties, ReactNode } from "react";
 import { motion } from "motion/react";
 import { GREEN } from "@/constants/theme";
 import type { Keys, Pt } from "@pages/projects/covers/kit/sceneTokens";
@@ -7,12 +6,20 @@ import {
    CHROME_GHOST,
    CHROME_HAIR,
    CHROME_LINE,
+   CLEAR,
+   EMPTIED,
+   FILL,
    MICRO_LABEL,
+   back,
    box,
    dot,
    looping,
+   pathD,
+   rounded,
    trip,
 } from "./canvasKit";
+import type { Rect, Size } from "./canvasKit";
+import { Layer, Wire } from "./CanvasLayer";
 
 /*
  * Terraform delivery, end to end. A module change writes its plan, the run
@@ -27,10 +34,8 @@ import {
 const LOOP = 6.5;
 const animate = looping(LOOP);
 
-type Rect = readonly [x: number, y: number, w: number, h: number];
-
 interface Layout {
-   size: readonly [w: number, h: number];
+   size: Size;
    module: Rect;
    gates: readonly [Pt, Pt, Pt];
    alb: Rect;
@@ -115,14 +120,9 @@ const WIDE: Layout = {
 
 /* Beats, as fractions of the loop: the last release clears, the plan writes,
    the run goes through the gates, and the listener switches. */
-const CLEAR = [0.05, 0.09] as const;
 const PLAN_AT = [0.13, 0.17, 0.21];
 const GATE_AT = [0.33, 0.39, 0.45];
 const SWITCH_AT = 0.55;
-
-/* Full at rest, emptied by the clear, back from `at`. */
-const back = (at: number, ramp: number) => [0, ...CLEAR, at, at + ramp, 1];
-const EMPTIED = [1, 1, 0, 0, 1, 1];
 
 const DRAINED = 0.22;
 const BLUE_LIVE: Keys = {
@@ -191,33 +191,6 @@ const requestKeys = ({ toBlue, toGreen }: Layout): Keys => {
       ease: "linear",
    };
 };
-
-const pathD = (points: readonly Pt[]) =>
-   `M${points.map(([x, y]) => `${x} ${y}`).join("L")}`;
-
-const Wire = ({ d, color }: Readonly<{ d: string; color: string }>) => (
-   <path d={d} fill="none" stroke={color} strokeWidth={1} />
-);
-
-const Layer = ({
-   size: [w, h],
-   children,
-}: Readonly<{ size: Layout["size"]; children: ReactNode }>) => (
-   <svg
-      aria-hidden="true"
-      width={w}
-      height={h}
-      viewBox={`0 0 ${w} ${h}`}
-      style={{ position: "absolute", inset: 0 }}
-   >
-      {children}
-   </svg>
-);
-
-const rounded = (rect: Rect, radius: number): CSSProperties => ({
-   ...box(...rect),
-   borderRadius: radius,
-});
 
 /* Plan rows: the added resources, as shares of the module's width. */
 const PLAN_ROWS = [0.52, 0.66, 0.4];
@@ -355,7 +328,6 @@ interface PipelineAnimProps {
 const PipelineAnim = ({ color, wide = false }: Readonly<PipelineAnimProps>) => {
    const layout = wide ? WIDE : TALL;
    const { size, gates, alb } = layout;
-   const fill: CSSProperties = { position: "absolute", inset: 0 };
    return (
       <div style={{ position: "relative", width: size[0], height: size[1] }}>
          <Layer size={size}>
@@ -368,13 +340,13 @@ const PipelineAnim = ({ color, wide = false }: Readonly<PipelineAnimProps>) => {
          <TargetGroup rect={layout.blue} color={color} />
          <TargetGroup rect={layout.green} color={GREEN} />
 
-         <motion.div {...animate(BLUE_LIVE)} style={fill}>
+         <motion.div {...animate(BLUE_LIVE)} style={FILL}>
             <Layer size={size}>
                <Wire d={pathD(layout.toBlue)} color={color} />
             </Layer>
             <TargetGroup rect={layout.blue} color={color} live />
          </motion.div>
-         <motion.div {...animate(GREEN_LIVE)} style={fill}>
+         <motion.div {...animate(GREEN_LIVE)} style={FILL}>
             <Layer size={size}>
                <Wire d={pathD(layout.toGreen)} color={GREEN} />
             </Layer>

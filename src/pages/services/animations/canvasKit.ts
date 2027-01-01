@@ -4,7 +4,7 @@ import { clock, loopProps } from "@pages/projects/covers/kit/sceneTokens";
 import type { Keys, Pt } from "@pages/projects/covers/kit/sceneTokens";
 
 /*
- * Parts shared by the 80 px service canvases. Timing comes from the cover
+ * Parts shared by the service canvases. Timing comes from the cover
  * kit (`clock`, `loopProps`, `shown`), so every keyframe track gets one ease
  * per segment and WAAPI opacity stays on the same clock as the transforms.
  */
@@ -104,3 +104,88 @@ export const pop = (on: number, off: number): Keys => ({
    scale: [0.6, 0.6, 1.3, 1, 1, 0.6, 0.6],
    opacity: [0, 0, 1, 1, 1, 0, 0],
 });
+
+/* ---------- two-shape canvases ---------- */
+
+/* These cards draw the same beats on a tall canvas beside the copy and a wide
+   one in the phone strip; each keeps one layout of rects and points per
+   shape. */
+export type Size = readonly [w: number, h: number];
+export type Rect = readonly [x: number, y: number, w: number, h: number];
+
+export const FILL: CSSProperties = { position: "absolute", inset: 0 };
+
+export const rounded = (rect: Rect, radius: number): CSSProperties => ({
+   ...box(...rect),
+   borderRadius: radius,
+});
+
+export const pathD = (points: readonly Pt[]) =>
+   `M${points.map(([x, y]) => `${x} ${y}`).join("L")}`;
+
+/* A label centred vertically on a canvas point, whatever its size. */
+const ANCHOR = { start: "0", middle: "-50%", end: "-100%" };
+
+export const labelAt = (
+   [x, y]: Pt,
+   color: string,
+   anchor: keyof typeof ANCHOR = "start",
+): CSSProperties => ({
+   ...MICRO_LABEL,
+   left: x,
+   top: y,
+   transform: `translate(${ANCHOR[anchor]}, -50%)`,
+   color,
+});
+
+/* They rest on the finished picture: the last result clears at the top of the
+   loop and each part is back from `at`. */
+export const CLEAR = [0.05, 0.09] as const;
+export const back = (at: number, ramp: number) => [
+   0,
+   ...CLEAR,
+   at,
+   at + ramp,
+   1,
+];
+export const EMPTIED = [1, 1, 0, 0, 1, 1];
+
+const BLINK = 0.01;
+
+/* One visible run along a polyline at an even speed, between two times. */
+export const hop = (
+   path: readonly Pt[],
+   from: number,
+   to: number,
+): TripStop[] => {
+   const reach = [0];
+   path.slice(1).forEach(([x, y], i) => {
+      const [x0, y0] = path[i]!;
+      reach.push(reach[i]! + Math.hypot(x - x0, y - y0));
+   });
+   const total = reach[reach.length - 1]!;
+   const start = from + BLINK;
+   const end = to - BLINK;
+   return [
+      [from, path[0]!, 0],
+      ...path.map((at, i): TripStop => [
+         start + ((end - start) * reach[i]!) / total,
+         at,
+         1,
+      ]),
+      [to, path[path.length - 1]!, 0],
+   ];
+};
+
+/* One packet doing several runs; it changes place while hidden. */
+export const journey = (...runs: readonly (readonly TripStop[])[]): Keys => {
+   const stops = runs.flat();
+   return {
+      ...trip([
+         [0, stops[0]![1], 0],
+         ...stops,
+         [1, stops[stops.length - 1]![1], 0],
+      ]),
+      ease: "linear",
+   };
+};

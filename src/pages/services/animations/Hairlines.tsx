@@ -1,12 +1,9 @@
 import { CHROME_HAIR } from "./canvasKit";
 
-/* Static 1 px connectors drawn in canvas units across the whole canvas (80 px
-   square, or the lead card's wider one). Nothing here animates a stroke, so
-   no vector-effect is needed. */
-const Hairlines = ({
-   d,
-   width = 80,
-}: Readonly<{ d: string; width?: number }>) => (
+/* Static 1 px connectors for the lead card, drawn in canvas units across its
+   whole canvas. Nothing here animates a stroke, so no vector-effect is
+   needed. */
+const Hairlines = ({ d, width }: Readonly<{ d: string; width: number }>) => (
    <svg
       aria-hidden="true"
       width={width}

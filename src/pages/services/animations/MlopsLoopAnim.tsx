@@ -1,357 +1,357 @@
-import type { CSSProperties } from "react";
 import { motion } from "motion/react";
-import useMotionPreference from "@hooks/useMotionPreference";
-import { MONO_FONT, GREEN, AMBER } from "@/constants/theme";
-import { sceneDriver } from "@utils/sceneClock";
-import { LABEL_SIZE, LABEL_TRACK, looping } from "./canvasKit";
+import { AMBER, GREEN } from "@/constants/theme";
+import type { Pt } from "@pages/projects/covers/kit/sceneTokens";
+import {
+   CHROME_FILL,
+   CHROME_GHOST,
+   CHROME_HAIR,
+   CHROME_LINE,
+   FILL,
+   box,
+   dot,
+   hop,
+   journey,
+   labelAt,
+   looping,
+   pathD,
+   rounded,
+   flashes,
+} from "./canvasKit";
+import type { Rect, Size } from "./canvasKit";
+import { Layer, Wire } from "./CanvasLayer";
 
-interface MlopsLoopAnimProps {
-   color: string;
+/*
+ * SageMaker MLOps, a loop that never goes dark. The live scores slide off
+ * their baseline, Model Monitor raises the drift alarm and the retrain edge
+ * runs back to the trainers. Three candidates train, the ensemble has to fill
+ * the quality gate past its threshold, the endpoint takes the new version and
+ * the scores settle on the baseline again. It rests healthy.
+ */
+
+const LOOP = 6.5;
+const animate = looping(LOOP);
+
+interface Layout {
+   size: Size;
+   trainers: readonly [Rect, Rect, Rect];
+   gate: Rect;
+   endpoint: Rect;
+   monitor: Rect;
+   /** Trainers to gate, gate to endpoint, endpoint to monitor. */
+   wires: string;
+   promote: readonly Pt[];
+   deploy: readonly Pt[];
+   retrain: readonly Pt[];
 }
 
-/*
- * SageMaker MLOps loop at icon size, read clockwise: three architectures
- * train in parallel (top-left stack) -> the ensemble rides the rail into the
- * clinical quality gate and fills its bar past the threshold tick -> it lands
- * in the live endpoint and the LED goes green -> a captured prediction drops
- * to Model Monitor -> the live score curve slides off its baseline -> the
- * drift alarm flashes and a retrain edge draws back up to the trainers. One
- * 5 s loop, 8 animated nodes, transform and opacity only.
- */
-
-const CYCLE = 5;
-const animate = looping(CYCLE);
-
-const HAIRLINE = "rgba(255,255,255,0.16)";
-const PANEL_BORDER = "1px solid rgba(255,255,255,0.20)";
-const PANEL_FILL = "rgba(255,255,255,0.06)";
-const GHOST = "rgba(255,255,255,0.30)";
-const TICK = "rgba(255,255,255,0.45)";
-const LABEL_COLOR = "rgba(255,255,255,0.5)";
-
-/*
- * Stage anchors in the 80 x 80 canvas. The composition spans y 13..65; the
- * phone strip shows the whole canvas, so the band is a layout choice only.
- */
-const Y_RAIL = 22;
-const STACK = { x: 6, y: 13, w: 20, h: 21 };
-const STACK_ROWS = [0, 8, 16];
-const CHIP_H = 5;
-const STACK_RIGHT = STACK.x + STACK.w;
-const X_MOVER = 28;
-const GATE = { x: 34, y: 13, w: 24, h: 20 };
-const PILL = { x: 60, y: 17, w: 16, h: 10 };
-const MONITOR = { x: 40, y: 49, w: 24, h: 12 };
-const DRIFT = { x: 14, y: 53, w: 20, h: 12 };
-const DRIFT_DOT = { x: 28, y: 55 };
-const DROP_END = { x: 52, y: 55 };
-
-const label: CSSProperties = {
-   fontFamily: MONO_FONT,
-   fontSize: LABEL_SIZE,
-   fontWeight: 700,
-   lineHeight: 1,
-   letterSpacing: LABEL_TRACK,
-   textTransform: "uppercase",
-   textAlign: "center",
-   whiteSpace: "nowrap",
-   color: LABEL_COLOR,
+const TALL: Layout = {
+   size: [80, 112],
+   trainers: [
+      [11, 3, 20, 19],
+      [33.5, 3, 20, 19],
+      [56, 3, 20, 19],
+   ],
+   gate: [11, 32, 65, 21],
+   endpoint: [11, 62, 65, 14],
+   monitor: [11, 84, 65, 25],
+   wires: "M21 22V27H66V22M43.5 22V32M43.5 53V62M43.5 76V84",
+   promote: [
+      [43.5, 22],
+      [43.5, 32],
+   ],
+   deploy: [
+      [43.5, 53],
+      [43.5, 62],
+   ],
+   retrain: [
+      [11, 96.5],
+      [4, 96.5],
+      [4, 12.5],
+      [11, 12.5],
+   ],
 };
 
-/* px rect; border-box so bordered panels keep their storyboard footprint. */
-const rect = (left: number, top: number, w: number, h: number) => ({
-   position: "absolute" as const,
-   boxSizing: "border-box" as const,
-   left,
-   top,
-   width: w,
-   height: h,
-});
-
-/* px dot centred on (cx, cy). */
-const dot = (cx: number, cy: number, size: number, background: string) => ({
-   ...rect(cx - size / 2, cy - size / 2, size, size),
-   borderRadius: "50%",
-   background,
-});
-
-/* Label spanning the width of its box, offset from the top edge and centred
-   in its 6 px band at any label size. */
-const caption = (width: number, top: number) => ({
-   ...label,
-   ...rect(0, top, width, 6),
-   display: "flex",
-   alignItems: "center",
-   justifyContent: "center",
-});
-
-const panel: CSSProperties = {
-   border: PANEL_BORDER,
-   background: PANEL_FILL,
+const WIDE: Layout = {
+   size: [160, 80],
+   trainers: [
+      [4, 3, 30, 15],
+      [4, 21, 30, 15],
+      [4, 39, 30, 15],
+   ],
+   gate: [48, 14, 44, 29],
+   endpoint: [106, 20, 50, 17],
+   monitor: [64, 51, 92, 26],
+   wires: "M34 10.5H41V46.5H34M34 28.5H48M92 28.5H106M131 37V51",
+   promote: [
+      [34, 28.5],
+      [48, 28.5],
+   ],
+   deploy: [
+      [92, 28.5],
+      [106, 28.5],
+   ],
+   retrain: [
+      [64, 66],
+      [19, 66],
+      [19, 54],
+   ],
 };
 
-const tinted = (color: string): CSSProperties => ({
-   borderRadius: 2,
-   border: `1px solid ${color}55`,
-   background: `${color}0f`,
-});
+/* Beats, as fractions of the loop */
+const DRIFTS = [0.06, 0.17] as const;
+const ALARM = [0.17, 0.4] as const;
+const RETRAIN = [0.24, 0.38] as const;
+const TRAIN = 0.38;
+const PROMOTE = [0.57, 0.63] as const;
+const SCORE = [0.63, 0.73] as const;
+const DEPLOY = [0.76, 0.82] as const;
+const SETTLES = [0.84, 0.94] as const;
 
-/*
- * One track's transition, for the movers and the retrain edge: their motion
- * and fade keep separate `times`, which the kit's one-`times` looping()
- * cannot express. One easing per segment, as in the kit, so WAAPI opacity
- * and the JS clock stay aligned.
- */
-const loop = (times: number[]) => ({
-   duration: CYCLE,
-   repeat: Infinity,
-   driver: sceneDriver,
-   times,
-   ease: times.slice(1).map(() => "easeInOut" as const),
-});
-
-/* Hold-then-move keyframes: every stop is entered twice so it holds. */
-const held = (...stops: number[]) => stops.flatMap((s) => [s, s]);
-
-/* A 3 px dot travelling between stages; x/y keyframes are px offsets. */
-interface MoverProps {
-   left: number;
-   top: number;
-   color: string;
-   move: { x: number[]; y?: number[]; times: number[] };
-   fade: { opacity: number[]; times: number[] };
-}
-
-const Mover = ({ left, top, color, move, fade }: Readonly<MoverProps>) => (
-   <motion.div
-      initial={{ x: 0, y: 0, opacity: 0 }}
-      animate={{
-         x: move.x,
-         y: move.y ?? move.x.map(() => 0),
-         opacity: fade.opacity,
-      }}
-      transition={{
-         x: loop(move.times),
-         y: loop(move.times),
-         opacity: loop(fade.times),
-      }}
-      style={dot(left, top, 3, color)}
-   />
+const bar = (rect: Rect, background: string) => (
+   <span style={{ ...rounded(rect, 1), background }} />
 );
 
-/* Beat 1: the three architectures light up as training starts. */
-const STACK_TIMES = [0, 0.07, 0.15, 0.96, 1];
-const STACK_OPACITY = [0.4, 1, 0.6, 0.6, 0.4];
-
-const TrainerStack = ({ color }: Readonly<{ color: string }>) => (
-   <motion.div
-      initial={{ opacity: 0.4 }}
-      {...animate({ times: STACK_TIMES, opacity: STACK_OPACITY })}
-      style={rect(STACK.x, STACK.y, STACK.w, STACK.h)}
-   >
-      {STACK_ROWS.map((y) => (
-         <div
-            key={y}
-            style={{ ...rect(0, y, STACK.w, CHIP_H), ...tinted(color) }}
-         />
-      ))}
-   </motion.div>
-);
-
-/* Beats 1 to 3: the ensemble leaves the stack, clears the gate, lands live. */
-const ENSEMBLE_MOVE = {
-   x: held(0, GATE.x + GATE.w / 2 - X_MOVER, PILL.x + PILL.w / 2 - X_MOVER),
-   times: [0, 0.15, 0.28, 0.4, 0.52, 1],
-};
-const ENSEMBLE_FADE = {
-   opacity: held(0, 1, 0),
-   times: [0, 0.04, 0.09, 0.52, 0.56, 1],
-};
-
-/* Beat 2: the quality bar fills once the ensemble is inside the gate. */
-const BAR_TIMES = [0, 0.28, 0.4, 0.95, 0.96, 0.99, 1];
-const BAR_SCALE = [0, 0, 1, 1, 1, 0, 0];
-const BAR_OPACITY = [1, 1, 1, 1, 0, 0, 1];
-
-const Gate = ({ color }: Readonly<{ color: string }>) => (
-   <div style={{ ...rect(GATE.x, GATE.y, GATE.w, GATE.h), ...tinted(color) }}>
-      <span style={caption(GATE.w - 2, 2)}>GATE</span>
-      {/* every ensemble metric has to clear the tick before registration */}
+/* One candidate: its loss curve over a training bar that runs again. */
+const Trainer = ({
+   rect,
+   color,
+   slot,
+}: Readonly<{ rect: Rect; color: string; slot: number }>) => {
+   const [, , w, h] = rect;
+   const from = TRAIN + slot * 0.02;
+   return (
       <div
          style={{
-            ...rect(3, 12, 16, 3),
-            borderRadius: 1.5,
-            background: HAIRLINE,
+            ...rounded(rect, 3),
+            border: `1px solid ${color}80`,
+            background: `${color}12`,
          }}
       >
-         <motion.div
-            initial={{ scaleX: 0, opacity: 1 }}
+         <svg
+            aria-hidden="true"
+            width={w - 8}
+            height={h - 10}
+            viewBox="0 0 12 9"
+            preserveAspectRatio="none"
+            style={{ ...box(3, 2.5, w - 8, h - 10) }}
+         >
+            <path
+               d="M0 1C2.5 1 2.5 7 6 7.2S10 8 12 8"
+               fill="none"
+               stroke={CHROME_GHOST}
+               strokeWidth={1.2}
+            />
+         </svg>
+         <span
+            style={{
+               ...rounded([3, h - 5.5, w - 8, 2], 1),
+               background: CHROME_LINE,
+            }}
+         />
+         <motion.span
             {...animate({
-               times: BAR_TIMES,
-               scaleX: BAR_SCALE,
-               opacity: BAR_OPACITY,
+               times: [0, from - 0.03, from, 0.53 + slot * 0.015, 1],
+               scaleX: [1, 1, 0, 1, 1],
             })}
             style={{
-               position: "absolute",
-               inset: 0,
-               borderRadius: 1.5,
+               ...rounded([3, h - 5.5, w - 8, 2], 1),
                background: color,
                transformOrigin: "left center",
             }}
          />
-         <div style={{ ...rect(11, -1, 1, 5), background: TICK }} />
       </div>
-   </div>
-);
-
-/* Beat 3: the LED goes live when the approved model reaches the endpoint. */
-const LED_TIMES = [0, 0.52, 0.56, 0.95, 0.98, 1];
-const LED_OPACITY = held(0, 1, 0);
-const LED = { x: 4, y: 4 };
-
-const Endpoint = () => (
-   <div
-      style={{
-         ...rect(PILL.x, PILL.y, PILL.w, PILL.h),
-         ...panel,
-         borderRadius: PILL.h / 2,
-      }}
-   >
-      <div style={dot(LED.x, LED.y, 3, GHOST)} />
-      <motion.div
-         initial={{ opacity: 0 }}
-         {...animate({ times: LED_TIMES, opacity: LED_OPACITY })}
-         style={dot(LED.x, LED.y, 3, GREEN)}
-      />
-      <div style={{ ...rect(7, 3.5, 5, 1), background: GHOST }} />
-   </div>
-);
-
-/* Beat 3: a captured prediction drops from the endpoint to Model Monitor. */
-const CAPTURE_MOVE = {
-   x: held(0, DROP_END.x - (PILL.x + PILL.w / 2)),
-   y: held(0, DROP_END.y - (PILL.y + PILL.h)),
-   times: [0, 0.56, 0.64, 1],
-};
-const CAPTURE_FADE = {
-   opacity: held(0, 1, 0),
-   times: [0, 0.55, 0.57, 0.63, 0.66, 1],
-};
-
-/* Beat 4: the live score distribution slides off its baseline. */
-const CURVE = "M 0 11.5 C 6 11.5 8.5 0.5 12 0.5 C 15.5 0.5 18 11.5 24 11.5";
-const CURVE_TIMES = [0, 0.66, 0.8, 0.95, 1];
-const CURVE_X = [0, 0, 6, 6, 0];
-
-const Monitor = ({ color }: Readonly<{ color: string }>) => (
-   <svg
-      aria-hidden="true"
-      viewBox={`0 0 ${MONITOR.w} ${MONITOR.h}`}
-      style={{
-         ...rect(MONITOR.x, MONITOR.y, MONITOR.w, MONITOR.h),
-         overflow: "visible",
-      }}
-   >
-      <path d={CURVE} fill="none" stroke={GHOST} />
-      <motion.path
-         d={CURVE}
-         fill="none"
-         stroke={color}
-         strokeWidth={1.2}
-         initial={{ x: 0 }}
-         {...animate({ times: CURVE_TIMES, x: CURVE_X })}
-      />
-   </svg>
-);
-
-/* Beat 5: the CloudWatch drift alarm flashes twice. */
-const DRIFT_TIMES = [0, 0.82, 0.845, 0.87, 0.895, 0.93, 1];
-const DRIFT_OPACITY = [0, 0, 1, 0.3, 1, 0, 0];
-
-const DriftAlarm = () => (
-   <motion.div
-      initial={{ opacity: 0 }}
-      {...animate({ times: DRIFT_TIMES, opacity: DRIFT_OPACITY })}
-      style={rect(DRIFT.x, DRIFT.y, DRIFT.w, DRIFT.h)}
-   >
-      <div
-         style={dot(DRIFT_DOT.x - DRIFT.x, DRIFT_DOT.y - DRIFT.y, 4, AMBER)}
-      />
-      <span style={caption(DRIFT.w, 6)}>DRIFT</span>
-   </motion.div>
-);
-
-/* Beat 5: the retrain edge draws from the alarm back up to the trainers. */
-const ARC_PATH = "M 28 55 L 13 55 Q 10 55 10 52 L 10 37 L 16 34";
-const ARC_TIMES = [0, 0.84, 0.94, 0.98, 1];
-const ARC_LENGTH = [0, 0, 1, 1, 0];
-const ARC_FADE_TIMES = [0, 0.84, 0.85, 0.95, 0.98, 1];
-const ARC_OPACITY = held(0, 1, 0);
-
-/* Its pathLength runs on Motion's JS frameloop, which the Reduced freeze
-   cannot pause, so Reduced shows the edge fully drawn and still. */
-const RetrainArc = ({ color }: Readonly<{ color: string }>) => {
-   const { reducedMotion } = useMotionPreference();
-   const edge = { d: ARC_PATH, fill: "none", stroke: color, strokeWidth: 1.2 };
-   return (
-      <svg
-         aria-hidden="true"
-         viewBox="0 0 80 80"
-         style={{ ...rect(0, 0, 80, 80), overflow: "visible" }}
-      >
-         <path
-            d={ARC_PATH}
-            fill="none"
-            stroke={`${color}40`}
-            strokeDasharray="2 2"
-         />
-         {reducedMotion ? (
-            <path {...edge} />
-         ) : (
-            <motion.path
-               {...edge}
-               initial={{ pathLength: 0, opacity: 0 }}
-               animate={{ pathLength: ARC_LENGTH, opacity: ARC_OPACITY }}
-               transition={{
-                  pathLength: loop(ARC_TIMES),
-                  opacity: loop(ARC_FADE_TIMES),
-               }}
-            />
-         )}
-      </svg>
    );
 };
 
-const MlopsLoopAnim = ({ color }: Readonly<MlopsLoopAnimProps>) => (
-   <div style={{ width: 80, height: 80, position: "relative" }}>
-      {/* rail from the trainer stack to the endpoint */}
+/* The ensemble's score has to pass the threshold mark. */
+const Gate = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [, , w, h] = rect;
+   const track: Rect = [4, h - 9.5, w - 10, 4];
+   return (
       <div
          style={{
-            ...rect(STACK_RIGHT, Y_RAIL, PILL.x - STACK_RIGHT, 1),
-            background: HAIRLINE,
+            ...rounded(rect, 4),
+            border: `1px solid ${color}80`,
+            background: `${color}12`,
          }}
-      />
-      <RetrainArc color={color} />
-      <TrainerStack color={color} />
-      <Gate color={color} />
-      <Endpoint />
-      <Mover
-         left={X_MOVER}
-         top={Y_RAIL}
-         color={color}
-         move={ENSEMBLE_MOVE}
-         fade={ENSEMBLE_FADE}
-      />
-      <Mover
-         left={PILL.x + PILL.w / 2}
-         top={PILL.y + PILL.h}
-         color={color}
-         move={CAPTURE_MOVE}
-         fade={CAPTURE_FADE}
-      />
-      <Monitor color={color} />
-      <DriftAlarm />
-   </div>
-);
+      >
+         <span style={labelAt([4, 6], `${color}dd`)}>GATE</span>
+         <span style={dot([w - 7, 6], 5, CHROME_HAIR)} />
+         <motion.span
+            {...animate({
+               times: [0, TRAIN, TRAIN + 0.03, SCORE[1], SCORE[1] + 0.02, 1],
+               opacity: [1, 1, 0, 0, 1, 1],
+            })}
+            style={dot([w - 7, 6], 5, GREEN)}
+         />
+         <span style={{ ...rounded(track, 2), background: CHROME_LINE }} />
+         <motion.span
+            {...animate({
+               times: [0, TRAIN, TRAIN + 0.05, ...SCORE, 1],
+               scaleX: [0.92, 0.92, 0, 0, 0.92, 0.92],
+            })}
+            style={{
+               ...rounded(track, 2),
+               background: color,
+               transformOrigin: "left center",
+            }}
+         />
+         <span
+            style={{
+               ...box(4 + track[2] * 0.72, track[1] - 2, 1, 8),
+               background: "#fff",
+            }}
+         />
+      </div>
+   );
+};
+
+const VARIANTS = [0, 1, 2];
+
+/* The live endpoint; its instances blink over to the new version. */
+const Endpoint = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [, , w, h] = rect;
+   const mid = h / 2 - 1;
+   const cells = (fill: string) =>
+      VARIANTS.map((i) => (
+         <span
+            key={i}
+            style={{
+               ...box(w - 30 + i * 8.5, mid - 2.5, 6, 5),
+               borderRadius: 1.5,
+               background: fill,
+            }}
+         />
+      ));
+   return (
+      <div
+         style={{
+            ...rounded(rect, h / 2),
+            border: `1px solid ${GREEN}80`,
+            background: `${GREEN}14`,
+         }}
+      >
+         <span style={dot([7.5, mid], 4, GREEN)} />
+         {bar([12.5, mid - 0.75, w * 0.16, 1.5], CHROME_GHOST)}
+         {cells(CHROME_HAIR)}
+         <motion.div
+            {...animate({
+               times: [0, DEPLOY[1] - 0.03, DEPLOY[1], DEPLOY[1] + 0.05, 1],
+               opacity: [1, 1, 0, 1, 1],
+            })}
+            style={FILL}
+         >
+            {cells(color)}
+         </motion.div>
+      </div>
+   );
+};
+
+/* Model Monitor: live scores against the baseline they were trained on. */
+const DRIFT = 14;
+const curveD = (w: number) =>
+   `M0 15C${w / 4} 15 ${w / 3} 1 ${w / 2} 1S${(w * 3) / 4} 15 ${w} 15`;
+
+const Monitor = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [x, y, w, h] = rect;
+   const base = y + h - 19.5;
+   const left = x + 9 + (w > h * 3 ? 15 : 0);
+   const curve = curveD(x + w - 6 - DRIFT - left);
+   const size: Size = [x + w, y + h];
+   return (
+      <>
+         <div
+            style={{
+               ...rounded(rect, 4),
+               border: `1px solid ${CHROME_LINE}`,
+               background: CHROME_FILL,
+            }}
+         />
+         <Layer size={size}>
+            <path
+               d={`M${left} ${base + 15.5}H${x + w - 5}`}
+               stroke={CHROME_HAIR}
+            />
+            <path
+               d={curve}
+               transform={`translate(${left} ${base})`}
+               fill={CHROME_LINE}
+               stroke={CHROME_GHOST}
+            />
+         </Layer>
+         <motion.div
+            {...animate({
+               times: [0, ...DRIFTS, ...SETTLES, 1],
+               x: [0, 0, DRIFT, DRIFT, 0, 0],
+            })}
+            style={FILL}
+         >
+            <Layer size={size}>
+               <path
+                  d={curve}
+                  transform={`translate(${left} ${base})`}
+                  fill="none"
+                  stroke={color}
+                  strokeWidth={1.5}
+               />
+            </Layer>
+         </motion.div>
+      </>
+   );
+};
+
+interface MlopsLoopAnimProps {
+   color: string;
+   /** The phone strip's canvas; tall otherwise. */
+   wide?: boolean;
+}
+
+const MlopsLoopAnim = ({
+   color,
+   wide = false,
+}: Readonly<MlopsLoopAnimProps>) => {
+   const layout = wide ? WIDE : TALL;
+   const { size, monitor } = layout;
+   const alarmAt: Pt = [monitor[0] + 4, monitor[1] + 6];
+   return (
+      <div style={{ position: "relative", width: size[0], height: size[1] }}>
+         <Layer size={size}>
+            <Wire d={layout.wires} color={CHROME_HAIR} />
+            <Wire d={pathD(layout.retrain)} color={CHROME_GHOST} dashed />
+         </Layer>
+         {layout.trainers.map((rect, slot) => (
+            <Trainer key={rect.join()} rect={rect} color={color} slot={slot} />
+         ))}
+         <Gate rect={layout.gate} color={color} />
+         <Endpoint rect={layout.endpoint} color={color} />
+         <Monitor rect={monitor} color={color} />
+
+         <span style={labelAt(alarmAt, "rgba(255,255,255,0.5)")}>DRIFT</span>
+         <motion.div {...animate(flashes(ALARM))} style={FILL}>
+            <Layer size={size}>
+               <Wire d={pathD(layout.retrain)} color={AMBER} dashed />
+            </Layer>
+            <div
+               style={{
+                  ...rounded(monitor, 4),
+                  border: `1px solid ${AMBER}`,
+               }}
+            />
+            <span style={labelAt(alarmAt, AMBER)}>DRIFT</span>
+         </motion.div>
+
+         <motion.span
+            {...animate(
+               journey(
+                  hop(layout.retrain, ...RETRAIN),
+                  hop(layout.promote, ...PROMOTE),
+                  hop(layout.deploy, ...DEPLOY),
+               ),
+            )}
+            style={dot([0, 0], 4, "#fff")}
+         />
+      </div>
+   );
+};
 
 export default MlopsLoopAnim;
