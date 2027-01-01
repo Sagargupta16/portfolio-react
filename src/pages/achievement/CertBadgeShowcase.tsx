@@ -36,14 +36,11 @@ const CertBadgeShowcase = ({ certifications }: CertBadgeShowcaseProps) => {
                aria-hidden="true"
             />
             <h3>{getSectionCopy("achievements").subsections.certifications}</h3>
-            <span
-               className="subsection-count"
-               title={fillTemplate(
+            <span className="subsection-count">
+               {fillTemplate(
                   getSectionCopy("achievements").certifications.active_count,
                   { count: activeCount },
                )}
-            >
-               {activeCount}
             </span>
          </motion.div>
 
