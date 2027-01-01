@@ -13,7 +13,10 @@ import {
 } from "@/constants/theme";
 import GlassCard from "@components/ui/GlassCard";
 import { getSectionCopy } from "@data/sections";
+import { getAllProjects } from "@data/projects";
 import { fillTemplate } from "@utils/fillTemplate";
+import { projectsWithSkill } from "@utils/projectSkills";
+import { showProjects } from "@utils/projectView";
 import {
    SERVICE_ICONS,
    ART_COLUMN,
@@ -46,6 +49,19 @@ const HOVER_LIFT = {
    transition: { duration: DURATION.quick, ease: EASING.brisk },
 };
 
+/** How many projects the card links to, and the Projects view that shows them. */
+const relatedProjects = (related: NonNullable<Service["related"]>) =>
+   "skill" in related
+      ? {
+           count: projectsWithSkill(related.skill).length,
+           view: { filter: "All", skill: related.skill } as const,
+        }
+      : {
+           count: getAllProjects().filter((p) => p.group === related.group)
+              .length,
+           view: { filter: related.group },
+        };
+
 const ServiceCard = ({ service, index }: ServiceCardProps) => {
    const { isMobile } = useBreakpoint();
    const { reducedMotion } = useMotionPreference();
@@ -55,6 +71,11 @@ const ServiceCard = ({ service, index }: ServiceCardProps) => {
    const lift = reducedMotion ? undefined : HOVER_LIFT;
    // The wide-scene card leads the grid across the full row (services.css).
    const lead = isWideArt(service.key);
+   const related = service.related && relatedProjects(service.related);
+   const projectsText =
+      related?.count === 1
+         ? COPY.projects.one
+         : fillTemplate(COPY.projects.many, { count: related?.count ?? 0 });
    const artColumn = lead ? ART_COLUMN_WIDE : ART_COLUMN;
 
    return (
@@ -173,22 +194,39 @@ const ServiceCard = ({ service, index }: ServiceCardProps) => {
                      </li>
                   ))}
                </ul>
-               <button
-                  type="button"
-                  className="text-action"
-                  style={{ marginTop: 12, alignSelf: "flex-start" }}
-                  onClick={() => navigateToSection("contact")}
-                  aria-label={fillTemplate(COPY.cta_label, {
-                     title: service.title,
-                  })}
-               >
-                  {COPY.cta}
-                  <ArrowRight
-                     size={16}
-                     className="action-arrow"
-                     aria-hidden="true"
-                  />
-               </button>
+               <div className="service-actions">
+                  <button
+                     type="button"
+                     className="text-action"
+                     onClick={() => navigateToSection("contact")}
+                     aria-label={fillTemplate(COPY.cta_label, {
+                        title: service.title,
+                     })}
+                  >
+                     {COPY.cta}
+                     <ArrowRight
+                        size={16}
+                        className="action-arrow"
+                        aria-hidden="true"
+                     />
+                  </button>
+                  {related && related.count > 0 && (
+                     <button
+                        type="button"
+                        className="text-action service-projects"
+                        onClick={() => {
+                           showProjects(related.view);
+                           navigateToSection("projects");
+                        }}
+                        aria-label={fillTemplate(COPY.projects.label, {
+                           projects: projectsText,
+                           title: service.title,
+                        })}
+                     >
+                        {projectsText}
+                     </button>
+                  )}
+               </div>
             </div>
          </div>
       </GlassCard>

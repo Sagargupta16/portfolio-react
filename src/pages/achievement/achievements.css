@@ -177,8 +177,8 @@
 .badge-name__text {
    display: -webkit-box;
    -webkit-box-orient: vertical;
-   -webkit-line-clamp: 2;
-   line-clamp: 2;
+   -webkit-line-clamp: 3;
+   line-clamp: 3;
    overflow: hidden;
    font-size: 11px;
    font-weight: 600;
@@ -188,14 +188,6 @@
    overflow-wrap: normal;
    word-break: normal;
    hyphens: none;
-}
-
-/* Touch has no hover tip, so let the name use a third line. */
-@media (hover: none) {
-   .badge-name__text {
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-   }
 }
 
 .badge-name__tip {

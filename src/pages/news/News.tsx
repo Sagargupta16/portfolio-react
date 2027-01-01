@@ -3,14 +3,16 @@ import { AnimatePresence, motion, type Transition } from "motion/react";
 import { getNews } from "@data/news";
 import { getSectionCopy } from "@data/sections";
 import { fillTemplate } from "@utils/fillTemplate";
-import { EASING, MAX_WIDTH_NARROW, MONO_FONT } from "@/constants/theme";
+import { EASING, MAX_WIDTH, MONO_FONT } from "@/constants/theme";
 import useMotionPreference from "@hooks/useMotionPreference";
+import useScrollAnchor from "@hooks/useScrollAnchor";
 import PageSection from "@components/layout/PageSection";
 import type { NewsItem, NewsType } from "@/types";
 import NewsFilters from "./NewsFilters";
 import NewsRow from "./NewsRow";
 import { COLLAPSED_COUNT, NEWS_TYPE_ORDER, type NewsFilter } from "./newsTypes";
-import useScrollAnchor from "./useScrollAnchor";
+import NewsRunRow from "./NewsRunRow";
+import { foldAnswerRuns, itemEntry, type NewsEntry } from "./newsRuns";
 import "./news.css";
 
 const SECTION_ID = "news";
@@ -46,15 +48,16 @@ const countByType = (news: NewsItem[]) => {
    return counts;
 };
 
-/** Year groups that keep each item's position in the visible list. */
-const groupByYear = (items: NewsItem[]) => {
-   const groups: { year: string; rows: { item: NewsItem; index: number }[] }[] =
-      [];
-   for (const [index, item] of items.entries()) {
-      const year = item.date.slice(0, 4);
+/** Year groups that keep each entry's position in the visible list. */
+const groupByYear = (entries: NewsEntry[]) => {
+   const groups: {
+      year: string;
+      rows: { entry: NewsEntry; index: number }[];
+   }[] = [];
+   for (const [index, entry] of entries.entries()) {
       const last = groups.at(-1);
-      if (last?.year === year) last.rows.push({ item, index });
-      else groups.push({ year, rows: [{ item, index }] });
+      if (last?.year === entry.year) last.rows.push({ entry, index });
+      else groups.push({ year: entry.year, rows: [{ entry, index }] });
    }
    return groups;
 };
@@ -73,7 +76,22 @@ const News = () => {
          filter === "all" ? news : news.filter((item) => item.type === filter),
       [news, filter],
    );
-   const visible = expanded ? filtered : filtered.slice(0, COLLAPSED_COUNT);
+   // Only the whole feed folds: under a type chip every row is that type.
+   const entries = useMemo(
+      () => (filter === "all" ? foldAnswerRuns(news) : filtered.map(itemEntry)),
+      [news, filter, filtered],
+   );
+   const [openRuns, setOpenRuns] = useState<ReadonlySet<string>>(
+      () => new Set(),
+   );
+   // An open run's items follow it as rows of their own, on the same rail.
+   const visible = (
+      expanded ? entries : entries.slice(0, COLLAPSED_COUNT)
+   ).flatMap((entry) =>
+      entry.kind === "run" && openRuns.has(entry.key)
+         ? [entry, ...entry.items.map(itemEntry)]
+         : [entry],
+   );
    const groups = groupByYear(visible);
 
    // Collapsing pulls the content below the list upwards; hold the pressed
@@ -87,6 +105,15 @@ const News = () => {
    const toggleExpanded = (button: HTMLElement) => {
       if (expanded) holdScroll(button);
       setExpanded(!expanded);
+   };
+
+   const toggleRun = (key: string, button: HTMLElement) => {
+      if (openRuns.has(key)) holdScroll(button);
+      setOpenRuns((current) => {
+         const next = new Set(current);
+         if (!next.delete(key)) next.add(key);
+         return next;
+      });
    };
 
    // Rows revealed by "Show all" stagger from the first new row, not from the top.
@@ -109,7 +136,7 @@ const News = () => {
          id={SECTION_ID}
          title={title}
          subtitle={subtitle}
-         maxWidth={MAX_WIDTH_NARROW}
+         maxWidth={MAX_WIDTH}
       >
          <NewsFilters
             active={filter}
@@ -135,19 +162,30 @@ const News = () => {
                      <h3 className="dashed-rule">{year}</h3>
                      <ul className="news-graph">
                         <AnimatePresence initial={false} mode="popLayout">
-                           {rows.map(({ item, index }) => (
+                           {rows.map(({ entry, index }) => (
                               <motion.li
-                                 key={`${item.date}-${item.text}`}
+                                 key={entry.key}
                                  layout={layout}
                                  initial={rowEnter}
                                  animate={SHOWN}
                                  exit={exit}
                                  transition={rowTransition(index)}
                               >
-                                 <NewsRow
-                                    item={item}
-                                    revealDelay={nodeDelay(index)}
-                                 />
+                                 {entry.kind === "run" ? (
+                                    <NewsRunRow
+                                       items={entry.items}
+                                       open={openRuns.has(entry.key)}
+                                       onToggle={(button) =>
+                                          toggleRun(entry.key, button)
+                                       }
+                                       revealDelay={nodeDelay(index)}
+                                    />
+                                 ) : (
+                                    <NewsRow
+                                       item={entry.item}
+                                       revealDelay={nodeDelay(index)}
+                                    />
+                                 )}
                               </motion.li>
                            ))}
                         </AnimatePresence>
@@ -157,7 +195,7 @@ const News = () => {
             </AnimatePresence>
          </div>
 
-         {filtered.length > COLLAPSED_COUNT && (
+         {entries.length > COLLAPSED_COUNT && (
             // Not layout-animated: the scroll anchor measures where it lands.
             <div className="news-more">
                <button

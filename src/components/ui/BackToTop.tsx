@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ChevronUp } from "lucide-react";
 import useBreakpoint from "@hooks/useBreakpoint";
 import useMotionPreference from "@hooks/useMotionPreference";
+import useReadingDown from "@hooks/useReadingDown";
 import useScrolledPast from "@hooks/useScrolledPast";
 import useSectionNavigation from "@hooks/useSectionNavigation";
 import { BLUE_LIGHT, DURATION, EASING, GLASS_BORDER } from "@/constants/theme";
@@ -14,8 +15,11 @@ const SCROLL_THRESHOLD_PX = 500;
 const HOVER_LIFT = { y: -2, borderColor: "rgba(56, 189, 248, 0.3)" };
 
 const BackToTop = () => {
-   const { isMobile } = useBreakpoint();
-   const visible = useScrolledPast(SCROLL_THRESHOLD_PX);
+   const { isMobile, isTablet } = useBreakpoint();
+   const readingDown = useReadingDown();
+   const visible =
+      useScrolledPast(SCROLL_THRESHOLD_PX) &&
+      !((isMobile || isTablet) && readingDown);
    const { navigateToSection } = useSectionNavigation();
    const { reducedMotion } = useMotionPreference();
    const lift = reducedMotion ? undefined : HOVER_LIFT;
@@ -34,8 +38,9 @@ const BackToTop = () => {
                transition={{ duration: DURATION.quick, ease: EASING.brisk }}
                style={{
                   position: "fixed",
-                  bottom: isMobile ? 20 : 32,
-                  right: isMobile ? 20 : 32,
+                  // In the page gutter on desktop, clear of the content column.
+                  bottom: isMobile ? 20 : 16,
+                  right: isMobile ? 20 : 16,
                   zIndex: 30,
                   width: 44,
                   height: 44,

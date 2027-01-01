@@ -371,6 +371,12 @@ html[data-motion="reduced"] .project-action:active {
    .section-header-eyebrow {
       max-width: calc(100% - 68px - clamp(4px, 4%, 48px));
    }
+
+   /* Tighter, so a short line beside the mascot does not drop one word. */
+   .section-header-eyebrow {
+      letter-spacing: 0;
+      text-wrap: balance;
+   }
 }
 
 .section-header-rule {
@@ -410,6 +416,7 @@ html[data-motion="reduced"] .project-action:active {
    min-width: 24px;
    height: 24px;
    margin-left: auto;
+   padding: 0 7px;
    border: 1px solid var(--color-border-hover);
    border-radius: 6px;
    color: var(--color-text-secondary);
@@ -433,8 +440,9 @@ html[data-motion="reduced"] .project-action:active {
 
 .badge-pill.hero-role {
    max-width: 100%;
-   padding: 6px 12px;
-   font-size: 12px;
+   gap: 6px;
+   padding: 6px 10px;
+   font-size: clamp(10.5px, 2.93vw, 12px); /* one line from 360px up */
    text-wrap: balance;
 }
 

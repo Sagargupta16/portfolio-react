@@ -21,7 +21,9 @@
          "source": "Source",
          "source_label": "View {name} source on GitHub",
          "details": "View details",
-         "details_label": "View details for {company}"
+         "details_label": "View details for {company}",
+         "projects_one": "1 project",
+         "projects_many": "{count} projects"
       },
       "card": {
          "responsibilities": "Responsibilities",
@@ -51,7 +53,11 @@
    "skills": {
       "nav": "Skills",
       "title": "Skills & Technologies",
-      "subtitle": "What I work with"
+      "subtitle": "What I work with",
+      "chip": {
+         "projects_one": "{skill}: show {count} project",
+         "projects_many": "{skill}: show {count} projects"
+      }
    },
    "projects": {
       "nav": "Projects",
@@ -77,6 +83,9 @@
          "empty_title": "No matching projects",
          "empty_body": "Try another name or technology, or reset the filters to explore all {total} projects.",
          "reset": "Reset filters",
+         "skill_remove": "Remove the {skill} filter",
+         "show_all": "Show all {count}",
+         "show_less": "Show less",
          "filter_label": "Filter projects",
          "filter_count_one": "{filter} ({count} project)",
          "filter_count_many": "{filter} ({count} projects)"
@@ -172,7 +181,12 @@
       "subtitle": "What I work on",
       "blurb": "Areas I work in, at AWS and in open source",
       "cta": "Ask me about this",
-      "cta_label": "Ask about {title}"
+      "cta_label": "Ask about {title}",
+      "projects": {
+         "one": "See 1 project",
+         "many": "See {count} projects",
+         "label": "{projects}: {title}"
+      }
    },
    "stats": {
       "nav": "Stats",
@@ -190,7 +204,8 @@
          "all": "All",
          "group_label": "Filter news by type",
          "show_all": "Show all {count}",
-         "show_less": "Show less"
+         "show_less": "Show less",
+         "answers_run": "{count} accepted answers"
       },
       "types": {
          "launch": { "chip": "Launches", "label": "Launch" },

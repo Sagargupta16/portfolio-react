@@ -61,8 +61,7 @@
          "highlights": "Highlights",
          "impact": "At AWS",
          "delivery": "Delivery & credentials",
-         "open_source": "Open source",
-         "competitive": "Competitive programming"
+         "open_source": "Open source"
       },
       "tiles": {
          "clients_served": {
@@ -111,22 +110,6 @@
          "answers": {
             "label": "Community answers",
             "note": "{accepted} accepted, {helpful} marked helpful"
-         },
-         "leetcode_rating": {
-            "label": "LeetCode rating",
-            "note": "{badge} badge, top {top} of contestants"
-         },
-         "problems_solved": {
-            "label": "Problems solved",
-            "note": "{leetcode} LeetCode, {gfg} GeeksforGeeks"
-         },
-         "contests": {
-            "label": "Contests played",
-            "note": "Best finish: rank {rank}"
-         },
-         "hard_solved": {
-            "label": "Hard problems solved",
-            "note": "The hardest LeetCode tier"
          }
       },
       "platforms": {
@@ -162,6 +145,7 @@
             "best_rating": "Peak rating",
             "problems_solved": "Solved",
             "contests": "Contests",
+            "best_rank": "Best rank",
             "rating_peak": "PEAK {rating}",
             "rating_contests": "{count} contests",
             "rating_summary": "Contest rating from {first} in {first_year} to {last} in {last_year} over {count} contests, peak {peak}.",

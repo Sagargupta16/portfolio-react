@@ -43,8 +43,10 @@ const EXPIRY_WARNING_DAYS = 90;
 const DAY_MS = 86_400_000;
 const MAX_STAGGER_S = 0.3;
 
-/* The name label is wider than the image so two mono lines hold a full name. */
-const NAME_PAD = 40;
+/* The name label is wider than the image so three mono lines hold a full name. */
+const NAME_WIDTH = "min(160px, 41vw)";
+/* Three lines, so the level chips line up across a row. */
+const NAME_MIN_H = 40;
 
 /* One hover label on the anchor; every child animates its own "hover" variant
    so the whole badge responds as a unit with zero React state. */
@@ -70,6 +72,7 @@ const nameVariants: Variants = { [HOVER]: { color: TEXT_PRIMARY } };
 interface ExpiryMeta {
    label: string;
    color: string;
+   expired?: boolean;
 }
 
 /** Expiry chip text and colour: red once past, amber inside the warning window. */
@@ -87,7 +90,11 @@ const getExpiryMeta = (expiryDate?: string): ExpiryMeta | null => {
       timeZone: "UTC",
    });
    if (daysUntilExpiry < 0) {
-      return { label: fillTemplate(COPY.expired, { when }), color: RED };
+      return {
+         label: fillTemplate(COPY.expired, { when }),
+         color: RED,
+         expired: true,
+      };
    }
    const label = fillTemplate(COPY.expires, { when });
    if (daysUntilExpiry <= EXPIRY_WARNING_DAYS) return { label, color: AMBER };
@@ -172,6 +179,8 @@ const CertBadge = ({
                   width: size,
                   height: size,
                   transform: `scale(${artScale})`,
+                  // Still shown, but it must not read as a current one.
+                  opacity: expiryMeta?.expired ? 0.45 : 1,
                }}
             >
                <motion.img
@@ -199,10 +208,12 @@ const CertBadge = ({
                flexDirection: "column",
                alignItems: "center",
                gap: 4,
-               minHeight: expiryMeta ? 58 : 42,
             }}
          >
-            <div className="badge-name" style={{ width: size + NAME_PAD }}>
+            <div
+               className="badge-name"
+               style={{ width: NAME_WIDTH, minHeight: NAME_MIN_H }}
+            >
                <motion.span
                   className="badge-name__text"
                   variants={nameVariants}

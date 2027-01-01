@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.31.0] - 2027-01-01
+
+### Added
+
+- **Skills lead to projects.** A skill used in a project shows how many use it, and pressing it opens Projects filtered to that skill, with a chip to clear it. Five Focus Areas cards link to their related projects the same way.
+- Experience cards say how many projects the details hold.
+- The LeetCode card shows the best contest rank.
+
+### Changed
+
+- **The page is shorter on phones.** Projects shows four cards and a Show all button.
+- **News leads with merges and launches.** Three or more accepted answers in a row fold into one line that opens in place.
+- Stats, News and Contact are as wide as the other sections.
+- The quick facts in About sit under the portrait on desktop, so the section fits one screen.
+- Scheduling a chat comes first in Contact, and GitHub and Instagram share a row.
+- The motion and back-to-top buttons stay beside the content on desktop, where the motion label folds to its icon after the hero. On phones and tablets both step aside while you scroll down.
+- The last project card fills its row when it would stand alone.
+- The certification count says "active", and the expired certification is dimmed.
+
+### Removed
+
+- The Competitive programming row in Stats. It repeated what the LeetCode and GeeksforGeeks cards below it show.
+
+### Fixed
+
+- Certification names and dialog titles no longer cut off, and the Experience dialog keeps its dates on phones.
+- The role under the logo fits on one line on phones.
+- Contact stacks on tablets, where the side by side layout cut off every address.
+- A comma after a tooltip term no longer wraps to the next line alone.
+
 ## [4.30.0] - 2026-12-31
 
 ### Changed

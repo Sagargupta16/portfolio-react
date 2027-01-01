@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, Building2, ListChecks } from "lucide-react";
+import { MONO_FONT, TEXT_MUTED } from "@/constants/theme";
 import type { ProfessionalExperience, PositionOfResponsibility } from "@/types";
 import useBreakpoint from "@hooks/useBreakpoint";
 import Disclosure from "@components/ui/Disclosure";
@@ -37,6 +38,7 @@ const TimelineCardContent = ({
       ("internal_contributions" in item &&
          (item.internal_contributions?.length ?? 0) > 0);
    const showDetails = hasDetail && onClick;
+   const projectCount = "projects" in item ? (item.projects?.length ?? 0) : 0;
    const roleScene = "scene" in item ? item.scene : undefined;
    const skills = "skills" in item ? item.skills : [];
    const duties = "description" in item ? Object.values(item.description) : [];
@@ -58,22 +60,39 @@ const TimelineCardContent = ({
                </Disclosure>
             )}
             {showDetails && (
-               <button
-                  type="button"
-                  onClick={onClick}
-                  className="text-action"
-                  style={{ "--action-accent": accentColor } as CSSProperties}
-                  aria-label={fillTemplate(COPY.links.details_label, {
-                     company: item.company,
-                  })}
-               >
-                  {COPY.links.details}
-                  <ArrowRight
-                     size={16}
-                     className="action-arrow"
-                     aria-hidden="true"
-                  />
-               </button>
+               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <button
+                     type="button"
+                     onClick={onClick}
+                     className="text-action"
+                     style={{ "--action-accent": accentColor } as CSSProperties}
+                     aria-label={fillTemplate(COPY.links.details_label, {
+                        company: item.company,
+                     })}
+                  >
+                     {COPY.links.details}
+                     <ArrowRight
+                        size={16}
+                        className="action-arrow"
+                        aria-hidden="true"
+                     />
+                  </button>
+                  {projectCount > 0 && (
+                     <span
+                        style={{
+                           fontFamily: MONO_FONT,
+                           fontSize: 12,
+                           color: TEXT_MUTED,
+                        }}
+                     >
+                        {projectCount === 1
+                           ? COPY.links.projects_one
+                           : fillTemplate(COPY.links.projects_many, {
+                                count: projectCount,
+                             })}
+                     </span>
+                  )}
+               </div>
             )}
          </>
       ) : undefined;

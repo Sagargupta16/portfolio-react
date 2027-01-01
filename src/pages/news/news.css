@@ -4,7 +4,6 @@
 .news-filters {
    display: flex;
    flex-wrap: wrap;
-   justify-content: center;
    gap: 8px;
 }
 
@@ -147,14 +146,16 @@
       transform 0.2s ease;
 }
 
-a.news-row:focus-visible {
+a.news-row:focus-visible,
+.news-row--run:focus-visible {
    background: var(--color-bg-card);
    border-color: rgb(var(--ch-white) / 0.06);
    transform: translateX(2px);
 }
 
 @media (hover: hover) and (pointer: fine) {
-   a.news-row:hover {
+   a.news-row:hover,
+   .news-row--run:hover {
       background: var(--color-bg-card);
       border-color: rgb(var(--ch-white) / 0.06);
       transform: translateX(2px);
@@ -167,6 +168,34 @@ a.news-row:focus-visible {
 
 a.news-row:focus-visible .news-row-arrow {
    transform: translate(2px, -2px);
+}
+
+/* A folded run of accepted answers: the same line, as a button. */
+.news-row--run {
+   width: 100%;
+   background: none;
+   font: inherit;
+   text-align: left;
+   cursor: pointer;
+}
+
+.news-run-dates {
+   margin-left: 10px;
+   color: var(--color-text-muted);
+   font-family: var(--font-mono);
+   font-size: 12px;
+   white-space: nowrap;
+}
+
+.news-run-chevron {
+   flex: none;
+   margin-left: -4px;
+   color: var(--color-accent-blue-light);
+   transition: transform 0.2s ease;
+}
+
+.news-row--run[aria-expanded="true"] .news-run-chevron {
+   transform: rotate(180deg);
 }
 
 /* Commit node: filled by default, larger for major items, hollow for minor ones.
@@ -331,7 +360,8 @@ a.news-row:focus-visible .news-node::before {
       margin-top: 3px;
    }
 
-   .news-row-arrow {
+   .news-row-arrow,
+   .news-run-chevron {
       margin-top: 3.5px;
    }
 
@@ -393,15 +423,20 @@ a.news-row:focus-visible .news-node::before {
       white-space: normal;
    }
 
-   .news-row-arrow {
+   .news-row-arrow,
+   .news-run-chevron {
       margin-top: 3px;
    }
 }
 
 @media (max-width: 767px) {
+   .news-run-dates {
+      display: block;
+      margin-left: 0;
+   }
+
    .news-filters {
       flex-wrap: nowrap;
-      justify-content: flex-start;
       margin-inline: -16px;
       padding: 6px 16px; /* room for the 2px + 3px focus ring inside the scroller */
       overflow-x: auto;

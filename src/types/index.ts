@@ -71,6 +71,8 @@ export interface ContactOption {
    value: string;
    link: string;
    message: string;
+   /** Half-width card, two to a row. */
+   compact?: boolean;
 }
 
 export interface EmailConfig {
@@ -193,8 +195,7 @@ export interface ImpactStats {
 }
 
 /** Stats band groups, each headed by a dashed rule. */
-type StatsGroupKey =
-   "highlights" | "impact" | "delivery" | "open_source" | "competitive";
+type StatsGroupKey = "highlights" | "impact" | "delivery" | "open_source";
 
 /** Derived Stats band tiles; their values are computed from data/. */
 export type StatsTileKey =
@@ -209,11 +210,7 @@ export type StatsTileKey =
    | "merged_prs"
    | "stars"
    | "repos"
-   | "answers"
-   | "leetcode_rating"
-   | "problems_solved"
-   | "contests"
-   | "hard_solved";
+   | "answers";
 
 /** Copy for one derived tile. `{name}` placeholders in a note are filled
  *  from the derived counts (validate-data.js lists the allowed names). */
@@ -277,6 +274,7 @@ interface LeetCodeCardCopy extends PlatformCopy {
    best_rating: string;
    problems_solved: string;
    contests: string;
+   best_rank: string;
    rating_peak: string;
    rating_contests: string;
    rating_summary: string;
@@ -511,6 +509,8 @@ export interface Service {
    key: ServiceKey;
    title: string;
    list: string[];
+   /** Projects the card links to: by one skill, or by a whole group. */
+   related?: { skill: string } | { group: ProjectGroup };
 }
 
 // ===== Sections =====
@@ -537,6 +537,9 @@ interface ProjectSearchCopy {
    empty_title: string;
    empty_body: string;
    reset: string;
+   skill_remove: string;
+   show_all: string;
+   show_less: string;
    filter_label: string;
    filter_count_one: string;
    filter_count_many: string;
@@ -583,6 +586,8 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          source_label: string;
          details: string;
          details_label: string;
+         projects_one: string;
+         projects_many: string;
       };
       card: {
          responsibilities: string;
@@ -601,6 +606,9 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
    education: SectionCopy & {
       card: { cgpa: string; coursework: string };
       extras: { achievements_one: string; achievements_many: string };
+   };
+   skills: SectionCopy & {
+      chip: { projects_one: string; projects_many: string };
    };
    projects: SectionCopy & {
       subsections: { open_source: string };
@@ -659,7 +667,12 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          place: string;
       };
    };
-   services: SectionCopy & { cta: string; cta_label: string };
+   services: SectionCopy & {
+      cta: string;
+      cta_label: string;
+      /** The link to a card's related projects; `{projects}` is its text. */
+      projects: { one: string; many: string; label: string };
+   };
    stats: SectionCopy & { subsections: { platforms: string } };
    news: SectionCopy & {
       filters: {
@@ -667,6 +680,7 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          group_label: string;
          show_all: string;
          show_less: string;
+         answers_run: string;
       };
       types: Record<NewsType, NewsTypeCopy>;
    };

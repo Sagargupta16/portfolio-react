@@ -25,6 +25,8 @@ interface ProjectCardProps {
    /** Mounted by a filter change (short rise, index stagger), not the first scroll reveal. */
    entering?: boolean;
    spotlight?: boolean;
+   /** Alone in the last row of the three-column grid: lies across it. */
+   wide?: boolean;
    /** Names the visible list; layout is measured only when it changes. */
    layoutKey?: string;
    onOpen?: (project: ShowcaseProject) => void;
@@ -72,6 +74,7 @@ const ProjectCard = ({
    index = 0,
    entering = false,
    spotlight = false,
+   wide = false,
    layoutKey,
    onOpen,
    ref,
@@ -104,7 +107,7 @@ const ProjectCard = ({
    return (
       <motion.div
          ref={composedRef}
-         className={`glass-card project-card${spotlight ? " project-card--spotlight" : ""}`}
+         className={`glass-card project-card${spotlight ? " project-card--spotlight" : ""}${wide ? " project-card--wide" : ""}`}
          style={{ "--project-accent": colors.accent } as CSSProperties}
          layout="position"
          layoutDependency={layoutKey}

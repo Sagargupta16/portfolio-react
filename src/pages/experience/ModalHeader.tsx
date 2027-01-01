@@ -41,9 +41,7 @@ const ModalHeader = ({ experience, onClose, isMobile }: ModalHeaderProps) => (
                color: TEXT_PRIMARY,
                flex: 1,
                minWidth: 0,
-               overflow: "hidden",
-               textOverflow: "ellipsis",
-               whiteSpace: "nowrap",
+               lineHeight: 1.35,
             }}
          >
             {experience.company}
@@ -54,9 +52,7 @@ const ModalHeader = ({ experience, onClose, isMobile }: ModalHeaderProps) => (
             fontSize: isMobile ? 11 : 13,
             color: BLUE_LIGHT,
             fontFamily: MONO_FONT,
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
+            lineHeight: 1.35,
          }}
       >
          {experience.title} | {experience.date}

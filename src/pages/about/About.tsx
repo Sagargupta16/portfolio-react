@@ -64,7 +64,11 @@ const About = () => {
                {/* Left - Avatar */}
                <motion.div
                   variants={fadeInLeft}
-                  style={{ display: "flex", justifyContent: "center" }}
+                  style={{
+                     display: "flex",
+                     flexDirection: "column",
+                     alignItems: "center",
+                  }}
                >
                   <div
                      style={
@@ -80,6 +84,9 @@ const About = () => {
                   >
                      <DevAvatar />
                   </div>
+                  {/* Desktop fills the space under the portrait; phones keep
+                      the facts after the bio. */}
+                  {!isMobile && <QuickFacts isMobile={false} />}
                </motion.div>
 
                {/* Right - Bio */}
@@ -153,8 +160,7 @@ const About = () => {
                </motion.div>
             </motion.div>
 
-            {/* Quick facts band (hero already shows the numeric stats) */}
-            <QuickFacts isMobile={isMobile} />
+            {isMobile && <QuickFacts isMobile />}
          </div>
       </PageSection>
    );

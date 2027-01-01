@@ -366,13 +366,7 @@ if (requireRecord(personal, "data/personal.json")) {
 // Stats band copy (personal.stats): a heading per group and a label per
 // derived tile. Notes are templates; each may only name the placeholders
 // StatsBand.tsx fills for that tile.
-const STATS_GROUPS = [
-   "highlights",
-   "impact",
-   "delivery",
-   "open_source",
-   "competitive",
-];
+const STATS_GROUPS = ["highlights", "impact", "delivery", "open_source"];
 const STATS_TILE_PLACEHOLDERS = {
    clients_served: [],
    years_at_aws: [],
@@ -386,10 +380,6 @@ const STATS_TILE_PLACEHOLDERS = {
    stars: [],
    repos: ["big"],
    answers: ["accepted", "helpful"],
-   leetcode_rating: ["badge", "top"],
-   problems_solved: ["leetcode", "gfg"],
-   contests: ["rank"],
-   hard_solved: [],
 };
 const MERGED_PRS_NOTES = ["note_coauthored_one", "note_coauthored_many"];
 
@@ -447,6 +437,7 @@ const PLATFORM_COPY = {
       best_rating: [],
       problems_solved: [],
       contests: [],
+      best_rank: [],
       rating_peak: ["rating"],
       rating_contests: ["count"],
       rating_summary: [
@@ -504,6 +495,9 @@ if (personal && requireRecord(personal.stats, "personal.stats")) {
 // the heading: group -> field -> the placeholders that field may use, or a
 // nested group.
 const SECTION_EXTRAS = {
+   services: {
+      projects: { one: [], many: ["count"], label: ["projects", "title"] },
+   },
    about: {
       facts: {
          based_in: [],
@@ -521,6 +515,8 @@ const SECTION_EXTRAS = {
          source_label: ["name"],
          details: [],
          details_label: ["company"],
+         projects_one: [],
+         projects_many: ["count"],
       },
       card: { responsibilities: [], skills: [], present: [], active_role: [] },
       modal: {
@@ -534,6 +530,12 @@ const SECTION_EXTRAS = {
    education: {
       card: { cgpa: [], coursework: [] },
       extras: { achievements_one: ["count"], achievements_many: ["count"] },
+   },
+   skills: {
+      chip: {
+         projects_one: ["skill", "count"],
+         projects_many: ["skill", "count"],
+      },
    },
    projects: {
       subsections: { open_source: [] },
@@ -556,6 +558,9 @@ const SECTION_EXTRAS = {
          empty_title: [],
          empty_body: ["total"],
          reset: [],
+         skill_remove: ["skill"],
+         show_all: ["count"],
+         show_less: [],
          filter_label: [],
          filter_count_one: ["filter", "count"],
          filter_count_many: ["filter", "count"],
@@ -608,6 +613,7 @@ const SECTION_EXTRAS = {
          group_label: [],
          show_all: ["count"],
          show_less: [],
+         answers_run: ["count"],
       },
    },
    contact: {
@@ -1266,6 +1272,18 @@ const PROJECT_GROUPS = readSourceKeys(
 );
 PROJECT_GROUPS.delete("All");
 PROJECT_GROUPS.delete("Featured");
+
+// A Focus Area links to the projects that use one skill, or to one group.
+for (const [index, { related } = {}] of (services ?? []).entries()) {
+   if (related === undefined) continue;
+   const path = `services[${index}].related`;
+   if (!requireRecord(related, path)) continue;
+   if ("group" in related) {
+      if (!PROJECT_GROUPS.has(related.group)) {
+         fail(`${path}.group`, `must be ${[...PROJECT_GROUPS].join(", ")}`);
+      }
+   } else requireString(related.skill, `${path}.skill`);
+}
 const allProjects = [];
 if (requireRecord(projects, "projects")) {
    for (const category of projectCategories) {
@@ -1470,8 +1488,10 @@ const checkRatingHistory = (stats, path) => {
 };
 
 const checkLeetcodeSeries = (stats, path) => {
-   // The tiles and the About facts read these; a missing one would render "0".
+   // The LeetCode card and the About facts read these; a missing one would
+   // render "0".
    for (const field of [
+      "best_contest_rank",
       "best_rating",
       "contests",
       "hard_solved",

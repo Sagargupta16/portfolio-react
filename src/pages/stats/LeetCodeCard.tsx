@@ -48,6 +48,10 @@ const LeetCodeCard = ({ stats }: Readonly<LeetCodeCardProps>) => {
                   label: COPY.problems_solved,
                },
                { value: stats.contests ?? "", label: COPY.contests },
+               {
+                  value: stats.best_contest_rank ?? "",
+                  label: COPY.best_rank,
+               },
             ]}
          />
          {stats.rating_history && (

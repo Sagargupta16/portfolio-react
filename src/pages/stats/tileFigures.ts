@@ -3,7 +3,7 @@ import type { FigureTone } from "./statsTokens";
 /* The small flat figure on each Stats band tile. A builder turns one tile's
    real numbers into SVG parts inside a FIGURE_H-tall box, and StatFigure
    reveals each part once as the tile scrolls in. A count figure draws exactly
-   that many items; scaled ones (bars, curve, tally) keep one linear scale.
+   that many items; scaled ones (bars, curve) keep one linear scale.
    When a number has no honest picture at this size a builder falls back to a
    plainer one or returns undefined, and the tile shows the quiet MARK. */
 
@@ -391,17 +391,6 @@ export const waffle = (cells: FigureTone[]): Figure | undefined => {
    };
 };
 
-const HEAT: FigureTone[] = ["faint", "half", "solid"];
-
-/** One tone per value, by where it sits between the lowest and highest. */
-export const heat = (values: number[]): FigureTone[] => {
-   const lo = Math.min(...values);
-   const span = Math.max(Math.max(...values) - lo, 1);
-   return values.map(
-      (v) => HEAT[Math.min(HEAT.length - 1, Math.floor(((v - lo) / span) * 3))],
-   );
-};
-
 const STEP_W = 13;
 const STEP_GAP = 1.5;
 // 1st, 2nd, 3rd; drawn second, first, third from the left.
@@ -529,117 +518,5 @@ export const curve = (values: number[]): Figure | undefined => {
          draw(polyline(points), "line"),
          group("pop", DRAW_S, ring(px, py, DOT_R + 0.4)),
       ],
-   };
-};
-
-const RULER_TICKS = 20;
-const RULER_PITCH = 4.4;
-const RULER_BASE = 20;
-const MARKER_W = 5.6;
-
-/** A ruler across the whole field, a tick per 5%; a marker drops at the
- *  `top` percent position and the ticks past it light up. */
-export const ruler = (top: number): Figure | undefined => {
-   if (!(top > 0 && top < 100)) return undefined;
-   const x0 = PAD + MARKER_W / 2;
-   const span = (RULER_TICKS - 1) * RULER_PITCH;
-   const mark = x0 + (1 - top / 100) * span;
-   return {
-      width: r1(2 * x0 + span),
-      parts: [
-         ...range(RULER_TICKS).map((k) => {
-            const x = x0 + k * RULER_PITCH;
-            const lit = x >= mark - 0.01;
-            return group(
-               "rise",
-               step(k, RULER_TICKS, 0.6),
-               path(
-                  `M${pt(x, RULER_BASE - (lit ? 10 : 6))} V${RULER_BASE}`,
-                  lit ? "line" : "track",
-               ),
-            );
-         }),
-         group(
-            "pop",
-            0.75,
-            path(
-               `M${pt(mark - MARKER_W / 2, 3)} H${r1(mark + MARKER_W / 2)} L${pt(mark, 7.6)} Z`,
-               "solid",
-            ),
-         ),
-      ],
-   };
-};
-
-const BLOCK_PITCH = 5;
-const BLOCK_W = 3.2;
-const BLOCK_H = 14;
-const BLOCK_UNIT = 100;
-const BLOCK_MAX = 22;
-
-/** A block per hundred (per a larger hundred-multiple when that would not
- *  fit): solid for the first group, faint for the rest. */
-export const tally = (groups: number[]): Figure | undefined => {
-   const total = groups.reduce((sum, n) => sum + n, 0);
-   const unit =
-      BLOCK_UNIT * Math.max(1, Math.ceil(total / (BLOCK_UNIT * BLOCK_MAX)));
-   const tones = groups.flatMap((n, g) =>
-      range(Math.round(n / unit)).map((): FigureTone =>
-         g ? "faint" : "solid",
-      ),
-   );
-   if (!tones.length) return undefined;
-   return {
-      width: r1(2 * PAD + (tones.length - 1) * BLOCK_PITCH + BLOCK_W),
-      parts: tones.map((tone, i) =>
-         group(
-            "rise",
-            step(i, tones.length),
-            rect(
-               PAD + i * BLOCK_PITCH,
-               MID - BLOCK_H / 2,
-               BLOCK_W,
-               BLOCK_H,
-               tone,
-               0.8,
-            ),
-         ),
-      ),
-   };
-};
-
-const TIER_MAX_H = 17;
-const TIER_MIN_H = 2;
-const TIER_W = 5;
-const TIER_PITCH = 7;
-const TIER_BASE = MID + 8.5;
-
-/** Easy, medium and hard solved as bars to one scale (the tallest is the
- *  largest group), the hard bar solid. No honest picture without all three. */
-export const tiers = (counts: readonly number[]): Figure | undefined => {
-   if (
-      counts.length !== 3 ||
-      !counts.every((n) => Number.isFinite(n) && n >= 0)
-   )
-      return undefined;
-   const top = Math.max(...counts);
-   if (top <= 0) return undefined;
-   return {
-      width: r1(2 * PAD + (counts.length - 1) * TIER_PITCH + TIER_W),
-      parts: counts.map((count, i) => {
-         const h = Math.max(TIER_MIN_H, (count / top) * TIER_MAX_H);
-         return group(
-            "rise",
-            step(i, counts.length, 0.3),
-            rect(
-               PAD + i * TIER_PITCH,
-               TIER_BASE - h,
-               TIER_W,
-               h,
-               i === counts.length - 1 ? "solid" : "faint",
-               1,
-            ),
-         );
-      }),
    };
 };

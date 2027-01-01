@@ -4,7 +4,7 @@ import Toast from "@components/ui/Toast";
 import { getContactOptions } from "@data/contact";
 import { getSectionCopy } from "@data/sections";
 import { rotateInUp, staggerContainer, staggerItem } from "@utils/animations";
-import { DURATION, MAX_WIDTH_FORM, TEXT_MUTED } from "@/constants/theme";
+import { DURATION, MAX_WIDTH, TEXT_MUTED } from "@/constants/theme";
 import useBreakpoint from "@hooks/useBreakpoint";
 import PageSection from "@components/layout/PageSection";
 import ContactCard from "./ContactCard";
@@ -16,7 +16,7 @@ import useContactForm from "./useContactForm";
 const VCARD_HREF = `${import.meta.env.BASE_URL}sagar-gupta.vcf`;
 
 const Contact = () => {
-   const { isMobile } = useBreakpoint();
+   const { isMobile, isTablet } = useBreakpoint();
    const contactOptions = getContactOptions();
    const { title, subtitle, vcard } = getSectionCopy("contact");
 
@@ -36,21 +36,30 @@ const Contact = () => {
          id="contact"
          title={title}
          subtitle={subtitle}
-         maxWidth={MAX_WIDTH_FORM}
+         maxWidth={MAX_WIDTH}
       >
          <motion.div
             style={{
-               maxWidth: MAX_WIDTH_FORM,
+               maxWidth: MAX_WIDTH,
                margin: "0 auto",
                display: "grid",
                gap: isMobile ? 24 : 32,
-               gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "2fr 3fr",
+               // Side by side on a tablet, the cards cut off every address.
+               gridTemplateColumns:
+                  isMobile || isTablet
+                     ? "minmax(0, 1fr)"
+                     : "minmax(0, 2fr) minmax(0, 3fr)",
             }}
             variants={staggerContainer}
          >
             {/* Contact Options - Left Column */}
             <motion.div
-               style={{ display: "flex", flexDirection: "column", gap: 12 }}
+               style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                  alignContent: "start",
+                  gap: 12,
+               }}
                variants={staggerContainer}
             >
                {contactOptions.map((option) => (
@@ -65,6 +74,7 @@ const Contact = () => {
                <motion.div
                   variants={staggerItem}
                   style={{
+                     gridColumn: "1 / -1",
                      display: "flex",
                      flexDirection: "column",
                      alignItems: isMobile ? "stretch" : "flex-start",

@@ -33,17 +33,13 @@ import {
    chevrons,
    curve,
    glyphs,
-   heat,
    hexes,
    nodes,
    pips,
    podiumSteps,
    rail,
-   ruler,
    split,
    spokes,
-   tally,
-   tiers,
    waffle,
    years,
    type Figure,
@@ -52,11 +48,10 @@ import {
 /* The site's only numeric summary -- the hero deliberately carries no figures.
    Highlights lead: the strongest sourced results, kept in personal.json
    highlights (validate-data.js checks the counts among them against the
-   entries they restate). The competitive-programming group reads the same
-   coding_platform_stats entries as the platform cards below (CodingProfiles),
-   which repeat them per platform with profile links, so the two surfaces
-   cannot disagree. Every value is derived from data/*.json rather than
-   written here, so the counts cannot drift away from the underlying entries.
+   entries they restate). Contest and problem counts live on the platform
+   cards below (CodingProfiles), not here. Every value is derived from
+   data/*.json rather than written here, so the counts cannot drift away from
+   the underlying entries.
    The headings, labels and notes are personal.json `stats` copy. */
 
 interface Stat {
@@ -287,26 +282,7 @@ const StatsBand = () => {
          (d) => d.status === "accepted",
       ).length;
 
-      // Competitive programming: LeetCode and GeeksforGeeks are the two
-      // platforms that report a problem count, so the combined tile sums those
-      // and names each contribution in its note. HackerRank reports stars.
-      const platforms = getCodingPlatformStats();
-      const leetcode = platforms.leetcode;
-      const gfg = platforms.geeksforgeeks;
-      const leetcodeSolved = countOf(leetcode?.problems_solved);
-      const gfgSolved = countOf(gfg?.problems_solved);
-      const solvedTotal = leetcodeSolved + gfgSolved;
-      // The contests tile shades one cell per contest by the rating it ended
-      // on, but only when the history covers every contest the tile counts.
       const ratings = leetcodeRatings();
-      const contests = countOf(leetcode?.contests);
-      const contestCells =
-         ratings.length === contests ? heat(ratings) : split(contests, 0);
-      // The hard tile's bars: easy, medium and hard solved, to one scale.
-      const solved = leetcode?.solved_by_difficulty;
-      const difficultySplit = solved
-         ? [solved.easy, solved.medium, solved.hard]
-         : [];
 
       return {
          highlights: getHighlights().map((highlight): Stat => ({
@@ -369,31 +345,6 @@ const StatsBand = () => {
                },
             ),
          ] satisfies Stat[],
-         competitive: [
-            tile(
-               "leetcode_rating",
-               leetcode?.best_rating ?? "",
-               ruler(Number.parseFloat(leetcode?.top_percentage ?? "")),
-               { badge: leetcode?.badge, top: leetcode?.top_percentage },
-            ),
-            tile(
-               "problems_solved",
-               `${solvedTotal}+`,
-               tally([leetcodeSolved, gfgSolved]),
-               {
-                  leetcode: leetcode?.problems_solved,
-                  gfg: gfg?.problems_solved,
-               },
-            ),
-            tile("contests", leetcode?.contests ?? "", waffle(contestCells), {
-               rank: leetcode?.best_contest_rank,
-            }),
-            tile(
-               "hard_solved",
-               leetcode?.hard_solved ?? "",
-               tiers(difficultySplit),
-            ),
-         ] satisfies Stat[],
          openSource: [
             {
                ...tile(
@@ -424,7 +375,7 @@ const StatsBand = () => {
          ] satisfies Stat[],
       };
    }, []);
-   const { highlights, impact, delivery, openSource, competitive } = band;
+   const { highlights, impact, delivery, openSource } = band;
 
    return (
       <div
@@ -455,13 +406,6 @@ const StatsBand = () => {
          <StatGroup
             heading={headings.open_source}
             stats={openSource}
-            isMobile={isMobile}
-         />
-         {/* Competitive programming closes the band and leads into the
-             platform cards further down the section. */}
-         <StatGroup
-            heading={headings.competitive}
-            stats={competitive}
             isMobile={isMobile}
          />
       </div>
