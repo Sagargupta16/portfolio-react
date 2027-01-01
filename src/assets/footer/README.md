@@ -12,8 +12,9 @@ name is the frame height in px, and a frame is 372 wide for every 500 tall. The
 sprite engine loads the smallest strip that covers the size a character is
 shown at.
 
-- `sagar` is the owner's own comic pose sheet, the same art as the mascot and
-  the About bust, only scaled. He is never generated or redrawn.
+- `sagar` is the owner's own comic pose sheet, the same art as the mascot, only
+  scaled and with the skin recoloured to match the About bust. He is never
+  generated or redrawn here.
 - The other nine are invented people, not portraits of anyone. Each frame was
   made on 2026-11-19 with Stability AI's Control Structure model on Amazon
   Bedrock, using one cell of the owner's pose sheet as the structure guide, so

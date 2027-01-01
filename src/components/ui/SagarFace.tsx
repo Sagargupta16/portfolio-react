@@ -19,8 +19,8 @@ const SQUASH = {
 
 // Lens boxes measured on the 384 px bust, as percentages of the image.
 const LENSES = [
-   { left: "36.5%", top: "25.8%", width: "17%", height: "10.7%", rotate: 4 },
-   { left: "54.7%", top: "28.2%", width: "12.6%", height: "10.8%", rotate: 9 },
+   { left: "38%", top: "29.2%", width: "13.6%", height: "9.6%", rotate: 14 },
+   { left: "56.8%", top: "33.9%", width: "12.4%", height: "9.8%", rotate: 15 },
 ];
 
 // Spark ticks off the right temple, like the sheet's wink frame.
