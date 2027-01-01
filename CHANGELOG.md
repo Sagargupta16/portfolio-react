@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.33.2] - 2027-01-01
+
+### Fixed
+
+- In Reduced motion the Forward Deployed Engineering card's engineer sits in the open seat instead of the card's corner, and the MLOps gate bar stops where it does in Full.
+
 ## [4.33.1] - 2027-01-01
 
 ### Fixed
