@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.33.0] - 2027-01-01
+
+### Changed
+
+- The other five Focus Areas cards are redrawn like the Infrastructure as Code one: tall beside the copy on desktop, wide above it on phones, so each scene fills its panel. They rest on the finished picture, also in Reduced motion.
+- Landing Zones shows a new account joining its OU, the SCP sweep and a Security Hub finding being fixed. Cloud Networking adds the firewall lanes and the data center link. MLOps follows drift back to retraining, AI Agents shows the tool call, the change and the hook, and Full-Stack shows one new row reaching the table, the page and the phone.
+
 ## [4.32.1] - 2027-01-01
 
 ### Fixed

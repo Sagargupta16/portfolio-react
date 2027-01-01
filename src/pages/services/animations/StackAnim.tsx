@@ -1,415 +1,341 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { GREEN, MONO_FONT } from "@/constants/theme";
-import { sceneDriver } from "@utils/sceneClock";
-import { LABEL_SIZE, LABEL_TRACK, looping } from "./canvasKit";
-
-interface StackAnimProps {
-   color: string;
-}
-
-interface Point {
-   x: number;
-   y: number;
-}
-
-interface Rect {
-   left: number;
-   top: number;
-   width: number;
-   height: number;
-}
-
-/** A dot's journey: waypoints + opacity, both keyed to the shared loop via `times`. */
-interface Hop {
-   path: Point[];
-   opacity: number[];
-   times: number[];
-}
-
-/** One 5 s loop; every node places its beats on this timeline through `times`. */
-const LOOP = 5;
+import { GREEN } from "@/constants/theme";
+import type { Pt } from "@pages/projects/covers/kit/sceneTokens";
+import {
+   CHROME_GHOST,
+   CHROME_HAIR,
+   CHROME_LINE,
+   EMPTIED,
+   back,
+   box,
+   dot,
+   flashes,
+   hop,
+   journey,
+   labelAt,
+   looping,
+   pathD,
+   rounded,
+} from "./canvasKit";
+import type { Rect, Size } from "./canvasKit";
+import { Layer, Wire } from "./CanvasLayer";
 
 /*
- * Motion eases a keyframe array per segment on the main thread (x, y, scale)
- * but across the whole iteration on WAAPI-accelerated values (opacity), so a
- * single `ease` string pulls the two tracks out of phase and a dot can cross
- * the FASTAPI label at full opacity. The kit's looping() builds one easing
- * per segment from `times`; the committed rows ease out, which it does not
- * offer, so they build theirs the same way.
+ * Full-Stack Projects: one write, seen everywhere. The browser sends a
+ * request to FastAPI, the row commits in Postgres, the response puts it on
+ * the page and the open WebSocket pushes it to the phone. It rests with the
+ * same new row on all three.
  */
+
+const LOOP = 6;
 const animate = looping(LOOP);
 
-/** Beat 5: the three committed rows fade together before the loop restarts. */
-const FADE_START = 0.88;
-const FADE_END = 0.98;
-const ROW_GROW = 0.04;
-
-const HAIRLINE = "rgba(255,255,255,0.18)";
-const CHROME = "rgba(255,255,255,0.24)";
-const EMPTY_ROW = "rgba(255,255,255,0.09)";
-const TABLE_ROW = "rgba(255,255,255,0.20)";
-
-const DOT_SIZE = 4;
-const LIVE_DOT_SIZE = 3;
-
-const BOX_SIZING = "border-box";
-
-/*
- * Static frames, canvas px (root is 80 x 80). The composition spans y 13-69.
- * The phone strip in ServiceCard is sized to show the whole canvas at
- * ART_SCALE_COMPACT (2x) and the desktop column fits it at 2.3x, so nothing
- * is clipped at either size and the labels render at 8 px on screen at both.
- */
-const BROWSER: Rect = { left: 2, top: 13, width: 36, height: 18 };
-const BROWSER_CHROME = 5;
-const BROWSER_ROW: Rect = { left: 6, top: 22, width: 28, height: 4 };
-
-const PHONE: Rect = { left: 62, top: 13, width: 14, height: 20 };
-const PHONE_NOTCH: Rect = { left: 67, top: 15, width: 4, height: 1 };
-const PHONE_ROW: Rect = { left: 65, top: 22, width: 8, height: 3 };
-
-const API: Rect = { left: 22, top: 36, width: 36, height: 12 };
-
-const TABLE: Rect = { left: 22, top: 52, width: 36, height: 17 };
-const TABLE_HEADER = 7;
-const TABLE_ROW_TOPS = [61, 64];
-const TABLE_NEW_ROW: Rect = { left: 25, top: 67, width: 30, height: 1 };
-
-/*
- * Waypoints (dot centres). Dots meet the FASTAPI box at its top and bottom
- * edges, never at its centre, so they cannot sit on the label.
- */
-const AT_BROWSER: Point = { x: 34, y: 27 };
-const AT_API_IN: Point = { x: 40, y: API.top };
-const AT_API_OUT: Point = { x: 40, y: API.top + API.height };
-const AT_TABLE: Point = { x: 40, y: TABLE_NEW_ROW.top };
-const AT_SOCKET: Point = { x: API.left + API.width, y: 42 };
-const AT_PHONE: Point = { x: 69, y: 29 };
-
-/* Beat 1 (0.0-0.9 s): authenticated request, browser -> FASTAPI */
-const REQUEST: Hop = {
-   path: [AT_BROWSER, AT_BROWSER, AT_API_IN, AT_API_IN, AT_BROWSER],
-   opacity: [0, 1, 1, 0, 0],
-   times: [0, 0.02, 0.16, 0.18, 1],
-};
-
-/* Beat 2 (0.9-1.7 s): ORM write, FASTAPI -> POSTGRES */
-const QUERY: Hop = {
-   path: [AT_API_OUT, AT_API_OUT, AT_API_OUT, AT_TABLE, AT_TABLE, AT_API_OUT],
-   opacity: [0, 0, 1, 1, 0, 0],
-   times: [0, 0.18, 0.2, 0.32, 0.34, 1],
-};
-
-/*
- * Beat 3 (1.7-2.6 s): JSON response, POSTGRES -> FASTAPI -> browser.
- * The dot enters the box at its bottom edge and re-emerges from its top edge,
- * the same way the request vanishes into it and the query leaves it, so the
- * box "handles" the payload instead of the dot crossing the label. It holds
- * invisible for 50 ms on both sides of the crossing so a small phase offset
- * between the opacity and transform tracks can never show it on the label.
- */
-const RESPONSE: Hop = {
-   path: [
-      AT_TABLE,
-      AT_TABLE,
-      AT_TABLE,
-      AT_API_OUT,
-      AT_API_OUT,
-      AT_API_OUT,
-      AT_API_IN,
-      AT_API_IN,
-      AT_API_IN,
-      AT_BROWSER,
-      AT_BROWSER,
-      AT_TABLE,
-   ],
-   opacity: [0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0],
-   times: [0, 0.34, 0.36, 0.41, 0.42, 0.43, 0.45, 0.46, 0.47, 0.5, 0.52, 1],
-};
-
-/* Beat 4 (2.6-3.4 s): WebSocket push, open socket -> phone */
-const PUSH: Hop = {
-   path: [AT_SOCKET, AT_SOCKET, AT_SOCKET, AT_PHONE, AT_PHONE, AT_SOCKET],
-   opacity: [0, 0, 1, 1, 0, 0],
-   times: [0, 0.52, 0.54, 0.66, 0.68, 1],
-};
-
-/* Row commits: scale in on arrival, hold, fade together in beat 5 */
-const TABLE_COMMIT_AT = 0.32;
-const BROWSER_COMMIT_AT = 0.5;
-const PHONE_COMMIT_AT = 0.66;
-const ROW_SCALE_X = [0, 0, 1, 1, 1, 0];
-const ROW_OPACITY = [0, 0, 1, 1, 0, 0];
-
-const CHROME_DOT: React.CSSProperties = {
-   width: 2,
-   height: 2,
-   borderRadius: "50%",
-   background: CHROME,
-};
-
-const frameStyle = (
-   rect: Rect,
-   color: string,
-   radius: number,
-): React.CSSProperties => ({
-   position: "absolute",
-   ...rect,
-   boxSizing: BOX_SIZING,
-   borderRadius: radius,
-   border: `1px solid ${color}40`,
-   background: `${color}08`,
-   overflow: "hidden",
-});
-
-const Wires = () => (
-   <svg
-      aria-hidden="true"
-      viewBox="0 0 80 80"
-      width={80}
-      height={80}
-      style={{ position: "absolute", inset: 0 }}
-      fill="none"
-      stroke={HAIRLINE}
-      strokeWidth={0.75}
-      strokeLinecap="round"
-   >
-      <line x1={37} y1={31} x2={40} y2={36} />
-      <line x1={40} y1={48} x2={40} y2={52} />
-      <line x1={58} y1={42} x2={65} y2={33} />
-   </svg>
-);
-
-const BrowserFrame = ({ color }: Readonly<StackAnimProps>) => (
-   <div style={frameStyle(BROWSER, color, 4)}>
-      <div
-         style={{
-            height: BROWSER_CHROME,
-            boxSizing: BOX_SIZING,
-            display: "flex",
-            alignItems: "center",
-            gap: 2,
-            paddingLeft: 3,
-            background: `${color}0c`,
-            borderBottom: `1px solid ${color}20`,
-         }}
-      >
-         <span style={CHROME_DOT} />
-         <span style={CHROME_DOT} />
-      </div>
-   </div>
-);
-
-const PhoneFrame = ({ color }: Readonly<StackAnimProps>) => (
-   <>
-      <div style={frameStyle(PHONE, color, 3)} />
-      <div
-         style={{
-            position: "absolute",
-            ...PHONE_NOTCH,
-            borderRadius: 1,
-            background: CHROME,
-         }}
-      />
-   </>
-);
-
-const ApiBox = ({ color }: Readonly<StackAnimProps>) => (
-   <div
-      style={{
-         ...frameStyle(API, color, 4),
-         display: "flex",
-         alignItems: "center",
-         justifyContent: "center",
-      }}
-   >
-      <span
-         style={{
-            fontSize: LABEL_SIZE,
-            lineHeight: 1,
-            fontFamily: MONO_FONT,
-            fontWeight: 700,
-            letterSpacing: LABEL_TRACK,
-            color,
-         }}
-      >
-         FASTAPI
-      </span>
-   </div>
-);
-
-const PostgresTable = ({ color }: Readonly<StackAnimProps>) => (
-   <>
-      <div style={frameStyle(TABLE, color, 3)}>
-         <div
-            style={{
-               height: TABLE_HEADER,
-               boxSizing: BOX_SIZING,
-               display: "flex",
-               alignItems: "center",
-               paddingLeft: 3,
-               background: `${color}14`,
-               borderBottom: `1px solid ${color}30`,
-            }}
-         >
-            <span
-               style={{
-                  fontSize: LABEL_SIZE,
-                  lineHeight: 1,
-                  fontFamily: MONO_FONT,
-                  fontWeight: 700,
-                  letterSpacing: LABEL_TRACK,
-                  color,
-               }}
-            >
-               POSTGRES
-            </span>
-         </div>
-      </div>
-      {TABLE_ROW_TOPS.map((top) => (
-         <div
-            key={top}
-            style={{
-               position: "absolute",
-               left: TABLE_NEW_ROW.left,
-               top,
-               width: TABLE_NEW_ROW.width,
-               height: 1,
-               background: TABLE_ROW,
-            }}
-         />
-      ))}
-   </>
-);
-
-const EmptyRow = ({ rect }: Readonly<{ rect: Rect }>) => (
-   <div
-      style={{
-         position: "absolute",
-         ...rect,
-         borderRadius: 1,
-         background: EMPTY_ROW,
-      }}
-   />
-);
-
-interface CommittedRowProps {
-   rect: Rect;
-   fill: string;
-   appearAt: number;
+interface Layout {
+   size: Size;
+   browser: Rect;
+   phone: Rect;
+   api: Rect;
+   table: Rect;
+   /** Browser to API, API to table, and the socket from API to phone. */
+   request: readonly Pt[];
+   query: readonly Pt[];
+   socket: readonly Pt[];
+   live: Pt;
 }
 
-const CommittedRow = ({
+const TALL: Layout = {
+   size: [80, 112],
+   browser: [4, 3, 49, 40],
+   phone: [58, 9, 18, 34],
+   api: [4, 55, 72, 15],
+   table: [4, 82, 72, 27],
+   request: [
+      [28, 43],
+      [28, 55],
+   ],
+   query: [
+      [28, 70],
+      [28, 82],
+   ],
+   socket: [
+      [67, 55],
+      [67, 43],
+   ],
+   live: [67, 62.5],
+};
+
+const WIDE: Layout = {
+   size: [160, 80],
+   browser: [4, 12, 50, 56],
+   phone: [126, 46, 19, 31],
+   api: [64, 31, 38, 18],
+   table: [114, 3, 42, 36],
+   request: [
+      [54, 40],
+      [64, 40],
+   ],
+   query: [
+      [83, 31],
+      [83, 20],
+      [114, 20],
+   ],
+   socket: [
+      [83, 49],
+      [83, 62],
+      [126, 62],
+   ],
+   live: [83, 49],
+};
+
+/* Beats, as fractions of the loop */
+const REQUEST = [0.13, 0.21] as const;
+const QUERY = [0.24, 0.32] as const;
+const COMMIT_AT = 0.32;
+const ROWS = [0.37, 0.44] as const;
+const RESPONSE = [0.47, 0.54] as const;
+const RENDER_AT = 0.54;
+const PUSH = [0.59, 0.69] as const;
+const SYNC_AT = 0.69;
+
+const reversed = (path: readonly Pt[]) => [...path].reverse();
+
+const frame = (rect: Rect, color: string, radius: number) => ({
+   ...rounded(rect, radius),
+   border: `1px solid ${color}80`,
+   background: `${color}12`,
+});
+
+/* A row that arrives: cleared at the top of the loop, grown back from `at`. */
+const NewRow = ({
+   at,
    rect,
+   children,
+}: Readonly<{ at: number; rect: Rect; children: ReactNode }>) => (
+   <motion.div
+      {...animate({
+         times: back(at, 0.05),
+         scaleX: EMPTIED,
+         opacity: EMPTIED,
+      })}
+      style={{ ...box(...rect), transformOrigin: "left center" }}
+   >
+      {children}
+   </motion.div>
+);
+
+const SEEDED = [0, 1];
+
+/* A list entry: an icon and its text. */
+const Entry = ({
+   rect: [x, y, w, h],
+   icon,
    fill,
-   appearAt,
-}: Readonly<CommittedRowProps>) => {
-   const times = [0, appearAt, appearAt + ROW_GROW, FADE_START, FADE_END, 1];
-   return (
-      <motion.div
-         animate={{ scaleX: ROW_SCALE_X, opacity: ROW_OPACITY }}
-         transition={{
-            duration: LOOP,
-            repeat: Infinity,
-            driver: sceneDriver,
-            ease: times.slice(1).map(() => "easeOut" as const),
-            times,
-         }}
+}: Readonly<{ rect: Rect; icon: string; fill: string }>) => (
+   <div style={{ ...rounded([x, y, w, h], 1.5), background: fill }}>
+      <span
          style={{
-            position: "absolute",
-            ...rect,
+            ...box(1.5, h / 2 - 1.5, 3, 3),
             borderRadius: 1,
-            background: fill,
-            transformOrigin: "left center",
+            background: icon,
          }}
       />
+      <span
+         style={{
+            ...rounded([6.5, h / 2 - 0.75, (w - 9) * 0.75, 1.5], 1),
+            background: icon,
+         }}
+      />
+   </div>
+);
+
+const Browser = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [, , w, h] = rect;
+   const pitch = (h - 12) / 3;
+   const row: Rect = [4, 10 + pitch * 2, w - 10, pitch - 2];
+   return (
+      <div style={frame(rect, color, 4)}>
+         {[4, 7.5, 11].map((x) => (
+            <span key={x} style={dot([x, 3.5], 2, CHROME_GHOST)} />
+         ))}
+         <span
+            style={{
+               ...rounded([15, 2, w - 21, 3], 1.5),
+               background: CHROME_LINE,
+            }}
+         />
+         <span style={{ ...box(0, 7, w - 2, 1), background: `${color}45` }} />
+         {SEEDED.map((i) => (
+            <Entry
+               key={i}
+               rect={[4, 10 + i * pitch, w - 10, pitch - 2]}
+               icon={CHROME_GHOST}
+               fill={CHROME_LINE}
+            />
+         ))}
+         <NewRow at={RENDER_AT} rect={row}>
+            <Entry
+               rect={[0, 0, row[2], row[3]]}
+               icon="#fff"
+               fill={`${color}a0`}
+            />
+         </NewRow>
+      </div>
    );
 };
 
-interface TravelDotProps {
+const Phone = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [, , w, h] = rect;
+   const pitch = (h - 11) / 3;
+   return (
+      <div style={frame(rect, color, 4)}>
+         <span
+            style={{
+               ...rounded([w / 2 - 3.5, 2, 5, 1.5], 1),
+               background: CHROME_GHOST,
+            }}
+         />
+         {SEEDED.map((i) => (
+            <span
+               key={i}
+               style={{
+                  ...rounded([2.5, 6.5 + i * pitch, w - 7, pitch - 2], 1.5),
+                  background: CHROME_LINE,
+               }}
+            />
+         ))}
+         <NewRow at={SYNC_AT} rect={[2.5, 6.5 + 2 * pitch, w - 7, pitch - 2]}>
+            <span
+               style={{
+                  ...rounded([0, 0, w - 7, pitch - 2], 1.5),
+                  background: `${color}a0`,
+               }}
+            />
+         </NewRow>
+      </div>
+   );
+};
+
+const COLUMNS = [0.16, 0.4, 0.22];
+
+/* One table row, as its three columns. */
+const Cells = ({
+   width,
+   y,
+   height,
+   fill,
+}: Readonly<{ width: number; y: number; height: number; fill: string }>) => {
+   const free = width - 4;
+   return COLUMNS.map((share, i) => {
+      const before = COLUMNS.slice(0, i).reduce((sum, s) => sum + s, 0);
+      return (
+         <span
+            key={share}
+            style={{
+               ...rounded(
+                  [
+                     (free * before) / 0.78 + i * 2,
+                     y,
+                     (free * share) / 0.78,
+                     height,
+                  ],
+                  1,
+               ),
+               background: fill,
+            }}
+         />
+      );
+   });
+};
+
+const Table = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [, , w, h] = rect;
+   const pitch = (h - 13) / 3;
+   const width = w - 10;
+   return (
+      <div style={frame(rect, color, 4)}>
+         <span style={labelAt([4, 5], `${color}dd`)}>POSTGRES</span>
+         <span style={{ ...box(0, 9, w - 2, 1), background: `${color}45` }} />
+         <div style={box(4, 12, width, h - 14)}>
+            {SEEDED.map((i) => (
+               <Cells
+                  key={i}
+                  width={width}
+                  y={i * pitch}
+                  height={pitch - 2}
+                  fill={CHROME_HAIR}
+               />
+            ))}
+         </div>
+         <NewRow at={COMMIT_AT} rect={[4, 12 + 2 * pitch, width, pitch - 2]}>
+            <Cells width={width} y={0} height={pitch - 2} fill={color} />
+         </NewRow>
+      </div>
+   );
+};
+
+interface StackAnimProps {
    color: string;
-   hop: Hop;
+   /** The phone strip's canvas; tall otherwise. */
+   wide?: boolean;
 }
 
-const TravelDot = ({ color, hop }: Readonly<TravelDotProps>) => (
-   <motion.div
-      {...animate({
-         times: hop.times,
-         x: hop.path.map((p) => p.x),
-         y: hop.path.map((p) => p.y),
-         opacity: hop.opacity,
-      })}
-      style={{
-         position: "absolute",
-         left: -DOT_SIZE / 2,
-         top: -DOT_SIZE / 2,
-         width: DOT_SIZE,
-         height: DOT_SIZE,
-         borderRadius: "50%",
-         background: color,
-      }}
-   />
-);
+const StackAnim = ({ color, wide = false }: Readonly<StackAnimProps>) => {
+   const layout = wide ? WIDE : TALL;
+   const { size, api, request, query, socket } = layout;
+   const labelAnchor: Pt = [api[0] + api[2] / 2, api[1] + api[3] / 2];
+   return (
+      <div style={{ position: "relative", width: size[0], height: size[1] }}>
+         <Layer size={size}>
+            <Wire d={pathD(request)} color={CHROME_GHOST} />
+            <Wire d={pathD(query)} color={CHROME_GHOST} />
+            <Wire d={pathD(socket)} color={`${GREEN}a0`} dashed />
+         </Layer>
+         <Browser rect={layout.browser} color={color} />
+         <Phone rect={layout.phone} color={color} />
+         <Table rect={layout.table} color={color} />
 
-/* Open socket on the FASTAPI box's right edge; breathes for the whole loop */
-const LIVE_TIMES = [0, 0.5, 1];
-const breathe = looping(LOOP / 4);
+         <div
+            style={{
+               ...rounded(api, 5),
+               border: `1px solid ${color}90`,
+               background: "#12242f",
+            }}
+         />
+         {/* The API answers: once for the write, once for the response. */}
+         <motion.div
+            {...animate(
+               flashes([REQUEST[1] - 0.01, 0.27], [ROWS[1] - 0.01, 0.5]),
+            )}
+            style={{
+               ...rounded(api, 5),
+               border: `1px solid ${color}`,
+               background: `${color}30`,
+            }}
+         />
+         <span style={labelAt(labelAnchor, color, "middle")}>FASTAPI</span>
+         <motion.span
+            {...animate({
+               times: [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1],
+               scale: [1, 0.7, 1, 0.7, 1, 0.7, 1, 0.7, 1],
+            })}
+            style={dot(layout.live, 4.5, GREEN)}
+         />
 
-const LiveDot = () => (
-   <motion.div
-      {...breathe({
-         times: LIVE_TIMES,
-         scale: [0.8, 1.1, 0.8],
-         opacity: [0.5, 1, 0.5],
-      })}
-      style={{
-         position: "absolute",
-         left: AT_SOCKET.x - LIVE_DOT_SIZE / 2,
-         top: AT_SOCKET.y - LIVE_DOT_SIZE / 2,
-         width: LIVE_DOT_SIZE,
-         height: LIVE_DOT_SIZE,
-         borderRadius: "50%",
-         background: GREEN,
-      }}
-   />
-);
-
-const StackAnim = ({ color }: Readonly<StackAnimProps>) => (
-   <div style={{ width: 80, height: 80, position: "relative" }}>
-      <Wires />
-
-      <BrowserFrame color={color} />
-      <EmptyRow rect={BROWSER_ROW} />
-
-      <PhoneFrame color={color} />
-      <EmptyRow rect={PHONE_ROW} />
-
-      <ApiBox color={color} />
-      <PostgresTable color={color} />
-
-      {/* Beat 2 commit, beat 3 render, beat 4 push: same state on every surface */}
-      <CommittedRow
-         rect={TABLE_NEW_ROW}
-         fill={`${color}cc`}
-         appearAt={TABLE_COMMIT_AT}
-      />
-      <CommittedRow
-         rect={BROWSER_ROW}
-         fill={`${color}55`}
-         appearAt={BROWSER_COMMIT_AT}
-      />
-      <CommittedRow
-         rect={PHONE_ROW}
-         fill={`${color}55`}
-         appearAt={PHONE_COMMIT_AT}
-      />
-
-      <TravelDot color={color} hop={REQUEST} />
-      <TravelDot color={color} hop={QUERY} />
-      <TravelDot color={color} hop={RESPONSE} />
-      <TravelDot color={color} hop={PUSH} />
-      <LiveDot />
-   </div>
-);
+         <motion.span
+            {...animate(
+               journey(
+                  hop(request, ...REQUEST),
+                  hop(query, ...QUERY),
+                  hop(reversed(query), ...ROWS),
+                  hop(reversed(request), ...RESPONSE),
+                  hop(socket, ...PUSH),
+               ),
+            )}
+            style={dot([0, 0], 4, "#fff")}
+         />
+      </div>
+   );
+};
 
 export default StackAnim;

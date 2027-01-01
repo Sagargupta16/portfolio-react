@@ -38,10 +38,10 @@ export const accentFor = (index: number): AccentColor => {
    return { iconBg: `${tone}1a`, icon: tone, dot: tone };
 };
 
-/* Most animations draw on an 80 px canvas. It scales 2.3x in the 200 px art
-   column on desktop and 2x in the phone strip, which is sized to show the
-   whole canvas. Labels do not grow with it: ServiceAnimation sets their size
-   so they render at the project covers' 8 px on every screen. */
+/* A canvas scales 2.3x in the 200 px art column on desktop and 2x in the
+   phone strip, which is sized to show the whole 80 px height. Labels do not
+   grow with it: ServiceAnimation sets their size so they render at the
+   project covers' 8 px on every screen. */
 export const ART_CANVAS = 80;
 export const ART_COLUMN = 200;
 export const ART_SCALE_DESKTOP = 2.3;
@@ -58,7 +58,14 @@ export const ART_COLUMN_WIDE = ART_CANVAS_WIDE * ART_SCALE_DESKTOP + 32;
 
 /* These fill their slot in both shapes: tall in the desktop column, wide in
    the phone strip. Their component takes `wide`. */
-const ADAPTIVE_ART: ReadonlySet<ServiceKey> = new Set(["iac-cicd"]);
+const ADAPTIVE_ART: ReadonlySet<ServiceKey> = new Set([
+   "landing-zones",
+   "iac-cicd",
+   "cloud-networking",
+   "mlops-genai",
+   "agent-tooling",
+   "full-stack",
+]);
 const ART_CANVAS_TALL = 112;
 
 /** Canvas size of a card's art, in unscaled px. */

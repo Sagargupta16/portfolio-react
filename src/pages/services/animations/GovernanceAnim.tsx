@@ -1,370 +1,346 @@
 import { motion } from "motion/react";
-import { MONO_FONT, GREEN, AMBER } from "@/constants/theme";
-import { sceneDriver } from "@utils/sceneClock";
-import { LABEL_SIZE, LABEL_TRACK, looping } from "./canvasKit";
-
-interface GovernanceAnimProps {
-   color: string;
-}
-
-type ColorProps = Readonly<GovernanceAnimProps>;
-type Ease = "easeInOut" | "linear";
+import { AMBER, GREEN } from "@/constants/theme";
+import { passAt } from "@pages/projects/covers/kit/sceneTokens";
+import type { Pt } from "@pages/projects/covers/kit/sceneTokens";
+import {
+   CHROME_FILL,
+   CHROME_GHOST,
+   CHROME_HAIR,
+   CHROME_LINE,
+   EMPTIED,
+   FILL,
+   back,
+   box,
+   dot,
+   hop,
+   journey,
+   labelAt,
+   looping,
+   rounded,
+   flashes,
+} from "./canvasKit";
+import type { Rect, Size } from "./canvasKit";
+import { Layer, Wire } from "./CanvasLayer";
 
 /*
- * Landing Zones & Cloud Governance: guardrail sweep across an OU tree.
- *   Workload chips land into accounts under an Organizations OU tree, an SCP
- *   guardrail sweeps the account row, each account lights up compliant as the
- *   rail tip passes, one finding flashes amber and is remediated, then the
- *   governed row holds before the loop resets. The OU skeleton and the two
- *   labels are static; eight Motion nodes move (2 chips, 1 rail, 4 green
- *   overlays, 1 amber flash). Every moving node sits at opacity 0 at both
- *   ends of the loop, so the x/scale/scaleX resets at the wrap never show.
+ * Landing Zones & Cloud Governance. An account is vended into its OU, the SCP
+ * guardrail sweeps every account and each one reports compliant to Security
+ * Hub. One account then raises a finding, which reaches the hub and is
+ * remediated. It rests on the governed organization, all green.
  */
 
-const LOOP = 5.5;
-const t = (seconds: number) => seconds / LOOP;
+const LOOP = 6.5;
 const animate = looping(LOOP);
 
-const WHITE_03 = "rgba(255,255,255,0.05)";
-const WHITE_10 = "rgba(255,255,255,0.16)";
-const WHITE_12 = "rgba(255,255,255,0.18)";
-
-/* OU tree geometry on the 80 x 80 canvas */
-const ROOT_CX = 40;
-const ROOT_TOP = 10;
-const ROOT_SIZE = 8;
-const ROOT_BUS_Y = 23;
-const OU_X = [24, 56];
-const OU_TOP = 28;
-const OU_SIZE = 6;
-const OU_BUS_Y = 44;
-const ACCOUNT_X = [13, 31, 49, 67];
-const ACCOUNT_CY = 52;
-const ACCOUNT_SIZE = 10;
-const ACCOUNT_TOP = ACCOUNT_CY - ACCOUNT_SIZE / 2;
-
-/* SCP guardrail sweeping between the OU row and the account row */
-const RAIL_X0 = 6;
-const RAIL_W = 68;
-const RAIL_Y = 40;
-const SWEEP_START = 2.4;
-const SWEEP_END = 3.4;
-const RAIL_FADE_START = 4;
-
-/* workloads rising from off-canvas bottom-left into account slots */
-const CHIP_SIZE = 5;
-const CHIP_START_X = -8;
-const CHIP_START_Y = 76;
-const CHIP_DOCK_SCALE = 0.85;
-const CHIP_SETTLE = 0.4;
-const CHIPS = [
-   { slot: 0, start: 0, dock: 1.6 },
-   { slot: 2, start: 0.8, dock: 2.4 },
-];
-
-/* Security Hub / Config compliance overlays */
-const LIGHT_LAG = 0.1;
-const LIGHT_FADE = 0.2;
-const FINDING_SLOT = 2;
-const FINDING_HOLD = 0.5;
-const FADE_OUT_START = 4.8;
-const FADE_OUT = LOOP - FADE_OUT_START;
-
-const TRAVEL_EASE: Ease[] = ["linear", "easeInOut", "linear"];
-
-/* The chips and the rail time each track on its own `times` (and the chips
-   mix eases), which the kit's one-`times` looping() cannot express. One ease
-   per segment, as in the kit, keeps WAAPI opacity on its `times`. */
-const loop = (times: number[], ease: Ease | Ease[] = "linear") => ({
-   duration: LOOP,
-   repeat: Infinity,
-   driver: sceneDriver,
-   times,
-   ease: Array.isArray(ease) ? ease : times.slice(1).map(() => ease),
-});
-
-/* moment the rail tip crosses the centre of an account (linear sweep) */
-const sweepArrival = (slot: number) =>
-   SWEEP_START +
-   ((SWEEP_END - SWEEP_START) * (ACCOUNT_X[slot] - RAIL_X0)) / RAIL_W;
-
-const findingOn = sweepArrival(FINDING_SLOT) + LIGHT_LAG;
-
-const greenOn = (slot: number) => {
-   if (slot === FINDING_SLOT) return findingOn + FINDING_HOLD;
-   return sweepArrival(slot) + LIGHT_LAG;
-};
-
-/* orthogonal connector: parent stub, horizontal bus, one drop per child */
-const branch = (
-   parentX: number,
-   parentBottom: number,
-   busY: number,
-   childXs: number[],
-   childTop: number,
-) =>
-   [
-      `M${parentX} ${parentBottom} V${busY}`,
-      `M${childXs[0]} ${busY} H${childXs.at(-1)}`,
-      ...childXs.map((x) => `M${x} ${busY} V${childTop}`),
-   ].join(" ");
-
-const TREE_PATH = [
-   branch(ROOT_CX, ROOT_TOP + ROOT_SIZE, ROOT_BUS_Y, OU_X, OU_TOP),
-   branch(
-      OU_X[0],
-      OU_TOP + OU_SIZE,
-      OU_BUS_Y,
-      ACCOUNT_X.slice(0, 2),
-      ACCOUNT_TOP,
-   ),
-   branch(OU_X[1], OU_TOP + OU_SIZE, OU_BUS_Y, ACCOUNT_X.slice(2), ACCOUNT_TOP),
-].join(" ");
-
-const COVER: React.CSSProperties = { position: "absolute", inset: 0 };
-
-const SQUARE: React.CSSProperties = {
-   position: "absolute",
-   boxSizing: "border-box",
-   borderRadius: 2,
-};
-
-const NEUTRAL: React.CSSProperties = {
-   border: `1px solid ${WHITE_12}`,
-   background: WHITE_03,
-};
-
-const accountBox = (slot: number): React.CSSProperties => ({
-   ...SQUARE,
-   left: ACCOUNT_X[slot] - ACCOUNT_SIZE / 2,
-   top: ACCOUNT_TOP,
-   width: ACCOUNT_SIZE,
-   height: ACCOUNT_SIZE,
-});
-
-const STATUS_DOT: React.CSSProperties = {
-   position: "absolute",
-   top: -1.5,
-   right: -1.5,
-   width: 2.5,
-   height: 2.5,
-   borderRadius: "50%",
-};
-
-const MONO: React.CSSProperties = {
-   position: "absolute",
-   fontFamily: MONO_FONT,
-   fontSize: LABEL_SIZE,
-   fontWeight: 700,
-   letterSpacing: LABEL_TRACK,
-   lineHeight: 1,
-   textTransform: "uppercase",
-   whiteSpace: "nowrap",
-};
-
-/* static Organizations tree: root, two OUs, four accounts, hairline buses */
-const Skeleton = ({ color }: ColorProps) => (
-   <>
-      <svg
-         aria-hidden="true"
-         width={80}
-         height={80}
-         viewBox="0 0 80 80"
-         style={COVER}
-      >
-         <path d={TREE_PATH} stroke={WHITE_10} strokeWidth={1} fill="none" />
-      </svg>
-      <div
-         style={{
-            ...SQUARE,
-            left: ROOT_CX - ROOT_SIZE / 2,
-            top: ROOT_TOP,
-            width: ROOT_SIZE,
-            height: ROOT_SIZE,
-            border: `1px solid ${color}66`,
-            background: `${color}14`,
-         }}
-      />
-      {OU_X.map((x) => (
-         <div
-            key={x}
-            style={{
-               ...SQUARE,
-               ...NEUTRAL,
-               left: x - OU_SIZE / 2,
-               top: OU_TOP,
-               width: OU_SIZE,
-               height: OU_SIZE,
-            }}
-         />
-      ))}
-      {ACCOUNT_X.map((x, slot) => (
-         <div key={x} style={{ ...accountBox(slot), ...NEUTRAL }} />
-      ))}
-   </>
-);
-
-interface ChipProps extends ColorProps {
-   slot: number;
-   start: number;
-   dock: number;
+interface Layout {
+   size: Size;
+   root: Rect;
+   ous: readonly [Rect, Rect];
+   accounts: readonly [Rect, Rect, Rect, Rect];
+   /** The guardrail at rest, and how far it sweeps. */
+   rail: Rect;
+   sweep: Pt;
+   hub: Rect;
+   hubLabel: Pt;
+   pips: readonly [Pt, Pt, Pt, Pt];
+   wires: string;
+   /** The finding's way from its account to the hub. */
+   report: readonly Pt[];
 }
 
-/* one workload travelling from off-canvas into its account slot; it spawns
-   behind the root clip, so the fade-in runs until the landing settle begins
-   and is seen on the canvas rather than finishing off-screen */
-const WorkloadChip = ({ color, slot, start, dock }: Readonly<ChipProps>) => {
-   const dockX = ACCOUNT_X[slot];
-   const dx = CHIP_START_X - dockX;
-   const dy = CHIP_START_Y - ACCOUNT_CY;
-   const travel = [0, t(start), t(dock), 1];
+const TALL: Layout = {
+   size: [80, 112],
+   root: [24, 3, 32, 13],
+   ous: [
+      [4, 25, 34, 59],
+      [42, 25, 34, 59],
+   ],
+   accounts: [
+      [8, 37, 23, 20],
+      [8, 60, 23, 20],
+      [49, 37, 23, 20],
+      [49, 60, 23, 20],
+   ],
+   rail: [4, 30.5, 72, 1.5],
+   sweep: [0, 51],
+   hub: [4, 93, 72, 16],
+   hubLabel: [9, 101],
+   pips: [
+      [43, 101],
+      [51, 101],
+      [59, 101],
+      [67, 101],
+   ],
+   wires: "M40 16V20.5M21 25V20.5H59V25M21 84V93M59 84V93",
+   report: [
+      [21, 80],
+      [21, 93],
+   ],
+};
+
+const WIDE: Layout = {
+   size: [160, 80],
+   root: [4, 29, 25, 22],
+   ous: [
+      [41, 3, 74, 34],
+      [41, 43, 74, 34],
+   ],
+   accounts: [
+      [49, 7, 28, 24],
+      [82, 7, 28, 24],
+      [49, 49, 28, 24],
+      [82, 49, 28, 24],
+   ],
+   rail: [44, 3, 1.5, 74],
+   sweep: [67.5, 0],
+   hub: [127, 3, 29, 74],
+   hubLabel: [141.5, 11],
+   pips: [
+      [135, 26],
+      [135, 38],
+      [135, 50],
+      [135, 62],
+   ],
+   wires: "M29 40H35M41 20H35V60H41M115 20H127M115 60H127",
+   report: [
+      [110, 20],
+      [127, 20],
+   ],
+};
+
+/* Beats, as fractions of the loop */
+const VENDED = 3;
+const FLAGGED = 1;
+const VEND_AT = 0.13;
+const SWEEP = [0.22, 0.42] as const;
+const RETURN = [0.47, 0.57] as const;
+const FINDING = [0.64, 0.82] as const;
+
+const centre = ([x, y, w, h]: Rect): Pt => [x + w / 2, y + h / 2];
+
+/* When the guardrail's sweep crosses the middle of an account. */
+const coveredAt = ({ rail, sweep, accounts }: Layout, slot: number) => {
+   const axis = sweep[0] ? 0 : 1;
+   const share = (centre(accounts[slot]!)[axis] - rail[axis]) / sweep[axis];
+   return passAt([SWEEP[0], 0], [SWEEP[1], 1], share);
+};
+
+const bar = (rect: Rect, background: string) => (
+   <span style={{ ...rounded(rect, 1), background }} />
+);
+
+const Root = ({ rect, color }: Readonly<{ rect: Rect; color: string }>) => {
+   const [, , w, h] = rect;
+   const mid = h / 2;
    return (
-      <motion.div
-         animate={{
-            x: [dx, dx, 0, 0],
-            y: [dy, dy, 0, 0],
-            scale: [1, 1, 1, CHIP_DOCK_SCALE, CHIP_DOCK_SCALE],
-            opacity: [0, 0, 1, 1, 0],
-         }}
-         transition={{
-            x: loop(travel, TRAVEL_EASE),
-            y: loop(travel, TRAVEL_EASE),
-            scale: loop(
-               [0, t(start), t(dock - CHIP_SETTLE), t(dock), 1],
-               "easeInOut",
-            ),
-            opacity: loop([
-               0,
-               t(start),
-               t(dock - CHIP_SETTLE),
-               t(FADE_OUT_START),
-               1,
-            ]),
-         }}
+      <div
          style={{
-            position: "absolute",
-            left: dockX - CHIP_SIZE / 2,
-            top: ACCOUNT_CY - CHIP_SIZE / 2,
-            width: CHIP_SIZE,
-            height: CHIP_SIZE,
-            borderRadius: 1,
-            background: `${color}b3`,
+            ...rounded(rect, 4),
+            border: `1px solid ${color}90`,
+            background: `${color}1a`,
          }}
-      />
+      >
+         <span
+            style={{
+               ...box(4, mid - 3.5, 5, 5),
+               borderRadius: 1.5,
+               background: color,
+            }}
+         />
+         {bar([12, mid - 3, w - 18, 1.5], CHROME_GHOST)}
+         {bar([12, mid, w - 22, 1.5], CHROME_HAIR)}
+      </div>
    );
 };
 
-/* the SCP rail: grows left to right, holds, fades once the row is governed */
-const GuardrailBar = ({ color }: ColorProps) => (
-   <motion.div
-      animate={{ scaleX: [0, 0, 1, 1], opacity: [0, 0, 1, 1, 0, 0] }}
-      transition={{
-         scaleX: loop([0, t(SWEEP_START), t(SWEEP_END), 1]),
-         opacity: loop([
-            0,
-            t(SWEEP_START),
-            t(SWEEP_START + LIGHT_LAG),
-            t(RAIL_FADE_START),
-            t(FADE_OUT_START),
-            1,
-         ]),
-      }}
+const OrgUnit = ({ rect }: Readonly<{ rect: Rect }>) => (
+   <div
       style={{
-         position: "absolute",
-         left: RAIL_X0,
-         top: RAIL_Y,
-         width: RAIL_W,
-         height: 1.5,
-         borderRadius: 1,
-         background: color,
-         transformOrigin: "left center",
+         ...rounded(rect, 4),
+         border: `1px dashed ${CHROME_LINE}`,
       }}
    />
 );
 
-interface OverlayProps {
-   slot: number;
-   on: number;
-   off: number;
-   fadeOut: number;
-   border: string;
-   dot: string;
-}
+const WORKLOADS = [0, 1, 2];
 
-/* compliance state drawn over an account box, with a corner status dot */
-const AccountOverlay = ({
-   slot,
-   on,
-   off,
-   fadeOut,
-   border,
-   dot,
-}: Readonly<OverlayProps>) => (
+/* An account: its name and three workloads; lit once it is compliant. */
+const Account = ({
+   rect,
+   tone,
+   fill,
+}: Readonly<{ rect: Rect; tone?: string; fill: string }>) => {
+   const [, , w, h] = rect;
+   return (
+      <div
+         style={{
+            ...rounded(rect, 3),
+            border: `1px solid ${tone ?? CHROME_LINE}`,
+            background: fill,
+         }}
+      >
+         {bar([3, 3.5, w * 0.4, 1.5], CHROME_GHOST)}
+         {WORKLOADS.map((i) => (
+            <span
+               key={i}
+               style={{
+                  ...box(3 + i * 6, h - 9, 4, 4),
+                  borderRadius: 1,
+                  background: tone ? `${tone}b0` : CHROME_HAIR,
+               }}
+            />
+         ))}
+      </div>
+   );
+};
+
+/* An account's state and its pip in the hub change together. */
+const State = ({
+   rect,
+   pip,
+   tone,
+   light,
+}: Readonly<{ rect: Rect; pip: Pt; tone: string; light: string }>) => {
+   const [x, y, w] = rect;
+   return (
+      <>
+         <Account rect={rect} tone={tone} fill="#15232b" />
+         <span style={dot([x + w - 4.5, y + 4.5], 4, light)} />
+         <span style={dot(pip, 4.5, light)} />
+      </>
+   );
+};
+
+const Guardrail = ({
+   layout: { rail, sweep },
+   color,
+}: Readonly<{ layout: Layout; color: string }>) => (
    <motion.div
       {...animate({
-         times: [0, t(on), t(on + LIGHT_FADE), t(off), t(off + fadeOut), 1],
-         opacity: [0, 0, 1, 1, 0, 0],
-         ease: "linear",
+         times: [0, ...SWEEP, ...RETURN, 1],
+         x: [0, 0, sweep[0], sweep[0], 0, 0],
+         y: [0, 0, sweep[1], sweep[1], 0, 0],
       })}
-      style={{
-         ...accountBox(slot),
-         border: `1px solid ${border}`,
-         background: `${border}14`,
-      }}
+      style={FILL}
    >
-      <div style={{ ...STATUS_DOT, background: dot }} />
+      <span style={{ ...rounded(rail, 1), background: color }} />
+      <span
+         style={{
+            ...labelAt(centre(rail), color, "middle"),
+            padding: "1.5px 2px",
+            borderRadius: 2,
+            border: `1px solid ${color}`,
+            background: "#10202a",
+         }}
+      >
+         SCP
+      </span>
    </motion.div>
 );
 
-const GovernanceAnim = ({ color }: ColorProps) => (
-   <div
-      style={{
-         width: 80,
-         height: 80,
-         position: "relative",
-         overflow: "hidden",
-      }}
-   >
-      <Skeleton color={color} />
-      <span style={{ ...MONO, left: 1, top: 33, color: `${color}cc` }}>
-         SCP
-      </span>
-      <span
-         style={{
-            ...MONO,
-            left: 0,
-            top: 67,
-            width: 80,
-            textAlign: "center",
-            color: `${color}99`,
-         }}
-      >
-         SEC HUB
-      </span>
-      <GuardrailBar color={color} />
-      {ACCOUNT_X.map((x, slot) => (
-         <AccountOverlay
-            key={x}
-            slot={slot}
-            on={greenOn(slot)}
-            off={FADE_OUT_START}
-            fadeOut={FADE_OUT}
-            border={color}
-            dot={GREEN}
+interface GovernanceAnimProps {
+   color: string;
+   /** The phone strip's canvas; tall otherwise. */
+   wide?: boolean;
+}
+
+const GovernanceAnim = ({
+   color,
+   wide = false,
+}: Readonly<GovernanceAnimProps>) => {
+   const layout = wide ? WIDE : TALL;
+   const { size, accounts, hub, pips } = layout;
+   const vended = accounts[VENDED];
+   const [vendedX, vendedY] = centre(vended);
+   return (
+      <div style={{ position: "relative", width: size[0], height: size[1] }}>
+         <Layer size={size}>
+            <Wire d={layout.wires} color={CHROME_HAIR} />
+         </Layer>
+         <Root rect={layout.root} color={color} />
+         {layout.ous.map((rect) => (
+            <OrgUnit key={rect.join()} rect={rect} />
+         ))}
+
+         <div
+            style={{
+               ...rounded(hub, 4),
+               border: `1px solid ${CHROME_LINE}`,
+               background: CHROME_FILL,
+            }}
          />
-      ))}
-      <AccountOverlay
-         slot={FINDING_SLOT}
-         on={findingOn}
-         off={findingOn + FINDING_HOLD}
-         fadeOut={LIGHT_FADE}
-         border={AMBER}
-         dot={AMBER}
-      />
-      {CHIPS.map((chip) => (
-         <WorkloadChip key={chip.slot} color={color} {...chip} />
-      ))}
-   </div>
-);
+         <span
+            style={labelAt(
+               layout.hubLabel,
+               `${color}dd`,
+               wide ? "middle" : "start",
+            )}
+         >
+            SEC HUB
+         </span>
+         {pips.map((at) => (
+            <span key={at.join()} style={dot(at, 4.5, CHROME_HAIR)} />
+         ))}
+         {wide
+            ? pips.map(([x, y]) => (
+                 <span
+                    key={y}
+                    style={{
+                       ...rounded([x + 5, y - 0.75, 11, 1.5], 1),
+                       background: CHROME_HAIR,
+                    }}
+                 />
+              ))
+            : null}
+
+         {accounts.slice(0, VENDED).map((rect) => (
+            <Account key={rect.join()} rect={rect} fill={CHROME_FILL} />
+         ))}
+         <motion.div
+            {...animate({
+               times: back(VEND_AT, 0.05),
+               opacity: EMPTIED,
+               scale: [1, 1, 0.7, 0.7, 1, 1],
+            })}
+            style={{ ...FILL, transformOrigin: `${vendedX}px ${vendedY}px` }}
+         >
+            <Account rect={vended} fill={CHROME_FILL} />
+         </motion.div>
+
+         {accounts.map((rect, slot) => (
+            <motion.div
+               key={rect.join()}
+               {...animate({
+                  times: back(coveredAt(layout, slot), 0.03),
+                  opacity: EMPTIED,
+               })}
+               style={FILL}
+            >
+               <State
+                  rect={rect}
+                  pip={pips[slot]!}
+                  tone={color}
+                  light={GREEN}
+               />
+            </motion.div>
+         ))}
+         <motion.div {...animate(flashes(FINDING))} style={FILL}>
+            <State
+               rect={accounts[FLAGGED]}
+               pip={pips[FLAGGED]}
+               tone={AMBER}
+               light={AMBER}
+            />
+         </motion.div>
+         <motion.span
+            {...animate(
+               journey(hop(layout.report, FINDING[0], FINDING[0] + 0.08)),
+            )}
+            style={dot([0, 0], 3.5, AMBER)}
+         />
+         <Guardrail layout={layout} color={color} />
+      </div>
+   );
+};
 
 export default GovernanceAnim;
