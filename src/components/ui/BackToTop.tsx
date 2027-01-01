@@ -34,8 +34,9 @@ const BackToTop = () => {
                transition={{ duration: DURATION.quick, ease: EASING.brisk }}
                style={{
                   position: "fixed",
-                  bottom: isMobile ? 20 : 32,
-                  right: isMobile ? 20 : 32,
+                  // In the page gutter on desktop, clear of the content column.
+                  bottom: isMobile ? 20 : 16,
+                  right: isMobile ? 20 : 16,
                   zIndex: 30,
                   width: 44,
                   height: 44,

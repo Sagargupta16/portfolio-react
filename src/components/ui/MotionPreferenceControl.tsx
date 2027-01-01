@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { Accessibility, Sparkles } from "lucide-react";
 import {
@@ -14,8 +15,10 @@ import { getUiCopy } from "@data/copyShell";
 import { fillTemplate } from "@utils/fillTemplate";
 
 // On phones the control would sit on the hero CTAs at the fold, so it waits
-// for the first real scroll. Desktop shows it at once.
-const PHONE_REVEAL_PX = 120;
+// for the first real scroll. Desktop shows it at once with its label, and
+// folds to the icon past the same point, which fits the page gutter beside
+// the content; hover or focus brings the label back.
+const PAST_HERO_PX = 120;
 
 const ORDER: MotionPreference[] = ["full", "reduced"];
 const COPY = getUiCopy().motion;
@@ -29,9 +32,12 @@ const PreferenceIcon = ({ preference }: { preference: MotionPreference }) => {
 const MotionPreferenceControl = () => {
    const { isMobile } = useBreakpoint();
    const { preference, setPreference } = useMotionPreference();
-   const pastFold = useScrolledPast(PHONE_REVEAL_PX);
+   const pastFold = useScrolledPast(PAST_HERO_PX);
+   const [hovered, setHovered] = useState(false);
+   const [focused, setFocused] = useState(false);
 
    const shown = !isMobile || pastFold;
+   const labelled = !isMobile && (!pastFold || hovered || focused);
    const currentIndex = ORDER.indexOf(preference);
    const nextPreference = ORDER[(currentIndex + 1) % ORDER.length];
    const modeNames = {
@@ -43,6 +49,12 @@ const MotionPreferenceControl = () => {
       <motion.button
          type="button"
          onClick={() => setPreference(nextPreference)}
+         onHoverStart={() => setHovered(true)}
+         onHoverEnd={() => setHovered(false)}
+         onFocus={(event) =>
+            setFocused(event.currentTarget.matches(":focus-visible"))
+         }
+         onBlur={() => setFocused(false)}
          initial={false}
          animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 12 }}
          transition={{ duration: DURATION.quick }}
@@ -55,12 +67,12 @@ const MotionPreferenceControl = () => {
          style={{
             position: "fixed",
             pointerEvents: shown ? "auto" : "none",
-            left: isMobile ? 20 : 32,
-            bottom: isMobile ? 20 : 32,
+            left: isMobile ? 20 : 16,
+            bottom: isMobile ? 20 : 16,
             zIndex: 30,
             minWidth: 44,
             height: 44,
-            padding: isMobile ? 0 : "0 14px",
+            padding: labelled ? "0 14px" : 0,
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
@@ -79,7 +91,7 @@ const MotionPreferenceControl = () => {
          }}
       >
          <PreferenceIcon preference={preference} />
-         {!isMobile && <span>{fillTemplate(COPY.button, modeNames)}</span>}
+         {labelled && <span>{fillTemplate(COPY.button, modeNames)}</span>}
       </motion.button>
    );
 };
