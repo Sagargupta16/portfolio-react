@@ -129,16 +129,18 @@ interface MetricsProps {
    items: { value: string; label: string }[];
 }
 
-/** A row of counters with captions, three across at every width; numbers
- *  line up along the top even when a caption wraps. */
+/** A row of counters with captions. Three stay across at every width; four
+ *  go two by two on phones. Numbers line up along the top even when a caption
+ *  wraps. */
 export const Metrics = ({ items }: Readonly<MetricsProps>) => {
    const { isMobile } = useBreakpoint();
+   const columns = isMobile && items.length > 3 ? 2 : items.length;
 
    return (
       <dl
          style={{
             display: "grid",
-            gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
             gap: 12,
             margin: 0,
          }}

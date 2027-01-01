@@ -193,8 +193,7 @@ export interface ImpactStats {
 }
 
 /** Stats band groups, each headed by a dashed rule. */
-type StatsGroupKey =
-   "highlights" | "impact" | "delivery" | "open_source" | "competitive";
+type StatsGroupKey = "highlights" | "impact" | "delivery" | "open_source";
 
 /** Derived Stats band tiles; their values are computed from data/. */
 export type StatsTileKey =
@@ -209,11 +208,7 @@ export type StatsTileKey =
    | "merged_prs"
    | "stars"
    | "repos"
-   | "answers"
-   | "leetcode_rating"
-   | "problems_solved"
-   | "contests"
-   | "hard_solved";
+   | "answers";
 
 /** Copy for one derived tile. `{name}` placeholders in a note are filled
  *  from the derived counts (validate-data.js lists the allowed names). */
@@ -277,6 +272,7 @@ interface LeetCodeCardCopy extends PlatformCopy {
    best_rating: string;
    problems_solved: string;
    contests: string;
+   best_rank: string;
    rating_peak: string;
    rating_contests: string;
    rating_summary: string;

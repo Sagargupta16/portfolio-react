@@ -111,7 +111,7 @@ const CodingProfiles = ({ githubUsername }: Readonly<CodingProfilesProps>) => {
                display: "grid",
                gridTemplateColumns: isMobile
                   ? "minmax(0, 1fr)"
-                  : "repeat(2, minmax(0, 1fr))",
+                  : "minmax(0, 3fr) minmax(0, 2fr)",
                gridTemplateAreas: isMobile ? AREAS_MOBILE : AREAS_DESKTOP,
                gap: 12,
             }}

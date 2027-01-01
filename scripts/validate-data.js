@@ -366,13 +366,7 @@ if (requireRecord(personal, "data/personal.json")) {
 // Stats band copy (personal.stats): a heading per group and a label per
 // derived tile. Notes are templates; each may only name the placeholders
 // StatsBand.tsx fills for that tile.
-const STATS_GROUPS = [
-   "highlights",
-   "impact",
-   "delivery",
-   "open_source",
-   "competitive",
-];
+const STATS_GROUPS = ["highlights", "impact", "delivery", "open_source"];
 const STATS_TILE_PLACEHOLDERS = {
    clients_served: [],
    years_at_aws: [],
@@ -386,10 +380,6 @@ const STATS_TILE_PLACEHOLDERS = {
    stars: [],
    repos: ["big"],
    answers: ["accepted", "helpful"],
-   leetcode_rating: ["badge", "top"],
-   problems_solved: ["leetcode", "gfg"],
-   contests: ["rank"],
-   hard_solved: [],
 };
 const MERGED_PRS_NOTES = ["note_coauthored_one", "note_coauthored_many"];
 
@@ -447,6 +437,7 @@ const PLATFORM_COPY = {
       best_rating: [],
       problems_solved: [],
       contests: [],
+      best_rank: [],
       rating_peak: ["rating"],
       rating_contests: ["count"],
       rating_summary: [
@@ -1480,8 +1471,10 @@ const checkRatingHistory = (stats, path) => {
 };
 
 const checkLeetcodeSeries = (stats, path) => {
-   // The tiles and the About facts read these; a missing one would render "0".
+   // The LeetCode card and the About facts read these; a missing one would
+   // render "0".
    for (const field of [
+      "best_contest_rank",
       "best_rating",
       "contests",
       "hard_solved",

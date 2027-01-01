@@ -21,9 +21,8 @@ const Stats = () => {
             {/* Derived counters: consulting impact, delivery/credentials, open source */}
             <StatsBand />
 
-            {/* The platform cards break the competitive-programming figures
-                out per platform, each linking to the live profile; the GitHub
-                card carries the contribution heatmap. */}
+            {/* Coding platforms, each linking to the live profile; the
+                GitHub card carries the contribution heatmap. */}
             <CodingProfiles githubUsername={githubUsername} />
          </div>
       </PageSection>
