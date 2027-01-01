@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [4.32.1] - 2027-01-01
+
+### Fixed
+
+- The GitHub calendar answers hover and tap from its first frame. It used to start listening a moment after the days appeared, which also made its test fail at random and could block a deploy.
+
 ## [4.32.0] - 2027-01-01
 
 ### Changed

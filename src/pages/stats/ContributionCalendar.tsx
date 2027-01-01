@@ -152,8 +152,9 @@ const ContributionCalendar = ({
    }, [model]);
 
    // Hover shows the tip on fine pointers; on touch a tap opens it and a
-   // second tap on the same day closes it.
-   useEffect(() => {
+   // second tap on the same day closes it. A layout effect, so the grid is
+   // never on screen without its listeners.
+   useLayoutEffect(() => {
       const grid = gridRef.current;
       if (!grid || !model) return;
       let pointerType = "mouse";
