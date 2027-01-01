@@ -430,6 +430,11 @@ a.news-row:focus-visible .news-node::before {
 }
 
 @media (max-width: 767px) {
+   .news-run-dates {
+      display: block;
+      margin-left: 0;
+   }
+
    .news-filters {
       flex-wrap: nowrap;
       margin-inline: -16px;

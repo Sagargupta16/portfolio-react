@@ -44,7 +44,7 @@ const DAY_MS = 86_400_000;
 const MAX_STAGGER_S = 0.3;
 
 /* The name label is wider than the image so three mono lines hold a full name. */
-const NAME_PAD = 40;
+const NAME_WIDTH = "min(160px, 41vw)";
 /* Three lines, so the level chips line up across a row. */
 const NAME_MIN_H = 40;
 
@@ -212,7 +212,7 @@ const CertBadge = ({
          >
             <div
                className="badge-name"
-               style={{ width: size + NAME_PAD, minHeight: NAME_MIN_H }}
+               style={{ width: NAME_WIDTH, minHeight: NAME_MIN_H }}
             >
                <motion.span
                   className="badge-name__text"

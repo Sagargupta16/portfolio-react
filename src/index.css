@@ -371,6 +371,12 @@ html[data-motion="reduced"] .project-action:active {
    .section-header-eyebrow {
       max-width: calc(100% - 68px - clamp(4px, 4%, 48px));
    }
+
+   /* Tighter, so a short line beside the mascot does not drop one word. */
+   .section-header-eyebrow {
+      letter-spacing: 0;
+      text-wrap: balance;
+   }
 }
 
 .section-header-rule {
