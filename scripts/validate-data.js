@@ -629,6 +629,7 @@ const SECTION_EXTRAS = {
          send_label: [],
          sending_label: [],
          invalid_email: [],
+         unreachable_email: [],
          send_failed: [],
          send_timeout: [],
       },

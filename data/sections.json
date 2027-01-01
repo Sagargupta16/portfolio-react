@@ -237,6 +237,7 @@
          "send_label": "Send message",
          "sending_label": "Sending message...",
          "invalid_email": "Please enter a valid email address.",
+         "unreachable_email": "This email address can't receive mail. Please check it for a typo.",
          "send_failed": "Failed to send message. Please try again.",
          "send_timeout": "Sending is taking too long. Your message may still go through, so check your connection and wait a moment before trying again."
       },

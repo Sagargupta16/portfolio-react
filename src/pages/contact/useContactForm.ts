@@ -2,6 +2,7 @@ import { useRef, useState, useCallback, useEffect, useReducer } from "react";
 import emailjs from "@emailjs/browser";
 import { getEmailConfig } from "@data/contact";
 import { getSectionCopy } from "@data/sections";
+import canReceiveMail from "./canReceiveMail";
 import type { FormData } from "./contactConstants";
 import { IDLE, sendReducer } from "./sendState";
 
@@ -107,31 +108,35 @@ const useContactForm = () => {
          if (!request) {
             // The outcome is applied by the send itself, not by the race below,
             // so it still lands if the timer has already given up on it.
-            request = emailjs
-               .sendForm(
-                  emailConfig.service_id,
-                  emailConfig.template_id,
-                  form,
-                  {
-                     publicKey: emailConfig.public_key,
-                     blockHeadless: true,
-                     limitRate: { id: "contact", throttle: 10_000 },
-                  },
-               )
-               .then(
-                  (result) => {
-                     if (result.status === 200) {
-                        dispatch({ type: "sent", name: senderName });
-                        setFormData({ name: "", email: "", message: "" });
-                        form.reset();
-                     } else {
-                        // EmailJS resolved with a non-200 status -- surface it
-                        // instead of silently doing nothing.
-                        showError(COPY.send_failed);
-                     }
-                  },
-                  () => showError(COPY.send_failed),
-               )
+            // The address check is part of it, so the fields stay locked while
+            // it runs and the address checked is the address sent.
+            request = canReceiveMail(formData.email)
+               .then(async (reachable) => {
+                  if (!reachable) {
+                     showError(COPY.unreachable_email, "email");
+                     return;
+                  }
+                  const result = await emailjs.sendForm(
+                     emailConfig.service_id,
+                     emailConfig.template_id,
+                     form,
+                     {
+                        publicKey: emailConfig.public_key,
+                        blockHeadless: true,
+                        limitRate: { id: "contact", throttle: 10_000 },
+                     },
+                  );
+                  if (result.status === 200) {
+                     dispatch({ type: "sent", name: senderName });
+                     setFormData({ name: "", email: "", message: "" });
+                     form.reset();
+                  } else {
+                     // EmailJS resolved with a non-200 status -- surface it
+                     // instead of silently doing nothing.
+                     showError(COPY.send_failed);
+                  }
+               })
+               .catch(() => showError(COPY.send_failed))
                .finally(() => {
                   pendingSendRef.current = null;
                   setRequestInFlight(false);

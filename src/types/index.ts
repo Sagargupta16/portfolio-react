@@ -698,6 +698,7 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
          send_label: string;
          sending_label: string;
          invalid_email: string;
+         unreachable_email: string;
          send_failed: string;
          send_timeout: string;
       };
