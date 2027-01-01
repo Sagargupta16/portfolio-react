@@ -433,8 +433,9 @@ html[data-motion="reduced"] .project-action:active {
 
 .badge-pill.hero-role {
    max-width: 100%;
-   padding: 6px 12px;
-   font-size: 12px;
+   gap: 6px;
+   padding: 6px 10px;
+   font-size: clamp(10.5px, 2.93vw, 12px); /* one line from 360px up */
    text-wrap: balance;
 }
 
