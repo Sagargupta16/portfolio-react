@@ -97,14 +97,6 @@ export const flashes = (...windows: readonly Span[]): Keys => ({
    opacity: [0, ...windows.flatMap(() => [0, 1, 1, 0]), 0],
 });
 
-/* Status pip or commit: pops in at `on` with a small overshoot, settles,
-   shrinks away by `off`, and rests hidden at the loop seam. */
-export const pop = (on: number, off: number): Keys => ({
-   times: [0, on, on + 0.03, on + 0.06, off - 0.05, off, 1],
-   scale: [0.6, 0.6, 1.3, 1, 1, 0.6, 0.6],
-   opacity: [0, 0, 1, 1, 1, 0, 0],
-});
-
 /* ---------- two-shape canvases ---------- */
 
 /* These cards draw the same beats on a tall canvas beside the copy and a wide
@@ -138,7 +130,7 @@ export const labelAt = (
    color,
 });
 
-/* They rest on the finished picture: the last result clears at the top of the
+/* Every card rests on the finished picture: the last result clears at the top of the
    loop and each part is back from `at`. */
 export const CLEAR = [0.05, 0.09] as const;
 export const back = (at: number, ramp: number) => [
@@ -149,6 +141,13 @@ export const back = (at: number, ramp: number) => [
    1,
 ];
 export const EMPTIED = [1, 1, 0, 0, 1, 1];
+
+/* Status pip or commit: back from `at` with a small overshoot. */
+export const popBack = (at: number): Keys => ({
+   times: [0, ...CLEAR, at, at + 0.03, at + 0.06, 1],
+   scale: [1, 1, 0.6, 0.6, 1.3, 1, 1],
+   opacity: [1, 1, 0, 0, 1, 1, 1],
+});
 
 const BLINK = 0.01;
 
