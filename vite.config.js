@@ -115,7 +115,8 @@ function preloadFonts() {
 // Content Security Policy as a meta tag, since GitHub Pages cannot send
 // headers. Every runtime origin is listed: the two analytics scripts and their
 // beacons, Credly badge images, the EmailJS API, the DNS lookup of the contact
-// form and the GitHub contributions API. Build only: the dev server's React Refresh preamble is an inline script.
+// form and the GitHub contributions API. Build only: the dev server's React
+// Refresh preamble is an inline script.
 const CSP = [
    "default-src 'self'",
    "script-src 'self' https://scripts.simpleanalyticscdn.com https://www.googletagmanager.com",

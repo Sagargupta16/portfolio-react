@@ -36,7 +36,8 @@ const stageBox: CSSProperties = {
    top: "50%",
    width: `min(100cqw, ${(STAGE_W / STAGE_H) * 100}cqh)`,
    height: `min(100cqh, ${(STAGE_H / STAGE_W) * 100}cqw)`,
-   transform: "translate(-50%, -50%)",
+   // fills the margin the compositions keep, as the project covers do
+   transform: "translate(-50%, -50%) scale(1.06)",
 };
 
 const svgBox: CSSProperties = { ...layer, width: "100%", height: "100%" };

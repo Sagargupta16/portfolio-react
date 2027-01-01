@@ -27,6 +27,15 @@ const SCENE_PLACEHOLDER = BASE_GRADIENT;
 
 const FILL: CSSProperties = { position: "absolute", inset: 0 };
 
+// Scenes are composed inside a margin, a deep one at the bottom. Enlarging them
+// here, from above the middle, gives that margin back to the artwork. It sits
+// inside .project-cover-img, whose own transform is the hover zoom.
+const ENLARGED: CSSProperties = {
+   ...FILL,
+   transform: "scale(1.1)",
+   transformOrigin: "50% 18%",
+};
+
 // A failed scene chunk keeps the slot's placeholder, so the card neither
 // shifts nor takes the whole Projects section down with it.
 const SCENE_FAILED = <div style={{ ...FILL, background: SCENE_PLACEHOLDER }} />;
@@ -57,11 +66,13 @@ const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
          >
             <ErrorBoundary fallback={SCENE_FAILED}>
                <Suspense fallback={<div className="skeleton" style={FILL} />}>
-                  <cover.Scene
-                     key={preference}
-                     tint={accent}
-                     variant={cover.variant}
-                  />
+                  <div style={cover.fullBleed ? FILL : ENLARGED}>
+                     <cover.Scene
+                        key={preference}
+                        tint={accent}
+                        variant={cover.variant}
+                     />
+                  </div>
                </Suspense>
             </ErrorBoundary>
          </div>
@@ -94,7 +105,7 @@ const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
             style={{
                ...FILL,
                background:
-                  "linear-gradient(180deg, transparent 72%, rgb(14 20 23 / 0.85) 100%)",
+                  "linear-gradient(180deg, transparent 88%, rgb(14 20 23 / 0.85) 100%)",
                pointerEvents: "none",
             }}
          />

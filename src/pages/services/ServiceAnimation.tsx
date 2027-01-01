@@ -13,12 +13,10 @@ import MlopsLoopAnim from "./animations/MlopsLoopAnim";
 import AgentToolAnim from "./animations/AgentToolAnim";
 import StackAnim from "./animations/StackAnim";
 import {
-   ART_CANVAS,
-   ART_CANVAS_WIDE,
    ART_LABEL_PX,
    ART_SCALE_COMPACT,
    ART_SCALE_DESKTOP,
-   isWideArt,
+   artCanvas,
 } from "./servicesConstants";
 
 interface ServiceAnimationProps {
@@ -33,7 +31,10 @@ interface ServiceAnimationProps {
  * Canvas per services.json `key`. scripts/validate-data.js reads the keys
  * below, one per line, and fails on any service whose key this map lacks.
  */
-const ANIM_MAP: Record<ServiceKey, React.FC<{ color: string }>> = {
+const ANIM_MAP: Record<
+   ServiceKey,
+   React.FC<{ color: string; wide?: boolean }>
+> = {
    "forward-deployed": FdeAnim,
    "landing-zones": GovernanceAnim,
    "iac-cicd": PipelineAnim,
@@ -57,7 +58,7 @@ const ServiceAnimation = ({
    const frameRef = useRef<HTMLDivElement>(null);
    const nearViewport = useInView(frameRef, { margin: ART_MOUNT_MARGIN });
    const { preference } = useMotionPreference();
-   const [stripWidth, setStripWidth] = useState(0);
+   const [slot, setSlot] = useState({ width: 0, height: 0 });
    useFreezeAnimations(frameRef);
    usePauseOffscreen(frameRef);
    useSceneClock(frameRef);
@@ -70,15 +71,20 @@ const ServiceAnimation = ({
       if (!strip) return;
       // ResizeObserver reports the first size on observe, so no read at mount.
       const observer = new ResizeObserver(([entry]) =>
-         setStripWidth(entry.contentBoxSize[0].inlineSize),
+         setSlot({
+            width: entry.contentBoxSize[0].inlineSize,
+            height: entry.contentBoxSize[0].blockSize,
+         }),
       );
       observer.observe(strip);
       return () => observer.disconnect();
    }, []);
 
-   const width = isWideArt(serviceKey) ? ART_CANVAS_WIDE : ART_CANVAS;
+   const { wide, width, height } = artCanvas(serviceKey, compact);
    const design = compact ? ART_SCALE_COMPACT : ART_SCALE_DESKTOP;
-   const scale = stripWidth ? Math.min(design, stripWidth / width) : design;
+   const scale = slot.width
+      ? Math.min(design, slot.width / width, slot.height / height)
+      : design;
 
    return (
       <div
@@ -94,10 +100,10 @@ const ServiceAnimation = ({
          }
       >
          {nearViewport ? (
-            <AnimComponent key={preference} color={color} />
+            <AnimComponent key={preference} color={color} wide={wide} />
          ) : (
             // Same footprint as the canvas, so mounting it shifts nothing.
-            <div style={{ width, height: ART_CANVAS }} />
+            <div style={{ width, height }} />
          )}
       </div>
    );

@@ -302,13 +302,13 @@ const GithubCardPipeline = ({ tint }: PipelineProps) => {
          <QueryOverlay tint={tint} label="GRAPHQL" targets={TARGETS} />
          <Label x={INNER_X} y={CARD.y + 44} text="GITHUB" color={tint} />
          <Pop
-            x={STREAK.x + 30}
+            x={STREAK.x + 22}
             y={STREAK.y + 40}
             at={STREAK_AT}
             until={RESET}
          />
          <Label
-            x={STREAK.x + 48}
+            x={STREAK.x + 54}
             y={STREAK.y + 40}
             text="STREAK"
             color={WHITE_55}

@@ -38,7 +38,7 @@ export const accentFor = (index: number): AccentColor => {
    return { iconBg: `${tone}1a`, icon: tone, dot: tone };
 };
 
-/* Every animation draws on an 80 px canvas. It scales 2.3x in the 200 px art
+/* Most animations draw on an 80 px canvas. It scales 2.3x in the 200 px art
    column on desktop and 2x in the phone strip, which is sized to show the
    whole canvas. Labels do not grow with it: ServiceAnimation sets their size
    so they render at the project covers' 8 px on every screen. */
@@ -55,3 +55,19 @@ export const ART_CANVAS_WIDE = 160;
 const WIDE_ART: ReadonlySet<ServiceKey> = new Set(["forward-deployed"]);
 export const isWideArt = (key: ServiceKey) => WIDE_ART.has(key);
 export const ART_COLUMN_WIDE = ART_CANVAS_WIDE * ART_SCALE_DESKTOP + 32;
+
+/* These fill their slot in both shapes: tall in the desktop column, wide in
+   the phone strip. Their component takes `wide`. */
+const ADAPTIVE_ART: ReadonlySet<ServiceKey> = new Set(["iac-cicd"]);
+const ART_CANVAS_TALL = 112;
+
+/** Canvas size of a card's art, in unscaled px. */
+export const artCanvas = (key: ServiceKey, compact: boolean) => {
+   const adaptive = ADAPTIVE_ART.has(key);
+   const wide = isWideArt(key) || (adaptive && compact);
+   return {
+      wide,
+      width: wide ? ART_CANVAS_WIDE : ART_CANVAS,
+      height: adaptive && !compact ? ART_CANVAS_TALL : ART_CANVAS,
+   };
+};

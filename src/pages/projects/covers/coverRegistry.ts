@@ -49,6 +49,8 @@ const ConfabScene = lazy(() => import("./ConfabScene"));
 type ProjectCover = {
    Scene: SceneComponent;
    variant?: string;
+   /** Already drawn to the edges of the slot, so the frame leaves its size. */
+   fullBleed?: boolean;
 };
 
 /**
@@ -58,7 +60,7 @@ type ProjectCover = {
 const COVER_BY_ID: Record<number, ProjectCover> = {
    // Featured
    49: { Scene: MlopsScene }, // SageMaker Image Classification MLOps
-   52: { Scene: GovernanceScene }, // AWS Organizations Governance on Control Tower
+   52: { Scene: GovernanceScene, fullBleed: true }, // AWS Organizations Governance on Control Tower
    61: { Scene: AgentCoreScene }, // AgentCore Harness Agent with Governed MCP Tools
    50: { Scene: GraphScene }, // Kinfolk (family DAG)
    44: { Scene: GalleryScene }, // Kalchar (kalchar.co.in)
@@ -82,10 +84,10 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    7: { Scene: InfraScene, variant: "pipeline" }, // Container Pipeline (GitHub Actions -> ECR -> ECS)
    11: { Scene: WebAppScene, variant: "social" }, // Brainstorm Verse
    5: { Scene: WebAppScene, variant: "travel" }, // Tour Vibes
-   12: { Scene: GameScene, variant: "pacman" },
+   12: { Scene: GameScene, variant: "pacman", fullBleed: true },
    16: { Scene: GameScene, variant: "minesweeper" },
    17: { Scene: GameScene, variant: "snake" },
-   18: { Scene: GameScene, variant: "flappy" },
+   18: { Scene: GameScene, variant: "flappy", fullBleed: true },
 
    // Community
    57: { Scene: DiagramScene }, // orrery
@@ -95,7 +97,7 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    63: { Scene: FarrierScene }, // farrier
    68: { Scene: TidemarkScene }, // tidemark
    64: { Scene: ZoetropeScene }, // zoetrope
-   65: { Scene: SkillListScene }, // Awesome Agent Skills
+   65: { Scene: SkillListScene, fullBleed: true }, // Awesome Agent Skills
    66: { Scene: CraftScene }, // craftsmanship
    67: { Scene: ConfabScene }, // Confab
    60: { Scene: WorkflowScene }, // Shared Workflows
@@ -107,7 +109,7 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    30: { Scene: GateScene, variant: "middleware" }, // MCP Toolkit
    31: { Scene: DocsScene, variant: "list" }, // Awesome MCP Servers
    32: { Scene: GuideScene }, // Deploy Guide
-   33: { Scene: DocsScene, variant: "agent-recipes" }, // Agent Recipes
+   33: { Scene: DocsScene, variant: "agent-recipes", fullBleed: true }, // Agent Recipes
    34: { Scene: GateScene, variant: "git" }, // AI Git Hooks
    42: { Scene: AutomationScene, variant: "badge" }, // Credly Badge Action
    53: { Scene: AutomationScene, variant: "card-github" }, // GitHub Stats Card Action
