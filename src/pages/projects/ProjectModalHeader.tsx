@@ -102,9 +102,7 @@ const ProjectModalHeader = ({
                   color: TEXT_PRIMARY,
                   flex: 1,
                   minWidth: 0,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
+                  lineHeight: 1.35,
                }}
             >
                {project.title}
