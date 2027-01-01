@@ -1,6 +1,14 @@
 {
    "contact_options": [
       {
+         "id": 4,
+         "icon": "FiCalendar",
+         "title": "Schedule a Chat",
+         "value": "cal.com/sagar-gupta-4wssps",
+         "link": "https://cal.com/sagar-gupta-4wssps",
+         "message": "Schedule"
+      },
+      {
          "id": 1,
          "icon": "MdOutlineEmail",
          "title": "Email Me",
@@ -17,28 +25,22 @@
          "message": "Connect"
       },
       {
-         "id": 3,
-         "icon": "FiInstagram",
-         "title": "Instagram",
-         "value": "@sagar_sethh",
-         "link": "https://www.instagram.com/sagar_sethh/",
-         "message": "Message"
-      },
-      {
-         "id": 4,
-         "icon": "FiCalendar",
-         "title": "Schedule a Chat",
-         "value": "cal.com/sagar-gupta-4wssps",
-         "link": "https://cal.com/sagar-gupta-4wssps",
-         "message": "Schedule"
-      },
-      {
          "id": 5,
          "icon": "FiGithub",
          "title": "GitHub",
          "value": "Sagargupta16",
          "link": "https://github.com/Sagargupta16",
-         "message": "Follow"
+         "message": "Follow",
+         "compact": true
+      },
+      {
+         "id": 3,
+         "icon": "FiInstagram",
+         "title": "Instagram",
+         "value": "@sagar_sethh",
+         "link": "https://www.instagram.com/sagar_sethh/",
+         "message": "Message",
+         "compact": true
       }
    ],
    "email_config": {

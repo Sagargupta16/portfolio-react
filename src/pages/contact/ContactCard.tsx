@@ -41,6 +41,11 @@ const arrowVariants: Variants = { [HOVER]: { x: 2, y: -2 } };
 const ContactCard = ({ option, isMobile }: ContactCardProps) => {
    const { Icon, colors } = CONTACT_META[option.icon] ?? DEFAULT_CONTACT_META;
    const { reducedMotion } = useMotionPreference();
+   const { compact = false } = option;
+   // Half a phone row has to hold the whole handle.
+   const tight = compact && isMobile;
+   const padding = tight ? "16px 12px" : compact || isMobile ? 16 : "16px 20px";
+   const iconTile = tight ? 32 : compact ? 36 : 44;
    const opensNewTab = option.link.startsWith("https://");
    const hover = reducedMotion ? undefined : HOVER;
    const cardLabel = fillTemplate(getSectionCopy("contact").card_label, {
@@ -58,10 +63,12 @@ const ContactCard = ({ option, isMobile }: ContactCardProps) => {
          whileFocus={hover}
          className="glass-card"
          style={{
-            padding: isMobile ? "16px 16px" : "16px 20px",
+            gridColumn: compact ? undefined : "1 / -1",
+            padding,
+            minWidth: 0,
             display: "flex",
             alignItems: "center",
-            gap: 12,
+            gap: tight ? 10 : 12,
             borderLeft: `3px solid ${BLUE_LIGHT}`,
             borderRadius: "0 16px 16px 0",
             textDecoration: "none",
@@ -73,8 +80,8 @@ const ContactCard = ({ option, isMobile }: ContactCardProps) => {
             variants={tileVariants}
             transition={ICON_SPRING}
             style={{
-               width: 44,
-               height: 44,
+               width: iconTile,
+               height: iconTile,
                borderRadius: 12,
                background: colors.bg,
                border: `1px solid ${colors.border}`,
@@ -118,28 +125,30 @@ const ContactCard = ({ option, isMobile }: ContactCardProps) => {
                {option.value}
             </p>
          </div>
-         <div
-            style={{
-               display: "flex",
-               alignItems: "center",
-               gap: 4,
-               color: BLUE_LIGHT,
-               fontSize: 12,
-               fontWeight: 500,
-               flexShrink: 0,
-               whiteSpace: "nowrap",
-            }}
-         >
-            {!isMobile && option.message}
-            <motion.span
-               aria-hidden="true"
-               variants={arrowVariants}
-               transition={ARROW_TRANSITION}
-               style={{ display: "inline-flex" }}
+         {!compact && (
+            <div
+               style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 4,
+                  color: BLUE_LIGHT,
+                  fontSize: 12,
+                  fontWeight: 500,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+               }}
             >
-               <ArrowUpRight style={{ width: 14, height: 14 }} />
-            </motion.span>
-         </div>
+               {!isMobile && option.message}
+               <motion.span
+                  aria-hidden="true"
+                  variants={arrowVariants}
+                  transition={ARROW_TRANSITION}
+                  style={{ display: "inline-flex" }}
+               >
+                  <ArrowUpRight style={{ width: 14, height: 14 }} />
+               </motion.span>
+            </div>
+         )}
       </motion.a>
    );
 };

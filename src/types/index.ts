@@ -71,6 +71,8 @@ export interface ContactOption {
    value: string;
    link: string;
    message: string;
+   /** Half-width card, two to a row. */
+   compact?: boolean;
 }
 
 export interface EmailConfig {

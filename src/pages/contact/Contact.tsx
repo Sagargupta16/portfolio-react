@@ -50,7 +50,12 @@ const Contact = () => {
          >
             {/* Contact Options - Left Column */}
             <motion.div
-               style={{ display: "flex", flexDirection: "column", gap: 12 }}
+               style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                  alignContent: "start",
+                  gap: 12,
+               }}
                variants={staggerContainer}
             >
                {contactOptions.map((option) => (
@@ -65,6 +70,7 @@ const Contact = () => {
                <motion.div
                   variants={staggerItem}
                   style={{
+                     gridColumn: "1 / -1",
                      display: "flex",
                      flexDirection: "column",
                      alignItems: isMobile ? "stretch" : "flex-start",
